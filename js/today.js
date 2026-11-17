@@ -8,7 +8,7 @@ import { sessionButton } from "./train.js";
 import { matCard, mobilityRow } from "./mat.js";
 import { fixPending } from "./fix.js";
 import { timelineCard, nextOf, workRows } from "./day.js";
-import { suggestionsCard } from "./plan.js";
+import { suggestionsCard, tripChoice } from "./plan.js";
 import { freshBanner, weekStrip } from "./health.js";
 
 // A competition inside its window: what today is for (coach/program.py § Competition).
@@ -105,6 +105,7 @@ export function viewToday() {
     ${lic ? `<p class="line">Zone 2, 45–60 min.</p>` : ""}
     ${nothing ? `<p class="muted">No session scheduled${t ? "" : " — today's plan arrives with the morning run"}.</p>` : ""}
     ${t?.deviation ? `<p class="warn-text">${esc(t.deviation)}</p>` : ""}
+    ${tripChoice(d)}
     ${mobilityRow()}</section>`;
   html += weekStrip();
   html += suggestionsCard("later");

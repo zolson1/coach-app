@@ -243,6 +243,7 @@ export function applyOps(f, ops, ctx = {}) {
         if (o.action === "remove") { drop(d, k); ed.remove = [...new Set([...(ed.remove || []), k])]; }
         else if (o.action === "add" && k && !(d.sessions || []).includes(k)) d.sessions = [...(d.sessions || []), k];
         else if (o.action === "mat") d.mat = o.mat === "one" || o.mat === "double" ? o.mat : null;
+        else if (o.action === "one_trip") { d.one_trip = o.on !== false; ed.one_trip = d.one_trip || undefined; }
         else if (o.action === "restore") {
           const to = ed.moved?.[k];
           if (to && day(to)) { drop(day(to), k); day(to).plan_pending = true; }

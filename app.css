@@ -442,3 +442,10 @@ button.tl-row:active { background: var(--card-2); }
 .datatable { max-width: 100%; }
 .datatable table { min-width: 100%; }
 .chart.trend .datatable th, .chart.trend .datatable td { padding: 4px 5px; white-space: nowrap; }
+
+/* one trip to the gym */
+.tripline { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.tripline p { margin: 0; flex: 1; min-width: 0; line-height: 1.3; }
+.tripline.on p { color: var(--text); }
+.workrow .tripline { border-top: 0; padding-top: 0; }
+.tripwhy { display: block; margin-top: 2px; font-size: .8rem; color: var(--accent); }

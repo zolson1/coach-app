@@ -229,3 +229,51 @@ test("lunch eaten an hour before the mat still gets the go-easy note", () => {
   const live = liveDay(sparDay({ log: { lunch: { status: "eaten", ate_at: "12:00" } } }), { now: T("12:15") });
   assert.ok((at(live, "mat_s0").notes || []).some((n) => /full meal 60 min before class/.test(n)));
 });
+
+// ------------------------------------------------------------------ one trip to the gym
+// The classes, then the lift fixed 15 min after them (coach/timeline.py _place_trip): the
+// recovery pack at the bell, the pre-lift snack tied to the lift, lunch within 30 min of the last set.
+function tripDay(over = {}) {
+  return {
+    date: "2026-11-17", log: {}, session_log: {}, mat_log: {}, off_card: [],
+    timeline: {
+      wake: T("07:00"), lights: T("22:30"), work: null, station: false, level: "F4",
+      targets: { kcal: 4000, protein: 255, carbs: 600, fat: 75 },
+      items: [
+        { id: "breakfast", slot: "breakfast", kind: "meal", t: T("07:00"), kcal: 680, protein: 48, carbs: 102, fat: 12, what: "Oats" },
+        { id: "mat_bjj", kind: "train", train: "mat", session: "mat_bjj", t: T("10:30"), end: T("12:00"), fixed: true, label: "BJJ" },
+        { id: "mat_mt", kind: "train", train: "mat", session: "mat_mt", t: T("12:00"), end: T("13:00"), fixed: true, label: "Muay Thai" },
+        { id: "recovery", slot: "recovery", kind: "snack", t: T("13:00"), kcal: 468, protein: 44, carbs: 71, fat: 4, what: "Recovery pack", trip: true },
+        { id: "strength_a", kind: "train", train: "lift", session: "strength_a", t: T("13:15"), end: T("14:15"), fixed: true, trip: true, label: "Strength A" },
+        { id: "pre_lift", slot: "pre_lift", kind: "snack", t: T("13:30"), rel: "strength_a", offset: -15, trip: true, kcal: 348, protein: 18, carbs: 70, fat: 1, what: "Tendon shot + rice cakes" },
+        { id: "lunch", slot: "lunch", kind: "meal", t: T("14:30"), kcal: 750, protein: 58, carbs: 76, fat: 22, what: "Chicken bowl", trip: true },
+        { id: "dinner", slot: "dinner", kind: "meal", t: T("19:00"), kcal: 1093, protein: 60, carbs: 143, fat: 32, what: "Chili + rice" },
+        { id: "lights", kind: "sleep", t: T("22:30"), label: "Lights out" },
+      ],
+    },
+    ...over,
+  };
+}
+
+test("one trip: the lift stays chained to the class after the recovery pack, lunch an hour after the pack", () => {
+  for (const now of [T("09:00"), T("13:05"), T("13:40")]) {        // before, between, during — the plan holds
+    const live = liveDay(tripDay(), { now });
+    assert.equal(at(live, "strength_a").at, "13:15");
+    assert.equal(at(live, "pre_lift").at, "13:30");                  // between the first lifts, tied to the lift
+    assert.equal(at(live, "lunch").at, "14:30");
+  }
+});
+
+test("one trip: he moves the lift, the snack tied to it follows", () => {
+  const live = liveDay(tripDay({ session_log: { strength_a: { status: "moved", at: "13:45" } } }), { now: T("12:30") });
+  assert.equal(at(live, "strength_a").at, "13:45");
+  assert.equal(at(live, "pre_lift").at, "14:00");
+});
+
+test("the meal after a recovery pack comes an hour after it, as the plan spaces it", () => {
+  const d = tripDay();
+  d.timeline.items = d.timeline.items.filter((i) => !["strength_a", "pre_lift"].includes(i.id));
+  d.timeline.items.find((i) => i.id === "lunch").t = T("14:00");
+  const live = liveDay(d, { now: T("13:30") });                      // the pack is behind him
+  assert.equal(at(live, "lunch").at, "14:00");                       // not 14:30 (90 min after any snack)
+});

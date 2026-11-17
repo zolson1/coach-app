@@ -33,7 +33,7 @@ function tlRow(d, i) {
   const r = i.slot ? rowFor(d, i.slot) : null;
   const notes = [
     i.at_work ? i.work_note : i.where === "station" && EAT.has(i.kind) && !i.status ? (i.station_food ? "At the station." : "At work — pack it.") : null,
-    i.why && (i.moved || ["squeezed", "fold"].includes(i.status) || i.tight || i.kind === "work") ? i.why : null,
+    i.why && (i.moved || ["squeezed", "fold"].includes(i.status) || i.tight || i.kind === "work" || i.trip) ? i.why : null,
     typeof i.late === "string" && !i.at_work && !i.status ? `If relief runs late: ${i.late.replace(/^Still at the station: /, "")}` : null,
     ...(i.adjust || []), ...(i.notes || []),
     r?.company === "shared" && r.for_two ? r.for_two : null,

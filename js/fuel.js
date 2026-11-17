@@ -117,9 +117,10 @@ function rowHTML(d, r) {
     : r.folded && !e ? `<s>${esc(r.what)}</s> <span class="muted small">— ${esc(r.folded)}</span>`
     : r.company === "away" && r.planned ? `${esc(r.what)} <s>${esc(r.planned)}</s>`
     : r.guide && r.build ? `${esc(cap(r.build))} <span class="muted small">— e.g. ${esc(r.what)}</span>` : esc(r.what);
+  const tripWhy = r.trip && r.moved_why && !swapped && !r.folded ? `<span class="tripwhy">${esc(r.moved_why)}</span>` : "";
   return `<button class="row mealrow ${state || ""}" data-a="rowsheet" data-date="${d.date}" data-slot="${esc(r.slot)}">
     <span class="k">${esc(r.time)}${r.card_time && r.card_time !== r.time ? ` <s class="muted">${esc(r.card_time)}</s>` : ""}</span>
-    <span class="load">${what}</span>
+    <span class="load">${what}${tripWhy}</span>
     <span class="plates">${esc(macros)}</span>
     <span class="chk ${state || ""}">${icon}</span></button>`;
 }

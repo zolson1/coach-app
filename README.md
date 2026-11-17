@@ -4,7 +4,7 @@ A phone web app over the private coach repo: one place for training and fuel.
 
 | Tab | What it does |
 |---|---|
-| **Today** | About a screen and a half: where the day stands (fuel level, last night's sleep, the shift's report and relief), the next thing by the clock, the day in order with what's behind you folded away, and the sessions to start |
+| **Today** | About a screen and a half: where the day stands (fuel level, last night's sleep, the shift's report and relief), the next thing by the clock, the day in order with what's behind you folded away, and the sessions to start. Short on time? **One trip** puts the lift or the 4×4 straight after class and moves the food with it |
 | **Train** | This week's lifting sessions and the session runner: warm-up ramps with plate math, RPE logging with in-session load cuts, rest / hold / guided timers (the press and the pull-up alternate), calibration ladders. Training maxes and why each last changed |
 | **Fuel** | Any day's card, back to Monday and a week ahead (it follows the schedule, so a picked-up shift moves the food). In guide mode each row is a target to build your own meal to; in cards mode, meals are checked off, skipped or swapped. Log anything off the card, for any day |
 | **Kitchen** | Cards mode: batch counts and where they run out, cook days as a guided run, the haul and top-up lists, a pantry of extras, recipes. Guide mode: one card, and the way back |

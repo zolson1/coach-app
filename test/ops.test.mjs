@@ -178,3 +178,13 @@ test("mat picks: his classes replace the coach's at once; none clears the mat", 
   assert.equal(f.days[1].mat_plan.kind, null);
   assert.deepEqual(f.days[1].mat_plan.slots, []);
 });
+
+test("one trip shows at once, and comes off again", () => {
+  const f = fuel();
+  applyOps(f, [{ op: "plan_edit", date: "2026-09-30", action: "one_trip", on: true }]);
+  const d = f.days.find((x) => x.date === "2026-09-30");
+  assert.equal(d.one_trip, true);
+  assert.equal(d.plan_pending, true);
+  applyOps(f, [{ op: "plan_edit", date: "2026-09-30", action: "one_trip", on: false }]);
+  assert.equal(d.one_trip, false);
+});

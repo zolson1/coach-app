@@ -52,12 +52,32 @@ export function suggestionsCard(about = null) {
   </section>`;
 }
 
+// ------------------------------------------------------------ one trip to the gym
+// The classes, then the session straight after them (PROGRAM-IMPLEMENTATION.md § One trip): one tap
+// moves the session and the food; the coach rebuilds the day in about a minute.
+const TRIP_KEYS = ["strength_a", "strength_b", "domain", "hic", "lic", "loaded_mobility"];
+const WORK_DAY = ["SHIFT", "OT-DAY", "OT-NIGHT", "DAYTIME-WORK", "TRAVEL"];
+export function tripChoice(d) {
+  if (!d || !d.mat_plan?.slots?.length || WORK_DAY.includes(d.day_type) || d.when === "past") return "";
+  const keys = (d.sessions || []).filter((k) => TRIP_KEYS.includes(k));
+  if (!keys.length) return "";
+  const hard = keys.find((k) => ["strength_a", "strength_b", "domain", "hic"].includes(k)) || keys[0];
+  const what = hard === "hic" ? "the 4×4" : hard === "lic" ? "Zone 2" : hard === "loaded_mobility" ? "loaded mobility"
+    : SESSION_NAME[hard];
+  if (d.one_trip) {
+    return `<div class="tripline on"><p><b>One trip</b> — ${esc(what)} straight after class, the food moved with it.</p>
+      <button class="btn sm ghost" data-a="onetrip" data-date="${d.date}" data-on="0">Two trips</button></div>`;
+  }
+  return `<div class="tripline"><p class="muted small">Short on time? Do ${esc(what)} straight after class — one trip to the gym.</p>
+    <button class="btn sm" data-a="onetrip" data-date="${d.date}" data-on="1">One trip</button></div>`;
+}
+
 // ------------------------------------------------------------ one day's plan
 // The training line for a day: class, sessions, activities, and what covers what.
 export function planLine(d) {
   const bits = [d.mat === "double" ? MAT.double : d.mat === "one" ? MAT.one : d.mat === "spar" ? "Sparring" : null,
     ...(d.sessions || []).filter((s) => s !== "rest").map((s) => SESSION_NAME[s] || s),
-    ...(d.activities || []).map((a) => `${a.name}${a.start ? ` ${a.start}` : ""}`)].filter(Boolean);
+    ...(d.activities || []).map((a) => `${a.name}${a.start ? ` ${a.start}` : ""}`), d.one_trip ? "one trip" : null].filter(Boolean);
   return bits.join(" · ");
 }
 
@@ -89,6 +109,7 @@ SHEETS.plan = (sh) => {
       <div class="toolrow"><button class="btn sm ghost" data-a="planedit" data-act="restore" data-k="${esc(k)}">Bring it back</button></div></div>`).join("")}
     ${(d.activities || []).map((a) => `<div class="workrow"><p><b>${esc(a.name)}</b> <span class="muted">· ${esc(a.start || "no time yet")}${a.dur ? `, ${a.dur} min` : ""} · ${esc(a.intensity)}</span></p>
       <div class="toolrow"><button class="btn sm ghost" data-a="actsheet" data-date="${d.date}" data-id="${esc(a.id)}">Edit</button></div></div>`).join("")}
+    ${tripChoice(d) ? `<div class="workrow">${tripChoice(d)}</div>` : ""}
     <div class="workrow"><p><b>Classes</b> <span class="muted">— ${d.mat_plan?.slots?.length ? esc(d.mat_plan.slots.map((s) => `${s.class.start} ${s.class.name}`).join(" → ")) : "none"}${d.mat_plan?.chosen_by === "you" ? " (your pick)" : ""}</span></p>
       <div class="toolrow"><button class="btn sm" data-a="matpicksheet" data-date="${d.date}">Change classes…</button></div></div>
     <div class="toolrow"><button class="btn sm" data-a="actsheet" data-date="${d.date}">+ Activity</button>
@@ -137,6 +158,10 @@ Object.assign(A, {
   planback(d) {                     // a session moved here goes home: restore it on its template day
     send({ op: "plan_edit", date: d.from, action: "restore", session: d.k });
     renderSheet();
+  },
+  onetrip(d) {
+    send({ op: "plan_edit", date: d.date, action: "one_trip", on: d.on === "1" });
+    if (S.sheet?.type === "plan") renderSheet();
   },
   planmat(d) {
     send({ op: "plan_edit", date: S.sheet.date, action: "mat", mat: d.mat });

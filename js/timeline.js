@@ -15,7 +15,7 @@
 export const DEFAULT_RULES = {
   meal_gap: 180, meal_gap_min: 150, snack_gap: 90, lift_after_meal: 120, lift_after_snack: 45,
   lift_ideal_after_meal: 150, lic_after_meal: 75, class_after_meal: 180, meal_before_mat: 150, eat_after_session: 120,
-  recovery_after_mat: 15, dinner_before_lights: 150, pre_sleep_before_lights: 60, train_before_lights: 180,
+  recovery_after_mat: 15, meal_after_recovery: 60, dinner_before_lights: 150, pre_sleep_before_lights: 60, train_before_lights: 180,
   train_before_work: 90, eat_before_work: 60, round: 15,
 };
 const PORTION = { kcal: 200, carbs: 48 };                 // one carb portion (the plan's unit)
@@ -193,7 +193,16 @@ function retime(items, tl, ctx, R) {
   }
   const happened = items.filter((i) => ["done", "past", "now"].includes(i.status) && i.t != null);
   let lastMeal = Math.max(-Infinity, ...happened.filter((i) => i.kind === "meal" || (i.extra && i.meal)).map((i) => i.t));
-  let lastEat = Math.max(-Infinity, ...happened.filter((i) => ["meal", "snack", "extra"].includes(i.kind)).map((i) => i.t));
+  // Food eaten during a session (the mat bottles, a snack tied inside a lift) is fuel for it, not
+  // a feed the next meal has to wait on.
+  const inSession = (i) => i.kind === "during" || (i.rel && (i.offset ?? 45) < 0);
+  const eats = (i) => ["meal", "snack", "extra"].includes(i.kind) && !inSession(i);
+  let lastEat = Math.max(-Infinity, ...happened.filter(eats).map((i) => i.t));
+  // The meal after the recovery pack comes an hour after it (the reference: pack at 13:00, meal at
+  // 14:00), not the 90 min any other snack asks — so the pack is tracked on its own.
+  const isRec = (i) => i.slot === "recovery";
+  let lastRec = Math.max(-Infinity, ...happened.filter(isRec).map((i) => i.t));
+  let lastEatX = Math.max(-Infinity, ...happened.filter((i) => eats(i) && !isRec(i)).map((i) => i.t));
   let lastTrain = Math.max(-Infinity, ...happened.filter((i) => i.kind === "train").map((i) => i.end ?? i.t));
   const mealT = () => lastMeal;
   const future = items.filter((i) => !i.status && i.t != null && !i.rel && i.kind !== "cue").sort((a, b) => a.t - b.t);
@@ -248,7 +257,8 @@ function retime(items, tl, ctx, R) {
     if (it.slot === "recovery" || it.slot === "during") {
       earliest = Math.max(earliest, it.slot === "during" ? it.t : Math.min(it.t, lastTrain + R.recovery_after_mat));
     } else {
-      if (it.kind === "meal") earliest = Math.max(earliest, mealT() + R.meal_gap_min, lastEat + R.snack_gap);
+      if (it.kind === "meal") earliest = Math.max(earliest, mealT() + R.meal_gap_min, lastEatX + R.snack_gap,
+        lastRec + (R.meal_after_recovery ?? R.snack_gap));
       else earliest = Math.max(earliest, lastEat + R.snack_gap);
     }
     const t0 = Math.max(it.t, up(earliest, R.round));
@@ -260,7 +270,8 @@ function retime(items, tl, ctx, R) {
     }
     // a snack right before a lift he's pinned goes after it instead
     const lift = future.find((x) => x.kind === "train" && x.train === "lift" && !x.status && x.t >= t);
-    if (it.kind === "snack" && it.slot !== "pre_sleep" && lift && (lift.fixed || lift.moved_by_you) && lift.t - t < R.lift_after_snack) {
+    // (one trip's recovery pack is the bridge INTO the lift — it stays: coach/timeline.py _trip_food)
+    if (it.kind === "snack" && !it.trip && it.slot !== "pre_sleep" && lift && (lift.fixed || lift.moved_by_you) && lift.t - t < R.lift_after_snack) {
       t = up((lift.end ?? lift.t) + 15, R.round); it.why = "after the lift — it was too close before it";
     }
     const deadline = it.slot === "dinner" ? dinnerBy : it.slot === "pre_sleep" ? lights - R.pre_sleep_before_lights : Infinity;
@@ -276,6 +287,7 @@ function retime(items, tl, ctx, R) {
     }
     it.t = t;
     lastEat = t;
+    if (isRec(it)) lastRec = t; else lastEatX = t;
     if (it.kind === "meal") lastMeal = t;
     cursor = Math.max(cursor, t);
   }

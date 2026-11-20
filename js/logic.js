@@ -7,8 +7,8 @@ export const DEFAULT_PLATES = [45, 35, 25, 10, 5, 2.5];
 export const r5 = (x) => Math.floor(x / 5 + 0.5) * 5;
 
 export function barWeight(implement, settings) {
-  if (implement === "trap_bar") return Number(settings.trapBar) || 45;
-  if (implement === "ssb") return Number(settings.ssb) || 65;          // safety squat bars run ~60–70
+  if (implement === "trap_bar") return Number(settings.trapBar) || 55;  // the firehouse hex bar (Zach, 2026-11-20)
+  if (implement === "ssb") return Number(settings.ssb) || 70;           // his safety squat bar
   if (implement === "pullup" || implement === "landmine") return 0;   // landmine: plates on the end only
   return Number(settings.barbell) || 45;
 }
@@ -40,6 +40,48 @@ export function platesText(total, implement, settings) {
   const { perSide, remainder } = plates(total, bar, settings.plates || DEFAULT_PLATES);
   const txt = perSide.length ? perSide.join(" + ") + " / side" : "empty bar";
   return remainder ? `${txt} (${remainder} lb short)` : txt;
+}
+
+// Warm-ups on the big plates (Zach, 2026-11-20: "just 45s and 25s with pretty good success" — fewer
+// plate changes between sets). Each ramp set moves to the nearest load the bar takes with 45s and at
+// most one 25 a side, always under the first work set; one that lands where the last one did is
+// dropped. The empty bar stays; bodyweight lifts and a lift with no work load yet are left alone.
+const BIG_PLATE_IMPLEMENTS = ["barbell", "trap_bar", "ssb", "landmine"];
+export function warmupsOnBigPlates(warmups, firstWork, implement, settings) {
+  if (settings?.bigPlates === false || !BIG_PLATE_IMPLEMENTS.includes(implement) || !(firstWork > 0)) return warmups;
+  const bar = barWeight(implement, settings), sleeves = implement === "landmine" ? 1 : 2;
+  const options = [];
+  for (let a = 0; a <= 15; a++) for (const b of [0, 1]) {
+    const v = bar + sleeves * (45 * a + 25 * b);
+    if (v < firstWork) options.push(v);
+  }
+  options.sort((x, y) => x - y);
+  const out = [];
+  let last = -Infinity;
+  for (const w of warmups) {
+    if (w.bar || w.load == null) { out.push(w); last = Math.max(last, bar); continue; }
+    const pick = options.reduce((best, v) => {
+      const d = Math.abs(v - w.load), bd = Math.abs(best - w.load);
+      return d < bd || (d === bd && v < best) ? v : best;
+    }, options[0]);
+    if (pick == null || pick <= last) continue;
+    out.push({ ...w, load: pick, ramp: w.load });
+    last = pick;
+  }
+  return out;
+}
+
+// A hold's lead-in: long enough to put the phone down and pick a loaded bar up, short for a hang.
+export function holdLeadIn(b) {
+  return b.load != null || b.implement || b.carry || String(b.track || "").endsWith("_lb") ? 10 : 5;
+}
+
+// What the hold's clock says out loud: every 5 s, the target, and "time" at the cap (which ends the set).
+export function holdCall(e, target, max) {
+  if (max && e >= max) return { say: `${max}. Time.`, kind: "max" };
+  if (e > 0 && e === target) return { say: `${e}`, kind: "target" };
+  if (e > 0 && e % 5 === 0) return { say: `${e}`, kind: "count" };
+  return null;
 }
 
 export function loadText(load, loadMode) {
@@ -177,7 +219,7 @@ export function mondayOf(iso) {
 }
 
 // A fresh runnable copy of a session spec, with per-set state.
-export function startSession(spec, today, setsChoice) {
+export function startSession(spec, today, setsChoice, settings = null) {
   const s = JSON.parse(JSON.stringify(spec));
   const sets = setsChoice || s.sets;
   for (const b of s.blocks) {
@@ -188,6 +230,7 @@ export function startSession(spec, today, setsChoice) {
         b.work = Array.from({ length: sets }, () => ({ ...tmpl }));
       }
       b.work.forEach((w) => { w.done = false; w.target_reps = w.reps; });
+      if (settings && b.load_mode !== "added") b.warmups = warmupsOnBigPlates(b.warmups, b.work[0]?.load, b.implement, settings);
       b.warmups.forEach((w) => { w.done = false; });
     } else if (b.type === "hold") {
       b.state = { secs: Array(b.sets).fill(null), load: b.load ?? null };

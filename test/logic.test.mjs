@@ -122,8 +122,46 @@ test("landmine: load is plates on the end, the bar isn't counted", () => {
   assert.equal(L.platesText(0, "landmine", {}), "empty bar");
 });
 
-test("safety squat bar: its own bar weight, 65 lb until set", () => {
-  assert.equal(L.barWeight("ssb", {}), 65);
-  assert.equal(L.platesText(245, "ssb", { ssb: 65, plates: L.DEFAULT_PLATES }), "45 + 45 / side");
-  assert.equal(L.platesText(245, "ssb", { plates: L.DEFAULT_PLATES }), "45 + 45 / side");
+test("his bars: the safety bar 70 lb and the firehouse hex bar 55 until set otherwise (2026-11-20)", () => {
+  assert.equal(L.barWeight("ssb", {}), 70);
+  assert.equal(L.barWeight("trap_bar", {}), 55);
+  assert.equal(L.platesText(250, "ssb", { plates: L.DEFAULT_PLATES }), "45 + 45 / side");
+  assert.equal(L.platesText(245, "ssb", { ssb: 65, plates: L.DEFAULT_PLATES }), "45 + 45 / side");   // a set value wins
+  assert.equal(L.platesText(235, "trap_bar", { plates: L.DEFAULT_PLATES }), "45 + 45 / side");
+});
+
+// ------------------------------------------------------------------ warm-ups on the big plates
+const W = (...loads) => loads.map((l) => (l == null ? { bar: true, load: null, reps: 5 } : { load: l, reps: 3 }));
+const loads = (ws) => ws.map((w) => (w.bar ? "bar" : w.load));
+const SET = { barbell: 45, trapBar: 55, ssb: 70 };
+
+test("warm-ups land on 45s and one 25 a side, under the first work set", () => {
+  assert.deepEqual(loads(L.warmupsOnBigPlates(W(null, 155, 215, 275, 330), 390, "trap_bar", SET)), ["bar", 145, 195, 285, 325]);
+  assert.deepEqual(loads(L.warmupsOnBigPlates(W(130, 180, 220), 260, "barbell", SET)), [135, 185, 225]);
+  assert.deepEqual(loads(L.warmupsOnBigPlates(W(null, 155, 210), 260, "ssb", SET)), ["bar", 160, 210]);
+  assert.deepEqual(loads(L.warmupsOnBigPlates(W(null, 90, 115), 145, "landmine", SET)), ["bar", 90, 115]);   // one sleeve
+});
+
+test("ramps that land on the same load collapse; off, bodyweight or no work load leave them alone", () => {
+  assert.deepEqual(loads(L.warmupsOnBigPlates(W(75, 100, 115), 130, "barbell", SET)), [95]);
+  const ramp = W(130, 180);
+  assert.equal(L.warmupsOnBigPlates(ramp, 260, "barbell", { ...SET, bigPlates: false }), ramp);
+  assert.equal(L.warmupsOnBigPlates(ramp, 260, "pullup", SET), ramp);
+  assert.equal(L.warmupsOnBigPlates(ramp, undefined, "barbell", SET), ramp);
+  const s = L.startSession({ kind: "strength", sets: 3, blocks: [{ type: "lift", implement: "barbell", load_mode: "total",
+    work: [{ load: 260, reps: 5 }], warmups: W(130, 180, 220) }] }, "2026-11-20", 3, SET);
+  assert.deepEqual(loads(s.spec.blocks[0].warmups), [135, 185, 225]);
+  assert.equal(s.spec.blocks[0].warmups[0].ramp, 130);                 // what the coach's ramp asked for
+});
+
+// ------------------------------------------------------------------ holds without touching the phone
+test("a loaded hold or a carry gets a 10-s lead-in, a hang 5 s; the clock calls 5s, the target and time", () => {
+  assert.equal(L.holdLeadIn({ load: 200, carry: true }), 10);
+  assert.equal(L.holdLeadIn({ implement: "barbell", load: null }), 10);
+  assert.equal(L.holdLeadIn({ target_s: 30 }), 5);
+  assert.deepEqual(L.holdCall(5, 10, 15), { say: "5", kind: "count" });
+  assert.deepEqual(L.holdCall(10, 10, 15), { say: "10", kind: "target" });
+  assert.deepEqual(L.holdCall(15, 10, 15), { say: "15. Time.", kind: "max" });
+  assert.equal(L.holdCall(3, 10, 15), null);
+  assert.deepEqual(L.holdCall(45, 30, 45), { say: "45. Time.", kind: "max" });
 });

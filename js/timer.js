@@ -48,6 +48,19 @@ export function beep(freq = 880, ms = 120, gain = 0.25) {
   } catch { /* audio unavailable */ }
 }
 
+// Spoken counts for the holds: hands full, phone on the floor (Zach, 2026-11-20). Returns false
+// when there's no voice (off, or the browser has none), so the caller can beep instead.
+export function say(text) {
+  if (!prefs.sound || prefs.voice === false || typeof speechSynthesis === "undefined") return false;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.1;
+    speechSynthesis.speak(u);
+    return true;
+  } catch { return false; }
+}
+
 export function buzz(pattern = [200, 100, 200]) {
   if (prefs.vibrate && navigator.vibrate) {
     try { navigator.vibrate(pattern); } catch { /* not allowed */ }
@@ -135,6 +148,7 @@ function step() {
     if (st.remaining <= 0 && !b.has("end")) {
       b.add("end");
       done();
+      if (current.kind === "leadin") say("Go");
       const c = current;
       clearInterval(tick);
       current = null;
@@ -144,8 +158,23 @@ function step() {
     }
   } else {
     const e = Math.floor(st.elapsed);
+    const call = current.calls ? current.calls(e) : null;
+    if (call && !b.has(`c${e}`)) {                        // 5, 10, target … said out loud; a tick if there's no voice
+      b.add(`c${e}`);
+      if (!say(call.say) && call.kind === "count") beep(700, 70);
+    }
     if (current.secs && e >= current.secs && !b.has("target")) { b.add("target"); beep(990, 200); buzz([150]); }
-    if (current.max && e >= current.max && !b.has("max")) { b.add("max"); done(); }
+    if (current.max && e >= current.max && !b.has("max")) {
+      b.add("max"); done();
+      if (current.autoStop) {                             // the cap ends the set: nothing to reach for
+        const c = current;
+        clearInterval(tick);
+        current = null;
+        emit();
+        if (c.onStop) c.onStop(c.max, { auto: true });
+        return;
+      }
+    }
   }
   for (const fn of listeners) fn(current, st);
 }

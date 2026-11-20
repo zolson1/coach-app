@@ -379,21 +379,47 @@ function startRest(secs, next) {
   T.start({ kind: "rest", label: "Rest", next, mode: "down", secs });
 }
 
+// A hold, start to finish without touching the phone (Zach, 2026-11-20: "I need to unload the bar
+// then reach over to my phone"): a lead-in long enough to pick the bar up, the count said out loud,
+// and the cap ends the set by itself — the cap is the number the progression reads. Stopped early,
+// the clock has run on while he put the bar down, so he sets the seconds himself.
 function holdFlow(bi, si) {
   const b = S.active.spec.blocks[bi];
-  T.start({ kind: "leadin", label: "Get set", mode: "down", secs: 3, onDone: () => {
-    T.start({ kind: "hold", label: b.title, mode: "up", secs: b.target_s, max: b.max_s,
-      sub: b.sides ? `${si % 2 ? "Right" : "Left"} side · round ${Math.floor(si / 2) + 1} of ${b.sets / 2}` : `Set ${si + 1} of ${b.sets}`,
-      onStop: (elapsed) => {
-        b.state.secs[si] = Math.round(elapsed);
-        save(); render();
-        const rest = b.rest_s ?? 60;
-        if (!rest) return;                                   // mobility holds flow straight on
-        if (b.state.secs.some((x) => x == null)) startRest(rest, b.sides ? `${b.title} — ${si % 2 ? "left" : "right"} side` : `${b.title} — set ${si + 2}`);
-        else startRest(rest, nextUp());
-      } });
-  } });
+  T.unlockAudio();
+  T.start({ kind: "leadin", label: b.carry ? "Pick them up on GO" : "Get set — lift on GO", mode: "down", secs: L.holdLeadIn(b),
+    onDone: () => {
+      T.start({ kind: "hold", label: b.title, mode: "up", secs: b.target_s, max: b.max_s, autoStop: !!b.max_s,
+        calls: (e) => L.holdCall(e, b.target_s, b.max_s),
+        sub: b.sides ? `${si % 2 ? "Right" : "Left"} side · round ${Math.floor(si / 2) + 1} of ${b.sets / 2}` : `Set ${si + 1} of ${b.sets}`,
+        onStop: (elapsed, info) => {
+          if (info?.auto) { recordHold(bi, si, Math.round(elapsed)); return; }
+          S.sheet = { type: "holdtime", b: bi, s: si, ran: Math.floor(elapsed), secs: Math.floor(elapsed) };
+          renderSheet();
+        } });
+    } });
 }
+
+function recordHold(bi, si, secs) {
+  const b = S.active.spec.blocks[bi];
+  b.state.secs[si] = secs;
+  save(); render();
+  const rest = b.rest_s ?? 60;
+  if (!rest) return;                                   // mobility holds flow straight on
+  if (b.state.secs.some((x) => x == null)) startRest(rest, b.sides ? `${b.title} — ${si % 2 ? "left" : "right"} side` : `${b.title} — set ${si + 2}`);
+  else startRest(rest, nextUp());
+}
+
+SHEETS.holdtime = (sh) => {
+  const b = S.active?.spec.blocks[sh.b];
+  if (!b) return "";
+  return `<div class="sheet" role="dialog" aria-label="How long you held">
+    <h3>${esc(b.title)} — ${b.sides ? `${sh.s % 2 ? "right" : "left"} side` : `set ${sh.s + 1}`}</h3>
+    <p class="muted">The clock ran ${esc(sh.ran)} s, counting the set-down and the reach for the phone. Set it to when you let go — the counts you heard are the guide.</p>
+    <div class="stepper"><span class="lbl">Held</span>
+      <button class="btn" data-a="ht-adj" data-d="-1">−</button><b>${esc(sh.secs)} s</b><button class="btn" data-a="ht-adj" data-d="1">+</button></div>
+    <div class="sheet-foot"><button class="btn ghost" data-a="ht-redo">Not a set — redo it</button>
+      <button class="btn primary big" data-a="ht-save">Save ${esc(sh.secs)} s</button></div></div>`;
+};
 
 function sequenceFlow(bi) {
   const b = S.active.spec.blocks[bi];
@@ -433,7 +459,8 @@ export function renderTimer(st) {
       : `${s.kind === "rest" && !s.seq ? `<button class="btn sm" data-a="t-adj" data-d="-30">−30</button><button class="btn sm" data-a="t-adj" data-d="30">+30</button>` : ""}
          <button class="btn sm" data-a="t-skip">${s.seq ? "Stop" : "Skip"}</button>`;
     const nxt = s.mode === "down" ? (s.next ? `Next: ${esc(s.next)}` : "")
-      : `Target ${s.secs}${s.max ? `–${s.max}` : ""} s — tap Done when you let go`;
+      : s.max ? `Target ${s.secs}–${s.max} s — at ${s.max} it ends by itself. Let go early? Tap anywhere, then set the seconds.`
+        : `Target ${s.secs} s — tap anywhere when you let go`;
     bar.innerHTML = `<div class="t-main"><span class="t-label">${esc(s.label)}${s.sub ? ` · ${esc(s.sub)}` : ""}</span>
       <span class="t-clock"></span><div class="t-prog"><i></i>${s.mode === "up" && s.max ? `<b style="left:${(s.secs / s.max) * 100}%"></b>` : ""}</div>
       ${nxt ? `<span class="t-next">${nxt}</span>` : ""}</div><div class="t-btns">${btns}</div>`;
@@ -449,6 +476,7 @@ export function renderTimer(st) {
     zone = s.elapsed >= (s.max || Infinity) ? "max" : s.elapsed >= s.secs ? "target" : "";
   }
   bar.className = `timerbar show ${s.mode === "up" ? "hold" : s.kind} ${zone}`;
+  if (s.mode === "up") bar.dataset.a = "t-stop"; else delete bar.dataset.a;
   bar.querySelector(".t-clock").textContent = clock;
 }
 
@@ -465,7 +493,7 @@ Object.assign(A, {
     const spec = S.plan?.sessions?.[d.k] || S.plan?.routines?.[d.k];
     if (!spec) return;
     if (S.active && S.active.key !== d.k && !confirm(`Abandon the in-progress ${S.active.spec.title}? (Finish it first to keep it.)`)) return;
-    if (!S.active || S.active.key !== d.k) S.active = L.startSession(spec, today());
+    if (!S.active || S.active.key !== d.k) S.active = L.startSession(spec, today(), undefined, S.settings);
     save(); S.view = "session"; render(); T.keepAwake(true);
   },
   sets(d) {
@@ -473,7 +501,7 @@ Object.assign(A, {
     const spec = S.plan.sessions[S.active.key];
     const keepNotes = S.active.spec.blocks.map((b) => b.state?.note);
     const checklists = S.active.spec.blocks.map((b) => b.items?.map((x) => x.done));
-    S.active = { ...L.startSession(spec, today(), n), started: S.active.started, note: S.active.note };
+    S.active = { ...L.startSession(spec, today(), n, S.settings), started: S.active.started, note: S.active.note };
     S.active.spec.blocks.forEach((b, i) => {
       if (b.state && keepNotes[i]) b.state.note = keepNotes[i];
       if (b.items && checklists[i]) b.items.forEach((x, j) => { x.done = checklists[i][j]; });
@@ -528,6 +556,9 @@ Object.assign(A, {
   "t-skip"() { T.stop(false); },
   "t-go"() { T.adjust(-3600); },
   "t-stop"() { T.stop(true); },
+  "ht-adj"(d) { S.sheet = { ...S.sheet, secs: Math.max(0, S.sheet.secs + Number(d.d)) }; renderSheet(); },
+  "ht-save"() { const sh = S.sheet; S.sheet = null; renderSheet(); recordHold(sh.b, sh.s, sh.secs); },
+  "ht-redo"() { S.sheet = null; renderSheet(); },
   finish() { S.view = "finish"; render(); },
   cutsheet() { sheet({ type: "cut" }); },
   cutapply(d) { applyCut(S.active, d.k); sheet(null); save(); render(); },

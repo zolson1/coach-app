@@ -300,7 +300,7 @@ export function applyOps(f, ops, ctx = {}) {
         const r = day(date)?.card.rows.find((x) => x.slot === (o.slot || "dinner"));
         if (!r || !r.company) break;
         const who = o.who === "clear" ? (f.company?.[r.slot] || "solo") : o.who;
-        if (who === "away" && r.company !== "away") { r.planned = r.what; r.what = "At hers / out — not the plan's food"; }
+        if (who === "away" && r.company !== "away") { r.planned = r.what; r.what = "Out / she's cooking — not the plan's food"; }
         if (who !== "away" && r.company === "away" && r.planned) { r.what = r.planned; delete r.planned; }
         if (who !== "shared") delete r.for_two;
         if (who !== "away") delete r.away_note;

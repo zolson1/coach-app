@@ -56,7 +56,7 @@ function dayHTML(f, d) {
     html += `<section class="card"><div class="lift-head"><h2>Who's eating</h2>
         <button class="btn sm" data-a="companysheet">Usual</button></div>
       ${company.map((r) => companyControl(d, r) + companyDetail(r)).join("")}
-      <p class="muted small">She eats about ${Math.round((c.share || 0.6) * 100)}% of your portion. Set it the day before when you can — tonight's thaw follows it.</p>
+      <p class="muted small">Together is the usual — change a meal only when it isn't. She eats about ${Math.round((c.share || 0.6) * 100)}% of your portion; the day before is best, so tonight's thaw follows it.</p>
     </section>`;
   }
 
@@ -95,7 +95,7 @@ function dayHTML(f, d) {
     ${d.when === "today" ? `<button class="btn sm" data-a="levelsheet">Change today's level</button>` : ""}
     <button class="btn sm" data-a="eatout" data-date="${d.date}">Eating out</button>
     <button class="btn sm" data-a="foodmodesheet">${f.mode === "guide" ? "Guide mode" : "Food mode"}…</button>
-    <button class="btn sm" data-a="companysheet">Eating with her</button>
+    <button class="btn sm" data-a="companysheet">Who's eating</button>
     <button class="btn sm" data-a="asksheet">Ask the coach</button>
     <button class="btn sm" data-a="sweatsheet">Sweat test</button>
   </div>`;
@@ -250,13 +250,13 @@ SHEETS.company = () => {
   const c = fuel().company || {};
   const opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${l}</option>`;
   const share = c.share >= 0.64 ? "0.67" : c.share <= 0.52 ? "0.5" : "0.6";
-  return `<div class="sheet"><h3>Eating with her</h3>
+  return `<div class="sheet"><h3>Who's eating</h3>
     <p class="muted">The usual, for days you don't say otherwise. Change any one meal in the Fuel tab's "Who's eating" — the day before is best, so the thaw reminder pulls the right pack.</p>
-    <label class="fld">Dinner, usually<select id="cmdinner">${opt("shared", "With her, at mine", c.dinner)}${opt("solo", "Just me", c.dinner)}</select></label>
-    <label class="fld">Lunch, usually<select id="cmlunch">${opt("solo", "Just me", c.lunch)}${opt("shared", "With her, at mine", c.lunch)}</select></label>
+    <label class="fld">Dinner, usually<select id="cmdinner">${opt("shared", "Together", c.dinner)}${opt("solo", "Just me", c.dinner)}</select></label>
+    <label class="fld">Lunch, usually<select id="cmlunch">${opt("shared", "Together", c.lunch)}${opt("solo", "Just me", c.lunch)}</select></label>
     <label class="fld">Her portion<select id="cmshare">${opt("0.5", "About half of mine", share)}${opt("0.6", "About 60% of mine", share)}${opt("0.67", "About two-thirds of mine", share)}</select></label>
     ${c.rate != null ? `<p class="muted small">Lately you've shared about ${Math.round(c.rate * 100)}% of dinners — the cook day sizes the batch and the for-two packs from that.</p>` : ""}
-    <p class="muted small">Your own portions and macros never change. "At hers / out" takes that meal off the freezer, and the card gives you a protein-first target for it.</p>
+    <p class="muted small">Your own portions and macros never change. "Out / she cooks" takes that meal off the freezer, and the card gives you a protein-first target for it.</p>
     <div class="sheet-foot"><button class="btn ghost" data-a="closesheet">Cancel</button>
       <button class="btn primary" data-a="savecompany">Save</button></div></div>`;
 };

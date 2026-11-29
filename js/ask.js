@@ -1,6 +1,6 @@
 // Ask the coach: a question about the plan ("does the tendon shot include the
 // OJ?"), answered from the program and fuel-plan documents plus what the app
-// shows — about a minute. Say something as fact ("eating at hers tonight") and
+// shows — about a minute. Say something as fact ("eating out tonight") and
 // it comes back as ops the sync job applies, like a correction. An answer that
 // finds the app showing something wrong is flagged, and the morning briefing
 // says so.
@@ -16,7 +16,7 @@ function thread(date) {
     .map((q) => ({ q: q.body.text, a: q.response.result.answer }));
 }
 
-const WHO = { shared: "with her", solo: "just you", away: "at hers / out", clear: "the usual" };
+const WHO = { shared: "together", solo: "just you", away: "out / she's cooking", clear: "the usual" };
 function opText(o) {
   if (o.op === "company") return `${o.slot || "dinner"} ${when(o.date)}: ${WHO[o.who] || o.who}`;
   if (o.op === "report_sleep") return `slept ${o.hours} h`;
@@ -46,7 +46,7 @@ SHEETS.ask = (sh) => {
   const about = sh.about;
   return `<div class="sheet"><h3>Ask the coach</h3>
     ${list.length ? `<div class="qa">${list.map(qaHTML).join("")}</div>`
-      : `<p class="muted small">Anything about the plan — what a row means, timing, a swap, a rule. Answers come from your program and fuel plan in about a minute. Tell it something ("eating at hers tonight", "I slept 7") and it updates the plan too.</p>`}
+      : `<p class="muted small">Anything about the plan — what a row means, timing, a swap, a rule. Answers come from your program and fuel plan in about a minute. Tell it something ("eating out tonight", "I slept 7") and it updates the plan too.</p>`}
     ${about ? `<p class="aboutchip">About ${esc(when(about.date))} · ${esc(about.time)} — ${esc(about.what)}
       <button class="link" data-a="askclear">not about this</button></p>` : ""}
     <textarea id="asktext" rows="3" data-a="askdraft" placeholder="${about ? "What about it?" : "e.g. Is 2 h enough after lunch before Zone 2?"}">${esc(S.askDraft || "")}</textarea>

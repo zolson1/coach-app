@@ -35,7 +35,7 @@ export function tasksHTML(d, { when = null, title = null } = {}) {
   const done = new Set(d.tasks_done || []);
   return `${title ? `<h3 class="sub">${esc(title)}</h3>` : ""}<div class="tasks">${tasks.map((t) => {
     const isDone = done.has(t.id);
-    if (t.id === "company") {             // "tomorrow's dinner: with her (the usual)?" — answer it right here
+    if (t.id === "company") {             // an older plan's "tomorrow's dinner?" (no longer asked, 2026-11-29)
       return `<div class="check"><span class="tick ghost">🍽</span><span>${esc(t.text)}
         ${whoButtons(t.date, t.slot || "dinner", t.who)}</span></div>`;
     }
@@ -63,9 +63,9 @@ Object.assign(A, {
   company(d) { send({ op: "company", date: d.date, slot: d.slot, who: d.who }); },
 });
 
-// Who's eating a meal: just him, with her at his place (the plan's food, a
-// for-two pack), or at hers / out (not the plan's food).
-export const WHO = [["solo", "Just me"], ["shared", "With her"], ["away", "At hers / out"]];
+// Who's eating a meal: together at home (the plan's food for two — the usual since they moved in
+// together, 2026-11-29), just him, or not the plan's food (out somewhere, or a night she cooks).
+export const WHO = [["shared", "Together"], ["solo", "Just me"], ["away", "Out / she cooks"]];
 export function whoButtons(date, slot, current) {
   return `<div class="segs who">${WHO.map(([k, l]) => `<button class="seg ${current === k ? "on" : ""}" data-a="company"
     data-date="${esc(date)}" data-slot="${esc(slot)}" data-who="${k}">${l}</button>`).join("")}</div>`;

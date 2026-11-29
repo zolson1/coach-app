@@ -118,7 +118,7 @@ test("sweat test matches the coach's arithmetic", () => {
   assert.deepEqual(eaten(rowUses(card()), { dinner: { status: "skipped" } }), { oats_jars: 1, chicken_bowls: 1 });
 });
 
-test("who's eating shows at once; at hers keeps what was planned, and back again restores it", () => {
+test("who's eating shows at once; out / she's cooking keeps what was planned, and back again restores it", () => {
   const f = fuel();
   f.company = { dinner: "shared", lunch: "solo", share: 0.6 };
   const dinner = f.days[1].card.rows.find((r) => r.slot === "dinner");
@@ -126,6 +126,7 @@ test("who's eating shows at once; at hers keeps what was planned, and back again
   applyOps(f, [{ op: "company", date: "2026-10-01", slot: "dinner", who: "away" }]);
   assert.equal(dinner.company, "away");
   assert.equal(dinner.planned, "chili");
+  assert.equal(dinner.what, "Out / she's cooking — not the plan's food");           // the engine's own wording (coach/fuel.py AWAY_WHAT)
   assert.ok(!dinner.for_two && dinner.company_set && dinner.company_pending);
   applyOps(f, [{ op: "company", date: "2026-10-01", slot: "dinner", who: "clear" }]);
   assert.equal(dinner.company, "shared");                            // the usual

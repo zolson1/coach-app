@@ -100,7 +100,7 @@ test("a snack right before a lift he pinned moves to after it", () => {
   assert.match(at(live, "snack").why, /after the lift/);
 });
 
-test("protein top-ups go to his own food, not a meal at hers", () => {
+test("protein top-ups go to his own food, not a meal out", () => {
   const d = day({ log: { breakfast: { status: "swapped", swap: { what: "leftovers", kcal: 650, protein: 20, carbs: 60, fat: 30 } } } });
   d.timeline.items.find((i) => i.id === "dinner").company = "away";
   const live = liveDay(d, { now: T("09:00"), floor: 200 });

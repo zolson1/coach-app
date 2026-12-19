@@ -1,5 +1,8 @@
 # Coach — the dashboard
 
+> **Coach v2** lives in [`v2/`](v2/README.md) (https://zolson1.github.io/coach-app/v2/): the app for the new coaching
+> engine (zolson1/coach-v2). This page and everything below it is v1's app, which keeps running until the cutover.
+
 A phone web app over the private coach repo: one place for training and fuel.
 
 | Tab | What it does |
@@ -25,4 +28,4 @@ Install: open https://zolson1.github.io/coach-app/ in Chrome on the phone → �
 paste the token once (Contents: read/write; Actions: read/write optional).
 
 Dev: `python3 -m http.server 8765`, then `http://localhost:8765/?dev=dev/plan.json` — reads a local plan,
-keeps everything it would commit in localStorage, and fakes the coach's answers. Tests: `node --test test/*.mjs`.
+keeps everything it would commit in localStorage, and fakes the coach's answers. Tests: `npm test` (v1's and v2's).

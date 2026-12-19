@@ -1,0 +1,36 @@
+# Coach v2: the app
+
+The phone app for coach-v2 (build-plan T10). It lives here, beside v1's app at the site root, so both can
+run during shadow mode (T11). It shares nothing with v1's app: its own storage (`coach2.` in localStorage),
+its own service worker and cache, its own settings.
+
+| Tab | What it does |
+|---|---|
+| **Today** | The engine's decision record for today: green, amber or red and why, what it asks you this morning, the coach's note (when one passed the validator), the sessions with their caps and loads, what was dropped (not made up), the busy-shift version, food, sleep and caffeine, the load, health checks due |
+| **Week** | Today and the six days after it, from the same plan file |
+| **Check in** | The morning check-in and the shift check-in (their fields and scales come from the plan, so the rules in coach-v2 decide them), and **Tell the coach**: free text the coach turns into proposed check-ins, shown on a card. Nothing is sent as a check-in until you confirm it, and a value it couldn't read stays blank for you to fill in |
+
+**The session runner** (Start on a lifting session): warm-up ramps, plate math, RPE logging, rests and holds,
+and the in-session rules (STR-010: a set over the RPE cap or a grind lowers the remaining sets; the second
+grind ends the lift; a power lift ends on its first grind; load never goes up in the session). Every number
+it uses comes from the plan file: the loads and warm-ups in each block, the cuts and rests in `plan.runner`,
+the plates and bar weights from coach-v2's `profile/athlete.yaml`. The app holds no coaching number of its own.
+
+- **Data:** the plan is read from coach-v2's `app-data` branch (`out/app/plan.json`, version 2), never `main`.
+  The app commits check-ins to `app-logs/ops/`, finished sessions to `app-logs/` (schema `v: 1`, v2's
+  exercise keys) and free text to `app-requests/` on that branch; the coach answers in `out/app/responses/`.
+  A check-in shows as sent until the next plan lists it in `applied_ops`.
+- **Offline:** the shell is cached by `sw.js`; the plan, the send queue and an unfinished session wait in localStorage.
+
+Install: open https://zolson1.github.io/coach-app/v2/ in Chrome on the phone → ⋮ → *Add to Home screen* →
+paste a fine-grained token with **Contents: Read and write on zolson1/coach-v2 only**. (It needs the
+`app-data` branch and the scheduled run from build-plan T11 before there's a plan to show.)
+
+Dev: from the repository root, `python3 -m http.server 8765`, then
+`http://localhost:8765/v2/?dev=tests/fixtures/plan.json`: reads the sample plan, keeps everything it would commit
+in localStorage, and fakes the coach's answer to free text.
+
+Tests: `npm test` (v1's and v2's). `tests/fixtures/plan.json` is a plan file the engine wrote, with every personal
+detail replaced (no health checks, food, readings or instructors; made-up training maxes; dates moved), because
+this repository is public. Regenerate it from coach-v2 when the plan file changes:
+`python3 tools/brief.py --app-sample ../coach-app/v2/tests/fixtures/plan.json`.

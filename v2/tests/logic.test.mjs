@@ -1,0 +1,182 @@
+// The v2 app's logic against a plan file the engine wrote: tests/fixtures/plan.json is coach-v2's sample plan
+// (a Day A) with every personal detail replaced, since this repository is public. Regenerate it from a coach-v2
+// checkout when the plan file changes:
+//   python3 tools/brief.py --app-sample ../coach-app/v2/tests/fixtures/plan.json
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as L from "../js/logic.js";
+
+const plan = JSON.parse(readFileSync(new URL("./fixtures/plan.json", import.meta.url), "utf8"));
+const runner = plan.runner;
+const day = L.dayOf(plan, plan.date);
+const run = day.runs[0];
+const NOW = new Date("2026-12-19T14:00:00Z");
+
+test("the sample plan is v2 and the app can show it", () => {
+  assert.equal(L.planProblem(plan), null);
+  assert.equal(plan.version, L.PLAN_VERSION);
+  assert.ok(!("fuel" in plan), "the day model is out of fuel (E9)");
+  assert.equal(day.record.template, "A");
+  assert.match(L.planProblem({ ...plan, version: 1 }), /version 2/);
+  assert.equal(L.planProblem(null), "No plan yet.");
+});
+
+test("freshness: the plan's own day is fresh; a later day says the morning run hasn't run", () => {
+  assert.equal(L.freshness(plan, plan.date).stale, false);
+  const next = L.freshness(plan, L.addDays(plan.date, 1));
+  assert.ok(next.stale && /hasn't run today/.test(next.text));
+  assert.match(L.freshness(plan, L.addDays(plan.date, 30)).text, /doesn't reach today/);
+});
+
+test("runs: every lifting session in the record has a run, keyed by date and session", () => {
+  for (const d of plan.days) {
+    for (const s of d.record.sessions.filter((x) => x.lifting && x.where)) {
+      const r = L.runFor(d, s.key);
+      assert.ok(r, `${d.record.date} ${s.key}`);
+      assert.equal(L.runByKey(plan, r.key), r);
+    }
+  }
+});
+
+test("STR-010: the runner's rules come from the plan, not the app", () => {
+  for (const k of ["grind_rpe", "over_cap_cut_pct", "grind_cut_pct", "grinds_end_lift", "power_ends_on_grind", "over_cap_rest_s", "load_round_lb"]) {
+    assert.ok(k in runner, k);
+  }
+  assert.ok(runner.rules.includes("STR-010"));
+  assert.deepEqual(runner.plates_lb, [...runner.plates_lb].sort((a, b) => b - a));
+});
+
+const mainLift = () => run.blocks.findIndex((b) => b.type === "lift" && b.role === "main" && b.load_lb && b.bar);
+
+test("plates per side use the plan's plates and the block's bar", () => {
+  const b = run.blocks[mainLift()];
+  const { perSide, remainder } = L.plates(225, 45, runner.plates_lb);
+  assert.deepEqual(perSide, [45, 45]);
+  assert.equal(remainder, 0);
+  assert.equal(L.platesText(b.bar.lb, b, runner), `empty ${b.bar.name.replaceAll("_", " ")}`);
+  assert.match(L.platesText(b.bar.lb + 2 * runner.plates_lb[0], b, runner), new RegExp(`^${runner.plates_lb[0]} / side`));
+});
+
+test("STR-010: an easy set keeps the load; over the cap cuts by the plan's percent, a step at least", () => {
+  const i = mainLift(), b = run.blocks[i];
+  const cap = L.capFor(b, run);
+  const a = L.startSession(run, NOW);
+  const load = a.blocks[i].load;
+  const easy = L.logWork(run, a, i, { reps: b.reps[0], rpe: cap - 1 }, runner, NOW);
+  assert.equal(easy.newLoad, null);
+  assert.equal(a.blocks[i].load, load, "never adds load in the session");
+  assert.equal(easy.restS, b.rest_s);
+  const over = L.logWork(run, a, i, { reps: b.reps[0], rpe: cap + 0.5 }, runner, NOW);
+  const want = Math.floor((load * (1 - runner.over_cap_cut_pct / 100)) / runner.load_round_lb + 0.5) * runner.load_round_lb;
+  assert.equal(over.newLoad, Math.min(want, load - runner.load_round_lb));
+  assert.equal(over.restS, Math.max(b.rest_s, runner.over_cap_rest_s));
+  assert.equal(a.blocks[i].load, over.newLoad);
+});
+
+test("STR-010: a grind cuts the plan's grind percent; the second grind ends the lift", () => {
+  const i = mainLift(), b = run.blocks[i];
+  const a = L.startSession(run, NOW);
+  const load = a.blocks[i].load;
+  const g1 = L.logWork(run, a, i, { reps: b.reps[0], rpe: runner.grind_rpe }, runner, NOW);
+  assert.equal(g1.level, "cut");
+  assert.ok(g1.newLoad <= load * (1 - runner.grind_cut_pct / 100) + runner.load_round_lb / 2);
+  const g2 = L.logWork(run, a, i, { reps: b.reps[0] - 1, rpe: 8 }, runner, NOW);  // missed reps is a grind too
+  assert.equal(g2.endLift, runner.grinds_end_lift === 2);
+  assert.ok(L.blockDone(b, a.blocks[i]));
+});
+
+test("STR-010: a power lift ends on its first grind; a slowed rep is a grind", () => {
+  const blocks = plan.days.flatMap((d) => d.runs).flatMap((r) => r.blocks.map((b, i) => ({ r, b, i })));
+  const p = blocks.find(({ b }) => b.power && b.type === "lift");
+  assert.ok(p, "the sample has a power lift");
+  const a = L.startSession(p.r, NOW);
+  const res = L.logWork(p.r, a, p.i, { reps: p.b.reps[0], rpe: 6, slowed: true }, runner, NOW);
+  assert.equal(res.endLift, runner.power_ends_on_grind);
+  assert.equal(res.restS == null || res.restS >= p.b.rest_s, true);
+});
+
+test("a cut never goes under the bar, or under bodyweight on an added-load lift", () => {
+  const b = run.blocks[mainLift()];
+  assert.equal(L.cutLoad(b.bar.lb, 50, b, runner), b.bar.lb);
+  assert.equal(L.cutLoad(5, 10, { load_mode: "added" }, runner), 0);
+});
+
+test("the session log is the schema coach-v2 reads (v 1) with v2's exercise keys", () => {
+  const i = mainLift(), b = run.blocks[i];
+  const a = L.startSession(run, NOW);
+  a.blocks[i].warm[0] = true;
+  L.logWork(run, a, i, { reps: b.reps[0], rpe: 7 }, runner, NOW);
+  const log = L.buildLog(run, a, new Date("2026-12-19T15:00:00Z"));
+  assert.equal(log.v, 1);
+  assert.equal(log.id, `${run.date}-${run.session}`);
+  assert.equal(log.key, run.session);
+  assert.equal(log.status, "partial");
+  const lift = log.lifts.find((l) => l.lift === b.id);
+  assert.equal(lift.tm, b.tm_lb);
+  assert.equal(lift.pct, b.pct_tm[0] / 100);
+  assert.equal(lift.load_mode, "total");
+  assert.deepEqual(lift.sets.map((s) => s.type), ["warmup", "work"]);
+  assert.equal(lift.sets[0].load, b.bar.lb);
+  assert.equal(lift.sets[1].load, b.load_lb[0]);
+  assert.equal(lift.sets[1].target_reps, b.reps[0]);
+  assert.ok(log.started && log.finished > log.started);
+});
+
+test("a hold and a ticked set log their own shapes; a finished session is done", () => {
+  const a = L.startSession(run, NOW);
+  run.blocks.forEach((b, i) => {
+    for (let k = 0; k < b.sets[1]; k++) L.logWork(run, a, i, b.type === "hold" ? { seconds: 30 } : { reps: b.reps ? b.reps[0] : 1, rpe: 6 }, runner, NOW);
+  });
+  assert.equal(L.sessionStatus(run, a), "done");
+  const log = L.buildLog(run, a, NOW);
+  assert.equal(log.status, "done");
+  const holds = run.blocks.filter((b) => b.type === "hold");
+  assert.equal(log.holds.length, holds.length);
+});
+
+test("check-in forms: the plan's scales are enforced and the ops match coach-v2's shapes", () => {
+  const shift = plan.checkins.find((f) => f.op === "shift_checkin");
+  const morning = plan.checkins.find((f) => f.op === "morning_checkin");
+  const strain = shift.fields.find((f) => f.scale);
+  const values = Object.fromEntries(shift.fields.map((f) => [f.key, f.scale ? f.scale.high : 0]));
+  const ok = L.checkinOp(shift, values, "2026-12-17");
+  assert.deepEqual(ok.problems, []);
+  assert.equal(ok.op.op, "shift_checkin");
+  assert.equal(ok.op.shift_date, "2026-12-17");
+  const bad = L.checkinOp(shift, { ...values, [strain.key]: strain.scale.high + 1 }, "2026-12-17");
+  assert.equal(bad.problems.length, 1);
+  assert.equal(L.checkinOp(shift, { ...values, calls: "" }, "2026-12-17").problems.length, 1, "a shift check-in needs every field");
+  const m = L.checkinOp(morning, { slept_h: "6.5", illness: "none" }, "2026-12-19");
+  assert.deepEqual(m.problems, []);
+  assert.deepEqual(m.op, { op: "morning_checkin", date: "2026-12-19", slept_h: 6.5, illness: "none" });
+  assert.equal(L.checkinOp(morning, {}, "2026-12-19").problems.length, 1, "a morning check-in needs one answer");
+  assert.equal(L.checkinOp(morning, { illness: "flu" }, "2026-12-19").problems.length, 1);
+});
+
+test("an op batch is what coach.ingest.checkin reads; it stays pending until the plan lists it", () => {
+  const batch = L.opBatch([{ op: "morning_checkin", date: "2026-12-19", slept_h: 7 }], NOW, () => 0.5);
+  assert.match(batch.id, /^2026-12-19T14-00-00-/);
+  assert.equal(batch.at, NOW.toISOString());
+  assert.deepEqual(L.pendingBatches([batch], plan), [batch]);
+  assert.deepEqual(L.pendingBatches([batch], { applied_ops: [batch.id] }), []);
+  const read = plan.applied_ops[0];
+  assert.deepEqual(L.pendingBatches([{ id: read }], plan), []);
+});
+
+test("proposals: complete ones are ready to confirm, the rest go to the form first", () => {
+  const response = { proposals: [
+    { op: { op: "shift_checkin", shift_date: "2026-12-17", calls: 9 }, missing: ["cpr_min"], complete: false },
+    { op: { op: "morning_checkin", date: "2026-12-18", slept_h: 6.5 }, missing: [], complete: true },
+  ] };
+  const { ready, toFinish } = L.proposalOps(response);
+  assert.deepEqual(ready, [{ op: "morning_checkin", date: "2026-12-18", slept_h: 6.5 }]);
+  assert.equal(toFinish[0].op.op, "shift_checkin");
+  assert.deepEqual(L.proposalOps(null), { ready: [], toFinish: [] });
+});
+
+test("rng shows a pair as one value or a range", () => {
+  assert.equal(L.rng([3, 3]), "3");
+  assert.equal(L.rng([2, 3], " s"), "2–3 s");
+  assert.equal(L.rng(["13:30", "16:30"]), "13:30–16:30");
+});

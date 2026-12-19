@@ -1,0 +1,5388 @@
+{
+ "version": 2,
+ "generated": "2027-01-23T11:00:00+00:00",
+ "date": "2027-01-23",
+ "applied_ops": [
+  "2027-01-22T09-05-00-sample"
+ ],
+ "ingested": [],
+ "days": [
+  {
+   "record": {
+    "date": "2027-01-23",
+    "weekday": "Sat",
+    "position": "A",
+    "template": "A",
+    "block": 0,
+    "cycle": 1,
+    "quarter": null,
+    "on_duty": false,
+    "unload": false,
+    "volume_change_pct": 0,
+    "away": null,
+    "readiness": {
+     "state": "amber",
+     "reasons": [
+      {
+       "text": "A sample day for the app's tests",
+       "rules": [
+        "RDY-008"
+       ],
+       "state": null
+      }
+     ],
+     "sleep_h": null,
+     "sleep_source": null,
+     "gate": null,
+     "reactive_unload": false,
+     "sauna_not_before": "2027-01-23T03:30:00-05:00",
+     "limits": {
+      "rounds": "flow",
+      "sparring": false,
+      "intervals": false,
+      "strength_volume_change_pct": -30,
+      "top_sets": false
+     },
+     "unmeasured": [],
+     "rules": [
+      "RDY-008",
+      "RDY-002",
+      "OCC-003",
+      "RDY-001"
+     ]
+    },
+    "prompts": [
+     {
+      "kind": "morning_checkin",
+      "text": "No Oura reading this morning. How did you sleep, and how do you feel?",
+      "rules": [
+       "RDY-008"
+      ],
+      "shift_date": null
+     }
+    ],
+    "sessions": [
+     {
+      "key": "MOB-001",
+      "kind": "mobility",
+      "name": "Daily mobility before breakfast",
+      "start": "07:00",
+      "end": "07:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001"
+      ]
+     },
+     {
+      "key": "A_full",
+      "kind": "strength",
+      "name": "BETA full session",
+      "start": "09:00",
+      "end": "10:00",
+      "minutes": [
+       60,
+       60
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": {
+       "key": "A_full",
+       "name": "BETA full session",
+       "where": "beta",
+       "stage": "low",
+       "rpe_cap": 8.0,
+       "volume_change_pct": -30,
+       "items": [
+        {
+         "exercise": "safety_squat_bar_squat",
+         "name": "safety squat bar squat",
+         "role": "main",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 8.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "RDY-002"
+         ]
+        },
+        {
+         "exercise": "overhead_press",
+         "name": "standing barbell press",
+         "role": "main",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 8.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "RDY-002"
+         ]
+        },
+        {
+         "exercise": "weighted_pull_up",
+         "name": "weighted pull-up",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          4,
+          6
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "hang_power_clean",
+         "name": "hang power clean (bumpers)",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          2,
+          2
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": true,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "farmer_carry",
+         "name": "farmer carry (heaviest DBs)",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": null,
+         "seconds": null,
+         "metres": 40,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "neck_isometrics_4way",
+         "name": "4-way neck isometrics at 60-75% effort",
+         "role": "accessory",
+         "sets": [
+          1,
+          2
+         ],
+         "reps": null,
+         "seconds": [
+          20,
+          20
+         ],
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "HEAD-005"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "RDY-002"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "CYC-005",
+       "STR-003",
+       "RDY-002"
+      ]
+     },
+     {
+      "key": "SKL-003",
+      "kind": "skill",
+      "name": "MMA transitions block with a partner (wall-walk get-ups, strike-to-shot entries, clinch to body-lock trips, ground-and-pound on pads, half guard with strikes as touches)",
+      "start": null,
+      "end": null,
+      "minutes": [
+       30,
+       40
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [
+       "7-8 oz MMA gloves, strikes as touches (HEAD-004)",
+       "technique and positional/flow rounds only"
+      ],
+      "notes": [
+       "once this cycle: after a class or at an open mat, with a partner"
+      ],
+      "lifting": null,
+      "rules": [
+       "SKL-003",
+       "HEAD-004",
+       "RDY-008",
+       "RDY-002",
+       "OCC-003"
+      ]
+     }
+    ],
+    "busy_shift": [],
+    "dropped": [
+     {
+      "what": "Muay Thai - All Levels",
+      "why": "flex: only on a green day",
+      "rules": [
+       "LOAD-002"
+      ],
+      "exercise": null
+     }
+    ],
+    "sleep": {
+     "lights_out": [
+      "22:00",
+      "22:30"
+     ],
+     "wake": [
+      "06:30",
+      "07:00"
+     ],
+     "caffeine": {
+      "mg_max": null,
+      "last": "13:00",
+      "dose_mg_max": null,
+      "per_24h_mg_max": null,
+      "notes": []
+     },
+     "notes": [],
+     "rules": [
+      "SLP-005"
+     ]
+    },
+    "load": {
+     "hours": 1.0,
+     "rolling_hours": 3.7,
+     "envelope": [
+      14.0,
+      16.0
+     ],
+     "busy_station": [],
+     "rules": [
+      "LOAD-001"
+     ]
+    },
+    "nutrition": null,
+    "health": [],
+    "alerts": [],
+    "notes": [],
+    "rules": [
+     "CYC-001",
+     "CYC-005",
+     "SLP-005",
+     "CYC-002",
+     "CYC-004",
+     "RDY-008",
+     "RDY-002",
+     "OCC-003",
+     "RDY-001",
+     "MOB-001",
+     "STR-001",
+     "STR-003",
+     "SKL-003",
+     "HEAD-004",
+     "LOAD-002",
+     "NUT-012",
+     "NUT-002",
+     "NUT-001",
+     "TEST-001",
+     "MED-001",
+     "SLP-008",
+     "TEST-002",
+     "BC-004",
+     "BC-001",
+     "MED-002",
+     "MED-004",
+     "MED-005"
+    ]
+   },
+   "runs": [
+    {
+     "key": "2027-01-23:A_full",
+     "session": "A_full",
+     "date": "2027-01-23",
+     "title": "BETA full session",
+     "where": "beta",
+     "where_name": "beta",
+     "start": "09:00",
+     "rpe_cap": 8.0,
+     "must_do_sets": 2,
+     "blocks": [
+      {
+       "type": "lift",
+       "id": "safety_squat_bar_squat",
+       "label": "safety squat bar squat",
+       "role": "main",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": [
+        145.0,
+        145.0
+       ],
+       "load_mode": "total",
+       "pct_tm": [
+        72.0,
+        72.0
+       ],
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": 8.0,
+       "rir": null,
+       "must_do_sets": 2,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": {
+        "name": "safety_squat_bar",
+        "lb": 70.0,
+        "sleeves": 2
+       },
+       "warmups": [
+        {
+         "reps": 8,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 3,
+         "load_lb": 120.0,
+         "bar": false
+        }
+       ],
+       "rest_s": 180,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "RDY-002",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "lift",
+       "id": "overhead_press",
+       "label": "standing barbell press",
+       "role": "main",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": [
+        145.0,
+        145.0
+       ],
+       "load_mode": "total",
+       "pct_tm": [
+        72.0,
+        72.0
+       ],
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": 8.0,
+       "rir": null,
+       "must_do_sets": 2,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [
+        {
+         "reps": 5,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 3,
+         "load_lb": 95.0,
+         "bar": false
+        },
+        {
+         "reps": 1,
+         "load_lb": 135.0,
+         "bar": false
+        }
+       ],
+       "rest_s": 180,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "RDY-002",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "lift",
+       "id": "weighted_pull_up",
+       "label": "weighted pull-up",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        4,
+        6
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "added",
+       "pct_tm": null,
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": 2,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [
+        {
+         "reps": 3,
+         "load_lb": null,
+         "bar": true
+        }
+       ],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "lift",
+       "id": "hang_power_clean",
+       "label": "hang power clean (bumpers)",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": [
+        2,
+        2
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "total",
+       "pct_tm": null,
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": true,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [],
+       "rest_s": 120,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "farmer_carry",
+       "label": "farmer carry (heaviest DBs)",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": null,
+       "seconds": null,
+       "metres": 40,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      },
+      {
+       "type": "hold",
+       "id": "neck_isometrics_4way",
+       "label": "4-way neck isometrics at 60-75% effort",
+       "role": "accessory",
+       "sets": [
+        1,
+        2
+       ],
+       "reps": null,
+       "seconds": [
+        20,
+        20
+       ],
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "HEAD-005"
+       ]
+      }
+     ],
+     "notes": [],
+     "rules": [
+      "STR-001",
+      "CYC-005",
+      "STR-003",
+      "RDY-002",
+      "STR-010"
+     ]
+    }
+   ]
+  },
+  {
+   "record": {
+    "date": "2027-01-24",
+    "weekday": "Sun",
+    "position": "B",
+    "template": "B",
+    "block": 0,
+    "cycle": 1,
+    "quarter": null,
+    "on_duty": false,
+    "unload": false,
+    "volume_change_pct": 0,
+    "away": null,
+    "readiness": {
+     "state": "amber",
+     "reasons": [
+      {
+       "text": "A sample day for the app's tests",
+       "rules": [
+        "RDY-008"
+       ],
+       "state": null
+      }
+     ],
+     "sleep_h": null,
+     "sleep_source": null,
+     "gate": null,
+     "reactive_unload": false,
+     "sauna_not_before": null,
+     "limits": {
+      "rounds": "flow",
+      "sparring": false,
+      "intervals": false,
+      "strength_volume_change_pct": -30,
+      "top_sets": false
+     },
+     "unmeasured": [],
+     "rules": [
+      "RDY-008",
+      "RDY-002",
+      "OCC-003",
+      "RDY-001"
+     ]
+    },
+    "prompts": [
+     {
+      "kind": "morning_checkin",
+      "text": "No Oura reading this morning. How did you sleep, and how do you feel?",
+      "rules": [
+       "RDY-008"
+      ],
+      "shift_date": null
+     }
+    ],
+    "sessions": [
+     {
+      "key": "MOB-001",
+      "kind": "mobility",
+      "name": "Daily mobility before breakfast",
+      "start": "07:00",
+      "end": "07:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001"
+      ]
+     },
+     {
+      "key": "zone2",
+      "kind": "zone2",
+      "name": "Zone 2 outdoors: gravel ride or dog ruck",
+      "start": "07:45",
+      "end": "09:15",
+      "minutes": [
+       90,
+       90
+      ],
+      "where": "outdoors",
+      "where_name": "outdoors",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "0 min of dedicated Zone 2 in the last 7 days; 90-90 min closes the gap to 150-180 (COND-002)"
+      ],
+      "lifting": null,
+      "rules": [
+       "COND-002",
+       "COND-006",
+       "CYC-005"
+      ]
+     },
+     {
+      "key": "MOB-002",
+      "kind": "mobility",
+      "name": "Dim lights, then end-range mobility with the roundhouse hip-turnover drills",
+      "start": "18:00",
+      "end": "18:20",
+      "minutes": [
+       20,
+       20
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-002",
+       "MOB-003",
+       "SLP-006"
+      ]
+     }
+    ],
+    "busy_shift": [],
+    "dropped": [
+     {
+      "what": "Kudo Workshop",
+      "why": "flex: only on a green day",
+      "rules": [
+       "LOAD-002"
+      ],
+      "exercise": null
+     },
+     {
+      "what": "No-Gi Drilling",
+      "why": "flex: only on a green day",
+      "rules": [
+       "LOAD-002"
+      ],
+      "exercise": null
+     }
+    ],
+    "sleep": {
+     "lights_out": [
+      "19:30",
+      "20:00"
+     ],
+     "wake": [
+      "02:55",
+      "02:55"
+     ],
+     "caffeine": {
+      "mg_max": 200,
+      "last": "10:00",
+      "dose_mg_max": null,
+      "per_24h_mg_max": null,
+      "notes": []
+     },
+     "notes": [
+      "21:00-21:30 before a report at another station",
+      "none after 14:00",
+      "dim from 18:00; no bright screens in bed"
+     ],
+     "rules": [
+      "SLP-002"
+     ]
+    },
+    "load": {
+     "hours": 1.8,
+     "rolling_hours": 5.5,
+     "envelope": [
+      14.0,
+      16.0
+     ],
+     "busy_station": [],
+     "rules": [
+      "LOAD-001"
+     ]
+    },
+    "nutrition": null,
+    "health": [],
+    "alerts": [],
+    "notes": [],
+    "rules": [
+     "CYC-001",
+     "CYC-005",
+     "LOAD-005",
+     "SLP-002",
+     "CYC-002",
+     "CYC-004",
+     "RDY-008",
+     "RDY-002",
+     "OCC-003",
+     "RDY-001",
+     "MOB-001",
+     "COND-002",
+     "COND-006",
+     "MOB-002",
+     "MOB-003",
+     "SLP-006",
+     "LOAD-002",
+     "NUT-012",
+     "NUT-002",
+     "NUT-001",
+     "NUT-011",
+     "TEST-001",
+     "MED-001",
+     "SLP-008",
+     "TEST-002",
+     "MED-002",
+     "MED-004",
+     "MED-005"
+    ]
+   },
+   "runs": []
+  },
+  {
+   "record": {
+    "date": "2027-01-25",
+    "weekday": "Mon",
+    "position": "S",
+    "template": "S",
+    "block": 0,
+    "cycle": 2,
+    "quarter": null,
+    "on_duty": true,
+    "unload": false,
+    "volume_change_pct": 0,
+    "away": null,
+    "readiness": {
+     "state": "green",
+     "reasons": [
+      {
+       "text": "A sample day for the app's tests",
+       "rules": [
+        "RDY-008"
+       ],
+       "state": null
+      }
+     ],
+     "sleep_h": null,
+     "sleep_source": null,
+     "gate": null,
+     "reactive_unload": false,
+     "sauna_not_before": null,
+     "limits": {},
+     "unmeasured": [],
+     "rules": [
+      "RDY-008"
+     ]
+    },
+    "prompts": [
+     {
+      "kind": "morning_checkin",
+      "text": "No Oura reading this morning. How did you sleep, and how do you feel?",
+      "rules": [
+       "RDY-008"
+      ],
+      "shift_date": null
+     }
+    ],
+    "sessions": [
+     {
+      "key": "S1",
+      "kind": "strength",
+      "name": "S1 lower",
+      "start": "08:00",
+      "end": "08:25",
+      "minutes": [
+       25,
+       25
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": {
+       "key": "S1",
+       "name": "S1 lower",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "trap_bar_deadlift",
+         "name": "hex bar deadlift",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "romanian_deadlift",
+         "name": "Romanian deadlift (RDL)",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "copenhagen_plank",
+         "name": "Copenhagen plank",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": null,
+         "seconds": [
+          25,
+          25
+         ],
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        },
+        {
+         "exercise": "tibialis_raise",
+         "name": "tibialis raise",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          20,
+          20
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001"
+      ]
+     },
+     {
+      "key": "S2",
+      "kind": "strength",
+      "name": "S2 upper",
+      "start": "08:25",
+      "end": "08:50",
+      "minutes": [
+       25,
+       25
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": {
+       "key": "S2",
+       "name": "S2 upper",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "seated_db_press",
+         "name": "seated DB press",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [
+          "pick a load you'd rate RPE 6 at most"
+         ],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "pendlay_row",
+         "name": "Pendlay row",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "cuff_external_rotation",
+         "name": "cuff external rotation and YTW (bands)",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          15,
+          15
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001"
+      ]
+     },
+     {
+      "key": "M7_M9",
+      "kind": "skill",
+      "name": "M7 shadowboxing or M8 solo grappling (sprawls, shot entries, technical stand-ups), then M9 imagery",
+      "start": "14:00",
+      "end": "14:20",
+      "minutes": [
+       20,
+       20
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "SKL-009",
+       "SKL-003",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M4",
+      "kind": "module",
+      "name": "M4 tendon isometrics, neck and grip",
+      "start": "19:00",
+      "end": "19:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "STR-007",
+       "HEAD-005",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M6",
+      "kind": "mobility",
+      "name": "M6 mobility, with the roundhouse hip-turnover drills",
+      "start": "19:10",
+      "end": "19:20",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001",
+       "MOB-003",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M3",
+      "kind": "zone2",
+      "name": "M3 Zone 2 on the treadmill or elliptical",
+      "start": "19:20",
+      "end": "19:40",
+      "minutes": [
+       20,
+       20
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "COND-010",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M10",
+      "kind": "skill",
+      "name": "M10 film: one sequence, notes for the next class",
+      "start": "21:00",
+      "end": "21:15",
+      "minutes": [
+       15,
+       15
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "SKL-009",
+       "SKL-004"
+      ]
+     },
+     {
+      "key": "M11",
+      "kind": "module",
+      "name": "M11 downshift: cyclic sighing before the bunk",
+      "start": "21:15",
+      "end": "21:20",
+      "minutes": [
+       5,
+       5
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "REC-004",
+       "OCC-006"
+      ]
+     }
+    ],
+    "busy_shift": [
+     {
+      "key": "S1",
+      "kind": "strength",
+      "name": "S1 lower",
+      "start": "08:00",
+      "end": "08:15",
+      "minutes": [
+       15,
+       15
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "busy shift: only the first 2 working sets of each main lift, and only if a 15-min window opens; the rest is dropped (OCC-006, LOAD-002)"
+      ],
+      "lifting": {
+       "key": "S1",
+       "name": "S1 lower",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "trap_bar_deadlift",
+         "name": "hex bar deadlift",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "romanian_deadlift",
+         "name": "Romanian deadlift (RDL)",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "copenhagen_plank",
+         "name": "Copenhagen plank",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": null,
+         "seconds": [
+          25,
+          25
+         ],
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        },
+        {
+         "exercise": "tibialis_raise",
+         "name": "tibialis raise",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          20,
+          20
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001",
+       "LOAD-002"
+      ]
+     },
+     {
+      "key": "S2",
+      "kind": "strength",
+      "name": "S2 upper",
+      "start": "08:25",
+      "end": "08:40",
+      "minutes": [
+       15,
+       15
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "busy shift: only the first 2 working sets of each main lift, and only if a 15-min window opens; the rest is dropped (OCC-006, LOAD-002)"
+      ],
+      "lifting": {
+       "key": "S2",
+       "name": "S2 upper",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "seated_db_press",
+         "name": "seated DB press",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [
+          "pick a load you'd rate RPE 6 at most"
+         ],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "pendlay_row",
+         "name": "Pendlay row",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "cuff_external_rotation",
+         "name": "cuff external rotation and YTW (bands)",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          15,
+          15
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001",
+       "LOAD-002"
+      ]
+     },
+     {
+      "key": "M4",
+      "kind": "module",
+      "name": "M4 tendon isometrics, neck and grip",
+      "start": "19:00",
+      "end": "19:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "STR-007",
+       "HEAD-005",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M6",
+      "kind": "mobility",
+      "name": "M6 mobility, with the roundhouse hip-turnover drills",
+      "start": "19:10",
+      "end": "19:20",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001",
+       "MOB-003",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M11",
+      "kind": "module",
+      "name": "M11 downshift: cyclic sighing before the bunk",
+      "start": "21:15",
+      "end": "21:20",
+      "minutes": [
+       5,
+       5
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "REC-004",
+       "OCC-006"
+      ]
+     }
+    ],
+    "dropped": [],
+    "sleep": {
+     "lights_out": null,
+     "wake": null,
+     "caffeine": {
+      "mg_max": 200,
+      "last": "15:00",
+      "dose_mg_max": 100,
+      "per_24h_mg_max": 400,
+      "notes": []
+     },
+     "notes": [
+      "20-30 min when allowed; on tone-out give sleep inertia 60-90 s (move, bright light, cold water)",
+      "eye mask, earplugs, cool room"
+     ],
+     "rules": [
+      "SLP-003"
+     ]
+    },
+    "load": {
+     "hours": 1.7,
+     "rolling_hours": 7.2,
+     "envelope": [
+      14.0,
+      16.0
+     ],
+     "busy_station": [],
+     "rules": [
+      "LOAD-001"
+     ]
+    },
+    "nutrition": null,
+    "health": [],
+    "alerts": [],
+    "notes": [],
+    "rules": [
+     "CYC-001",
+     "CYC-005",
+     "OCC-001",
+     "CYC-002",
+     "CYC-004",
+     "RDY-008",
+     "STR-001",
+     "OCC-006",
+     "STR-003",
+     "TEST-001",
+     "SKL-009",
+     "SKL-003",
+     "STR-007",
+     "HEAD-005",
+     "MOB-001",
+     "MOB-003",
+     "COND-010",
+     "SKL-004",
+     "REC-004",
+     "SLP-003",
+     "NUT-012",
+     "NUT-002",
+     "NUT-001",
+     "NUT-011",
+     "LOAD-004",
+     "NUT-004",
+     "NUT-005",
+     "NUT-006"
+    ]
+   },
+   "runs": [
+    {
+     "key": "2027-01-25:S1",
+     "session": "S1",
+     "date": "2027-01-25",
+     "title": "S1 lower",
+     "where": "station",
+     "where_name": "station",
+     "start": "08:00",
+     "rpe_cap": 6.0,
+     "must_do_sets": 2,
+     "blocks": [
+      {
+       "type": "lift",
+       "id": "trap_bar_deadlift",
+       "label": "hex bar deadlift",
+       "role": "main",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": [
+        145.0,
+        145.0
+       ],
+       "load_mode": "total",
+       "pct_tm": [
+        72.0,
+        72.0
+       ],
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": 6.0,
+       "rir": null,
+       "must_do_sets": 2,
+       "cluster_reps_max": 3,
+       "power": false,
+       "bar": {
+        "name": "hex_bar",
+        "lb": 55.0,
+        "sleeves": 2
+       },
+       "warmups": [
+        {
+         "reps": 8,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 3,
+         "load_lb": 105.0,
+         "bar": false
+        }
+       ],
+       "rest_s": 180,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "lift",
+       "id": "romanian_deadlift",
+       "label": "Romanian deadlift (RDL)",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "total",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": 2,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      },
+      {
+       "type": "hold",
+       "id": "copenhagen_plank",
+       "label": "Copenhagen plank",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": null,
+       "seconds": [
+        25,
+        25
+       ],
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-007"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "tibialis_raise",
+       "label": "tibialis raise",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": [
+        20,
+        20
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-007"
+       ]
+      }
+     ],
+     "notes": [],
+     "rules": [
+      "STR-001",
+      "OCC-001",
+      "OCC-006",
+      "STR-003",
+      "TEST-001",
+      "STR-010"
+     ]
+    },
+    {
+     "key": "2027-01-25:S2",
+     "session": "S2",
+     "date": "2027-01-25",
+     "title": "S2 upper",
+     "where": "station",
+     "where_name": "station",
+     "start": "08:25",
+     "rpe_cap": 6.0,
+     "must_do_sets": 2,
+     "blocks": [
+      {
+       "type": "lift",
+       "id": "seated_db_press",
+       "label": "seated DB press",
+       "role": "main",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "total",
+       "pct_tm": [
+        72.0,
+        72.0
+       ],
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": 6.0,
+       "rir": null,
+       "must_do_sets": 2,
+       "cluster_reps_max": 3,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": 180,
+       "notes": [
+        "pick a load you'd rate RPE 6 at most"
+       ],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "lift",
+       "id": "pendlay_row",
+       "label": "Pendlay row",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "total",
+       "pct_tm": null,
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": 2,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "cuff_external_rotation",
+       "label": "cuff external rotation and YTW (bands)",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": [
+        15,
+        15
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      }
+     ],
+     "notes": [],
+     "rules": [
+      "STR-001",
+      "OCC-001",
+      "OCC-006",
+      "STR-003",
+      "TEST-001",
+      "STR-010"
+     ]
+    }
+   ]
+  },
+  {
+   "record": {
+    "date": "2027-01-26",
+    "weekday": "Tue",
+    "position": "R",
+    "template": "R",
+    "block": 0,
+    "cycle": 2,
+    "quarter": null,
+    "on_duty": false,
+    "unload": false,
+    "volume_change_pct": 0,
+    "away": null,
+    "readiness": {
+     "state": "amber",
+     "reasons": [
+      {
+       "text": "A sample day for the app's tests",
+       "rules": [
+        "RDY-008"
+       ],
+       "state": null
+      }
+     ],
+     "sleep_h": null,
+     "sleep_source": null,
+     "gate": null,
+     "reactive_unload": false,
+     "sauna_not_before": null,
+     "limits": {
+      "rounds": "flow",
+      "sparring": false,
+      "lifting": false,
+      "muay_thai_pads_max_pct": 70,
+      "sauna": false
+     },
+     "unmeasured": [],
+     "rules": [
+      "RDY-008",
+      "RDY-004",
+      "RDY-005",
+      "LOAD-004",
+      "OCC-003"
+     ]
+    },
+    "prompts": [
+     {
+      "kind": "morning_checkin",
+      "text": "No Oura reading this morning. How did you sleep, and how do you feel?",
+      "rules": [
+       "RDY-008"
+      ],
+      "shift_date": null
+     },
+     {
+      "kind": "shift_checkin",
+      "text": "Log yesterday's shift: calls, CPR minutes, heavy lifts, minutes on air at a fire, strain",
+      "rules": [
+       "LOAD-004",
+       "RDY-005"
+      ],
+      "shift_date": "2027-01-25"
+     }
+    ],
+    "sessions": [
+     {
+      "key": "class_1030",
+      "kind": "classes",
+      "name": "Nogi Jiu-Jitsu - All Levels (Daniel Saunders)",
+      "start": "10:30",
+      "end": "12:00",
+      "minutes": [
+       90,
+       90
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [
+       "technique and positional/flow rounds only"
+      ],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "SKL-001",
+       "RDY-004",
+       "RDY-008",
+       "RDY-005"
+      ]
+     },
+     {
+      "key": "class_1200",
+      "kind": "classes",
+      "name": "Muay Thai - All Levels (Reginald James)",
+      "start": "12:20",
+      "end": "13:00",
+      "minutes": [
+       40,
+       40
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": false,
+      "counts": true,
+      "optional": true,
+      "sparring": false,
+      "coach": null,
+      "caps": [
+       "technique and positional/flow rounds only",
+       "pads at 70% or less",
+       "no sparring",
+       "head power 30% or less"
+      ],
+      "notes": [
+       "you get there about 12:20",
+       "an option at amber: go if you feel good (RDY-004, LOAD-002)"
+      ],
+      "lifting": null,
+      "rules": [
+       "SKL-001",
+       "RDY-004",
+       "RDY-008",
+       "RDY-005",
+       "HEAD-001"
+      ]
+     },
+     {
+      "key": "walk",
+      "kind": "walk",
+      "name": "Easy dog walk or ruck (outdoor light)",
+      "start": "15:00",
+      "end": "15:45",
+      "minutes": [
+       30,
+       45
+      ],
+      "where": "outdoors",
+      "where_name": "outdoors",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "COND-006",
+       "SLP-006"
+      ]
+     },
+     {
+      "key": "MOB-002",
+      "kind": "mobility",
+      "name": "End-range mobility (PAILs/RAILs, pancake, Cossack, Jefferson curl, German hang) with the roundhouse hip-turnover drills",
+      "start": "19:00",
+      "end": "19:30",
+      "minutes": [
+       20,
+       30
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-002",
+       "MOB-003"
+      ]
+     }
+    ],
+    "busy_shift": [],
+    "dropped": [
+     {
+      "what": "Intro to Muay Thai Sparring",
+      "why": "an evening class on Day R only on green (the gate is amber)",
+      "rules": [
+       "RDY-004"
+      ],
+      "exercise": null
+     },
+     {
+      "what": "Sauna at the YMCA",
+      "why": "not today",
+      "rules": [
+       "RDY-008",
+       "RDY-004",
+       "RDY-005",
+       "REC-001"
+      ],
+      "exercise": null
+     }
+    ],
+    "sleep": {
+     "lights_out": [
+      "22:00",
+      "22:30"
+     ],
+     "wake": null,
+     "caffeine": {
+      "mg_max": 200,
+      "last": "12:00",
+      "dose_mg_max": null,
+      "per_24h_mg_max": null,
+      "notes": []
+     },
+     "notes": [
+      "sleep at home immediately (RDY-005); no caffeine before it",
+      "<= 30 min, before 15:00, only if needed"
+     ],
+     "rules": [
+      "SLP-004"
+     ]
+    },
+    "load": {
+     "hours": 2.7,
+     "rolling_hours": 9.8,
+     "envelope": [
+      14.0,
+      16.0
+     ],
+     "busy_station": [],
+     "rules": [
+      "LOAD-001"
+     ]
+    },
+    "nutrition": null,
+    "health": [],
+    "alerts": [],
+    "notes": [],
+    "rules": [
+     "CYC-001",
+     "RDY-004",
+     "RDY-005",
+     "SLP-004",
+     "CYC-002",
+     "CYC-004",
+     "RDY-008",
+     "LOAD-004",
+     "OCC-003",
+     "SKL-001",
+     "HEAD-001",
+     "COND-006",
+     "SLP-006",
+     "MOB-002",
+     "MOB-003",
+     "REC-001",
+     "NUT-012",
+     "NUT-002",
+     "NUT-001",
+     "NUT-011"
+    ]
+   },
+   "runs": []
+  },
+  {
+   "record": {
+    "date": "2027-01-27",
+    "weekday": "Wed",
+    "position": "A",
+    "template": "A",
+    "block": 0,
+    "cycle": 2,
+    "quarter": null,
+    "on_duty": false,
+    "unload": false,
+    "volume_change_pct": 0,
+    "away": null,
+    "readiness": {
+     "state": "green",
+     "reasons": [
+      {
+       "text": "A sample day for the app's tests",
+       "rules": [
+        "RDY-008"
+       ],
+       "state": null
+      }
+     ],
+     "sleep_h": null,
+     "sleep_source": null,
+     "gate": null,
+     "reactive_unload": false,
+     "sauna_not_before": null,
+     "limits": {},
+     "unmeasured": [],
+     "rules": [
+      "RDY-008",
+      "RDY-001",
+      "RDY-002"
+     ]
+    },
+    "prompts": [
+     {
+      "kind": "morning_checkin",
+      "text": "No Oura reading this morning. How did you sleep, and how do you feel?",
+      "rules": [
+       "RDY-008"
+      ],
+      "shift_date": null
+     }
+    ],
+    "sessions": [
+     {
+      "key": "MOB-001",
+      "kind": "mobility",
+      "name": "Daily mobility before breakfast",
+      "start": "07:00",
+      "end": "07:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001"
+      ]
+     },
+     {
+      "key": "A_primer",
+      "kind": "strength",
+      "name": "BETA power primer",
+      "start": "09:55",
+      "end": "10:20",
+      "minutes": [
+       25,
+       25
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": {
+       "key": "A_primer",
+       "name": "BETA power primer",
+       "where": "beta",
+       "stage": "low",
+       "rpe_cap": 8.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "countermovement_jump",
+         "name": "countermovement jump",
+         "role": "accessory",
+         "sets": [
+          1,
+          1
+         ],
+         "reps": [
+          3,
+          3
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "RDY-002",
+          "TEST-003"
+         ]
+        },
+        {
+         "exercise": "med_ball_scoop_toss",
+         "name": "med-ball scoop toss",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          3,
+          3
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "hang_power_clean",
+         "name": "hang power clean (bumpers)",
+         "role": "accessory",
+         "sets": [
+          4,
+          4
+         ],
+         "reps": [
+          2,
+          2
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          70.0,
+          70.0
+         ],
+         "load_lb": [
+          140.0,
+          140.0
+         ],
+         "rpe": null,
+         "rpe_cap": 8.0,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": true,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "rotational_med_ball_throw",
+         "name": "rotational med-ball throw",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          3,
+          3
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": true,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "CYC-005",
+       "STR-003"
+      ]
+     },
+     {
+      "key": "class_1030",
+      "kind": "classes",
+      "name": "BJJ Class - All Levels (gi) (Daniel Saunders)",
+      "start": "10:30",
+      "end": "12:00",
+      "minutes": [
+       90,
+       90
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "live rounds OK (SKL-001)"
+      ],
+      "lifting": null,
+      "rules": [
+       "SKL-001"
+      ]
+     },
+     {
+      "key": "class_1200",
+      "kind": "classes",
+      "name": "Muay Thai - All Levels (Reginald James)",
+      "start": "12:20",
+      "end": "13:00",
+      "minutes": [
+       40,
+       40
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [
+       "head power 30% or less"
+      ],
+      "notes": [
+       "you get there about 12:20"
+      ],
+      "lifting": null,
+      "rules": [
+       "SKL-001",
+       "HEAD-001"
+      ]
+     },
+     {
+      "key": "A_post",
+      "kind": "strength",
+      "name": "BETA pull, carry and neck",
+      "start": "13:00",
+      "end": "13:30",
+      "minutes": [
+       30,
+       30
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": {
+       "key": "A_post",
+       "name": "BETA pull, carry and neck",
+       "where": "beta",
+       "stage": "low",
+       "rpe_cap": 8.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "weighted_pull_up",
+         "name": "weighted pull-up",
+         "role": "accessory",
+         "sets": [
+          3,
+          4
+         ],
+         "reps": [
+          3,
+          6
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "farmer_carry",
+         "name": "farmer carry (heaviest DBs)",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": null,
+         "seconds": null,
+         "metres": 40,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "neck_isometrics_4way",
+         "name": "4-way neck isometrics at 60-75% effort",
+         "role": "accessory",
+         "sets": [
+          2,
+          3
+         ],
+         "reps": null,
+         "seconds": [
+          20,
+          20
+         ],
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "HEAD-005"
+         ]
+        },
+        {
+         "exercise": "dead_hang",
+         "name": "dead hang",
+         "role": "accessory",
+         "sets": [
+          1,
+          1
+         ],
+         "reps": null,
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": true,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-008"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "HEAD-005",
+       "STR-003"
+      ]
+     },
+     {
+      "key": "sauna",
+      "kind": "sauna",
+      "name": "Sauna at the YMCA",
+      "start": "13:30",
+      "end": "13:50",
+      "minutes": [
+       15,
+       20
+      ],
+      "where": "ymca",
+      "where_name": "ymca",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "Before: rehydrate first (>= 500 ml with sodium)"
+      ],
+      "lifting": null,
+      "rules": [
+       "REC-001"
+      ]
+     },
+     {
+      "key": "SKL-003",
+      "kind": "skill",
+      "name": "MMA transitions block with a partner (wall-walk get-ups, strike-to-shot entries, clinch to body-lock trips, ground-and-pound on pads, half guard with strikes as touches)",
+      "start": null,
+      "end": null,
+      "minutes": [
+       30,
+       40
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [
+       "7-8 oz MMA gloves, strikes as touches (HEAD-004)"
+      ],
+      "notes": [
+       "once this cycle: after a class or at an open mat, with a partner"
+      ],
+      "lifting": null,
+      "rules": [
+       "SKL-003",
+       "HEAD-004"
+      ]
+     }
+    ],
+    "busy_shift": [],
+    "dropped": [],
+    "sleep": {
+     "lights_out": [
+      "22:00",
+      "22:30"
+     ],
+     "wake": [
+      "06:30",
+      "07:00"
+     ],
+     "caffeine": {
+      "mg_max": null,
+      "last": "13:00",
+      "dose_mg_max": null,
+      "per_24h_mg_max": null,
+      "notes": []
+     },
+     "notes": [],
+     "rules": [
+      "SLP-005"
+     ]
+    },
+    "load": {
+     "hours": 3.1,
+     "rolling_hours": 12.9,
+     "envelope": [
+      14.0,
+      16.0
+     ],
+     "busy_station": [],
+     "rules": [
+      "LOAD-001"
+     ]
+    },
+    "nutrition": null,
+    "health": [],
+    "alerts": [],
+    "notes": [],
+    "rules": [
+     "CYC-001",
+     "CYC-005",
+     "SLP-005",
+     "CYC-002",
+     "CYC-004",
+     "RDY-008",
+     "RDY-001",
+     "RDY-002",
+     "MOB-001",
+     "STR-001",
+     "STR-003",
+     "SKL-001",
+     "HEAD-001",
+     "HEAD-005",
+     "REC-001",
+     "SKL-003",
+     "HEAD-004",
+     "NUT-012",
+     "NUT-002",
+     "NUT-001",
+     "NUT-011",
+     "TEST-001",
+     "MED-001",
+     "SLP-008",
+     "TEST-002",
+     "BC-004",
+     "BC-001",
+     "MED-002",
+     "MED-004",
+     "MED-005"
+    ]
+   },
+   "runs": [
+    {
+     "key": "2027-01-27:A_primer",
+     "session": "A_primer",
+     "date": "2027-01-27",
+     "title": "BETA power primer",
+     "where": "beta",
+     "where_name": "beta",
+     "start": "09:55",
+     "rpe_cap": 8.0,
+     "must_do_sets": null,
+     "blocks": [
+      {
+       "type": "sets",
+       "id": "countermovement_jump",
+       "label": "countermovement jump",
+       "role": "accessory",
+       "sets": [
+        1,
+        1
+       ],
+       "reps": [
+        3,
+        3
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "RDY-002",
+        "TEST-003"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "med_ball_scoop_toss",
+       "label": "med-ball scoop toss",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        3,
+        3
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      },
+      {
+       "type": "lift",
+       "id": "hang_power_clean",
+       "label": "hang power clean (bumpers)",
+       "role": "accessory",
+       "sets": [
+        4,
+        4
+       ],
+       "reps": [
+        2,
+        2
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": [
+        140.0,
+        140.0
+       ],
+       "load_mode": "total",
+       "pct_tm": [
+        70.0,
+        70.0
+       ],
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": 8.0,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": true,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [
+        {
+         "reps": 8,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 5,
+         "load_lb": 95.0,
+         "bar": false
+        },
+        {
+         "reps": 1,
+         "load_lb": 135.0,
+         "bar": false
+        }
+       ],
+       "rest_s": 120,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "rotational_med_ball_throw",
+       "label": "rotational med-ball throw",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        3,
+        3
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": true,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      }
+     ],
+     "notes": [],
+     "rules": [
+      "STR-001",
+      "CYC-005",
+      "STR-003",
+      "STR-010"
+     ]
+    },
+    {
+     "key": "2027-01-27:A_post",
+     "session": "A_post",
+     "date": "2027-01-27",
+     "title": "BETA pull, carry and neck",
+     "where": "beta",
+     "where_name": "beta",
+     "start": "13:00",
+     "rpe_cap": 8.0,
+     "must_do_sets": null,
+     "blocks": [
+      {
+       "type": "lift",
+       "id": "weighted_pull_up",
+       "label": "weighted pull-up",
+       "role": "accessory",
+       "sets": [
+        3,
+        4
+       ],
+       "reps": [
+        3,
+        6
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "added",
+       "pct_tm": null,
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": 2,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [
+        {
+         "reps": 3,
+         "load_lb": null,
+         "bar": true
+        }
+       ],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "farmer_carry",
+       "label": "farmer carry (heaviest DBs)",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": null,
+       "seconds": null,
+       "metres": 40,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      },
+      {
+       "type": "hold",
+       "id": "neck_isometrics_4way",
+       "label": "4-way neck isometrics at 60-75% effort",
+       "role": "accessory",
+       "sets": [
+        2,
+        3
+       ],
+       "reps": null,
+       "seconds": [
+        20,
+        20
+       ],
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "HEAD-005"
+       ]
+      },
+      {
+       "type": "hold",
+       "id": "dead_hang",
+       "label": "dead hang",
+       "role": "accessory",
+       "sets": [
+        1,
+        1
+       ],
+       "reps": null,
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": true,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-008"
+       ]
+      }
+     ],
+     "notes": [],
+     "rules": [
+      "STR-001",
+      "HEAD-005",
+      "STR-003",
+      "STR-010"
+     ]
+    }
+   ]
+  },
+  {
+   "record": {
+    "date": "2027-01-28",
+    "weekday": "Thu",
+    "position": "B",
+    "template": "B",
+    "block": 0,
+    "cycle": 2,
+    "quarter": null,
+    "on_duty": false,
+    "unload": false,
+    "volume_change_pct": 0,
+    "away": null,
+    "readiness": {
+     "state": "green",
+     "reasons": [
+      {
+       "text": "A sample day for the app's tests",
+       "rules": [
+        "RDY-008"
+       ],
+       "state": null
+      }
+     ],
+     "sleep_h": null,
+     "sleep_source": null,
+     "gate": null,
+     "reactive_unload": false,
+     "sauna_not_before": null,
+     "limits": {},
+     "unmeasured": [],
+     "rules": [
+      "RDY-008",
+      "RDY-001"
+     ]
+    },
+    "prompts": [
+     {
+      "kind": "morning_checkin",
+      "text": "No Oura reading this morning. How did you sleep, and how do you feel?",
+      "rules": [
+       "RDY-008"
+      ],
+      "shift_date": null
+     }
+    ],
+    "sessions": [
+     {
+      "key": "MOB-001",
+      "kind": "mobility",
+      "name": "Daily mobility before breakfast",
+      "start": "07:00",
+      "end": "07:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001"
+      ]
+     },
+     {
+      "key": "zone2",
+      "kind": "zone2",
+      "name": "Zone 2 outdoors: gravel ride or dog ruck",
+      "start": "07:45",
+      "end": "09:15",
+      "minutes": [
+       45,
+       90
+      ],
+      "where": "outdoors",
+      "where_name": "outdoors",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "No heart-rate data for the last 7 days: 45-90 min (COND-002)"
+      ],
+      "lifting": null,
+      "rules": [
+       "COND-002",
+       "COND-006"
+      ]
+     },
+     {
+      "key": "class_1030",
+      "kind": "classes",
+      "name": "Nogi Jiu-Jitsu - All Levels (Daniel Saunders)",
+      "start": "10:30",
+      "end": "12:00",
+      "minutes": [
+       90,
+       90
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [
+       "Day-B intensity: RPE 7 or less",
+       "no hard takedown rounds"
+      ],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "SKL-001",
+       "LOAD-005"
+      ]
+     },
+     {
+      "key": "class_1200",
+      "kind": "classes",
+      "name": "Muay Thai - All Levels (Reginald James)",
+      "start": "12:20",
+      "end": "13:00",
+      "minutes": [
+       40,
+       40
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [
+       "Day-B intensity: RPE 7 or less",
+       "no hard takedown rounds",
+       "skip the sparring: no sparring at Day-B intensity",
+       "head power 30% or less"
+      ],
+      "notes": [
+       "you get there about 12:20"
+      ],
+      "lifting": null,
+      "rules": [
+       "SKL-001",
+       "LOAD-005",
+       "HEAD-002",
+       "HEAD-001"
+      ]
+     },
+     {
+      "key": "sauna",
+      "kind": "sauna",
+      "name": "Sauna at the YMCA",
+      "start": "13:00",
+      "end": "13:20",
+      "minutes": [
+       15,
+       20
+      ],
+      "where": "ymca",
+      "where_name": "ymca",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "Before: rehydrate first (>= 500 ml with sodium)"
+      ],
+      "lifting": null,
+      "rules": [
+       "REC-001"
+      ]
+     },
+     {
+      "key": "MOB-002",
+      "kind": "mobility",
+      "name": "Dim lights, then end-range mobility with the roundhouse hip-turnover drills",
+      "start": "18:00",
+      "end": "18:20",
+      "minutes": [
+       20,
+       20
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-002",
+       "MOB-003",
+       "SLP-006"
+      ]
+     }
+    ],
+    "busy_shift": [],
+    "dropped": [
+     {
+      "what": "Intro to Muay Thai Sparring",
+      "why": "ends at 21:00, after 18:00: lights out 19:30-20:00 tonight",
+      "rules": [
+       "SLP-002",
+       "CYC-005"
+      ],
+      "exercise": null
+     }
+    ],
+    "sleep": {
+     "lights_out": [
+      "19:30",
+      "20:00"
+     ],
+     "wake": [
+      "02:55",
+      "02:55"
+     ],
+     "caffeine": {
+      "mg_max": 200,
+      "last": "10:00",
+      "dose_mg_max": null,
+      "per_24h_mg_max": null,
+      "notes": []
+     },
+     "notes": [
+      "21:00-21:30 before a report at another station",
+      "none after 14:00",
+      "dim from 18:00; no bright screens in bed"
+     ],
+     "rules": [
+      "SLP-002"
+     ]
+    },
+    "load": {
+     "hours": 4.0,
+     "rolling_hours": 15.2,
+     "envelope": [
+      14.0,
+      16.0
+     ],
+     "busy_station": [],
+     "rules": [
+      "LOAD-001"
+     ]
+    },
+    "nutrition": null,
+    "health": [],
+    "alerts": [],
+    "notes": [],
+    "rules": [
+     "CYC-001",
+     "CYC-005",
+     "LOAD-005",
+     "SLP-002",
+     "CYC-002",
+     "CYC-004",
+     "RDY-008",
+     "RDY-001",
+     "MOB-001",
+     "COND-002",
+     "COND-006",
+     "SKL-001",
+     "HEAD-002",
+     "HEAD-001",
+     "REC-001",
+     "MOB-002",
+     "MOB-003",
+     "SLP-006",
+     "NUT-012",
+     "NUT-002",
+     "NUT-001",
+     "NUT-011",
+     "TEST-001",
+     "MED-001",
+     "SLP-008",
+     "TEST-002",
+     "MED-002",
+     "MED-004",
+     "MED-005"
+    ]
+   },
+   "runs": []
+  },
+  {
+   "record": {
+    "date": "2027-01-29",
+    "weekday": "Fri",
+    "position": "S",
+    "template": "S",
+    "block": 0,
+    "cycle": 3,
+    "quarter": null,
+    "on_duty": true,
+    "unload": false,
+    "volume_change_pct": 0,
+    "away": null,
+    "readiness": {
+     "state": "green",
+     "reasons": [
+      {
+       "text": "A sample day for the app's tests",
+       "rules": [
+        "RDY-008"
+       ],
+       "state": null
+      }
+     ],
+     "sleep_h": null,
+     "sleep_source": null,
+     "gate": null,
+     "reactive_unload": false,
+     "sauna_not_before": null,
+     "limits": {},
+     "unmeasured": [],
+     "rules": [
+      "RDY-008"
+     ]
+    },
+    "prompts": [
+     {
+      "kind": "morning_checkin",
+      "text": "No Oura reading this morning. How did you sleep, and how do you feel?",
+      "rules": [
+       "RDY-008"
+      ],
+      "shift_date": null
+     }
+    ],
+    "sessions": [
+     {
+      "key": "S1",
+      "kind": "strength",
+      "name": "S1 lower",
+      "start": "08:00",
+      "end": "08:25",
+      "minutes": [
+       25,
+       25
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": {
+       "key": "S1",
+       "name": "S1 lower",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "high_bar_back_squat",
+         "name": "back squat (high bar)",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "split_squat",
+         "name": "split squat or rear-foot-elevated split squat",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "copenhagen_plank",
+         "name": "Copenhagen plank",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": null,
+         "seconds": [
+          25,
+          25
+         ],
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        },
+        {
+         "exercise": "tibialis_raise",
+         "name": "tibialis raise",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          20,
+          20
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001"
+      ]
+     },
+     {
+      "key": "S2",
+      "kind": "strength",
+      "name": "S2 upper",
+      "start": "08:25",
+      "end": "08:50",
+      "minutes": [
+       25,
+       25
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": {
+       "key": "S2",
+       "name": "S2 upper",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "bench_press",
+         "name": "bench press",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "barbell_row",
+         "name": "barbell row",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "cuff_external_rotation",
+         "name": "cuff external rotation and YTW (bands)",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          15,
+          15
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001"
+      ]
+     },
+     {
+      "key": "M7_M9",
+      "kind": "skill",
+      "name": "M7 shadowboxing or M8 solo grappling (sprawls, shot entries, technical stand-ups), then M9 imagery",
+      "start": "14:00",
+      "end": "14:20",
+      "minutes": [
+       20,
+       20
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "SKL-009",
+       "SKL-003",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M4",
+      "kind": "module",
+      "name": "M4 tendon isometrics, neck and grip",
+      "start": "19:00",
+      "end": "19:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "STR-007",
+       "HEAD-005",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M6",
+      "kind": "mobility",
+      "name": "M6 mobility, with the roundhouse hip-turnover drills",
+      "start": "19:10",
+      "end": "19:20",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001",
+       "MOB-003",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M3",
+      "kind": "zone2",
+      "name": "M3 Zone 2 on the treadmill or elliptical",
+      "start": "19:20",
+      "end": "19:40",
+      "minutes": [
+       20,
+       20
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "COND-010",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M10",
+      "kind": "skill",
+      "name": "M10 film: one sequence, notes for the next class",
+      "start": "21:00",
+      "end": "21:15",
+      "minutes": [
+       15,
+       15
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "SKL-009",
+       "SKL-004"
+      ]
+     },
+     {
+      "key": "M11",
+      "kind": "module",
+      "name": "M11 downshift: cyclic sighing before the bunk",
+      "start": "21:15",
+      "end": "21:20",
+      "minutes": [
+       5,
+       5
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "REC-004",
+       "OCC-006"
+      ]
+     }
+    ],
+    "busy_shift": [
+     {
+      "key": "S1",
+      "kind": "strength",
+      "name": "S1 lower",
+      "start": "08:00",
+      "end": "08:15",
+      "minutes": [
+       15,
+       15
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "busy shift: only the first 2 working sets of each main lift, and only if a 15-min window opens; the rest is dropped (OCC-006, LOAD-002)"
+      ],
+      "lifting": {
+       "key": "S1",
+       "name": "S1 lower",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "high_bar_back_squat",
+         "name": "back squat (high bar)",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "split_squat",
+         "name": "split squat or rear-foot-elevated split squat",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "copenhagen_plank",
+         "name": "Copenhagen plank",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": null,
+         "seconds": [
+          25,
+          25
+         ],
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        },
+        {
+         "exercise": "tibialis_raise",
+         "name": "tibialis raise",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          20,
+          20
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-007"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001",
+       "LOAD-002"
+      ]
+     },
+     {
+      "key": "S2",
+      "kind": "strength",
+      "name": "S2 upper",
+      "start": "08:25",
+      "end": "08:40",
+      "minutes": [
+       15,
+       15
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "busy shift: only the first 2 working sets of each main lift, and only if a 15-min window opens; the rest is dropped (OCC-006, LOAD-002)"
+      ],
+      "lifting": {
+       "key": "S2",
+       "name": "S2 upper",
+       "where": "station",
+       "stage": "low",
+       "rpe_cap": 6.0,
+       "volume_change_pct": 0,
+       "items": [
+        {
+         "exercise": "bench_press",
+         "name": "bench press",
+         "role": "main",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": [
+          72.0,
+          72.0
+         ],
+         "load_lb": [
+          145.0,
+          145.0
+         ],
+         "rpe": null,
+         "rpe_cap": 6.0,
+         "rir": null,
+         "must_do_sets": 2,
+         "cluster_reps_max": 3,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
+         ]
+        },
+        {
+         "exercise": "barbell_row",
+         "name": "barbell row",
+         "role": "accessory",
+         "sets": [
+          3,
+          3
+         ],
+         "reps": [
+          8,
+          8
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": 2,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        },
+        {
+         "exercise": "cuff_external_rotation",
+         "name": "cuff external rotation and YTW (bands)",
+         "role": "accessory",
+         "sets": [
+          2,
+          2
+         ],
+         "reps": [
+          15,
+          15
+         ],
+         "seconds": null,
+         "metres": null,
+         "pct_tm": null,
+         "load_lb": null,
+         "rpe": null,
+         "rpe_cap": null,
+         "rir": null,
+         "must_do_sets": null,
+         "cluster_reps_max": null,
+         "per_side": false,
+         "to_max": false,
+         "power": false,
+         "notes": [],
+         "rules": [
+          "STR-001"
+         ]
+        }
+       ],
+       "dropped": [],
+       "freed": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
+       ]
+      },
+      "rules": [
+       "STR-001",
+       "OCC-001",
+       "OCC-006",
+       "STR-003",
+       "TEST-001",
+       "LOAD-002"
+      ]
+     },
+     {
+      "key": "M4",
+      "kind": "module",
+      "name": "M4 tendon isometrics, neck and grip",
+      "start": "19:00",
+      "end": "19:10",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": true,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "STR-007",
+       "HEAD-005",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M6",
+      "kind": "mobility",
+      "name": "M6 mobility, with the roundhouse hip-turnover drills",
+      "start": "19:10",
+      "end": "19:20",
+      "minutes": [
+       10,
+       10
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "MOB-001",
+       "MOB-003",
+       "OCC-006"
+      ]
+     },
+     {
+      "key": "M11",
+      "kind": "module",
+      "name": "M11 downshift: cyclic sighing before the bunk",
+      "start": "21:15",
+      "end": "21:20",
+      "minutes": [
+       5,
+       5
+      ],
+      "where": "station",
+      "where_name": "station",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "rules": [
+       "REC-004",
+       "OCC-006"
+      ]
+     }
+    ],
+    "dropped": [],
+    "sleep": {
+     "lights_out": null,
+     "wake": null,
+     "caffeine": {
+      "mg_max": 200,
+      "last": "15:00",
+      "dose_mg_max": 100,
+      "per_24h_mg_max": 400,
+      "notes": []
+     },
+     "notes": [
+      "20-30 min when allowed; on tone-out give sleep inertia 60-90 s (move, bright light, cold water)",
+      "eye mask, earplugs, cool room"
+     ],
+     "rules": [
+      "SLP-003"
+     ]
+    },
+    "load": {
+     "hours": 1.7,
+     "rolling_hours": 15.9,
+     "envelope": [
+      14.0,
+      16.0
+     ],
+     "busy_station": [],
+     "rules": [
+      "LOAD-001"
+     ]
+    },
+    "nutrition": null,
+    "health": [],
+    "alerts": [],
+    "notes": [],
+    "rules": [
+     "CYC-001",
+     "CYC-005",
+     "OCC-001",
+     "CYC-002",
+     "CYC-004",
+     "RDY-008",
+     "STR-001",
+     "OCC-006",
+     "STR-003",
+     "TEST-001",
+     "SKL-009",
+     "SKL-003",
+     "STR-007",
+     "HEAD-005",
+     "MOB-001",
+     "MOB-003",
+     "COND-010",
+     "SKL-004",
+     "REC-004",
+     "SLP-003",
+     "NUT-012",
+     "NUT-002",
+     "NUT-001",
+     "NUT-011",
+     "LOAD-004",
+     "NUT-004",
+     "NUT-005",
+     "NUT-006"
+    ]
+   },
+   "runs": [
+    {
+     "key": "2027-01-29:S1",
+     "session": "S1",
+     "date": "2027-01-29",
+     "title": "S1 lower",
+     "where": "station",
+     "where_name": "station",
+     "start": "08:00",
+     "rpe_cap": 6.0,
+     "must_do_sets": 2,
+     "blocks": [
+      {
+       "type": "lift",
+       "id": "high_bar_back_squat",
+       "label": "back squat (high bar)",
+       "role": "main",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": [
+        145.0,
+        145.0
+       ],
+       "load_mode": "total",
+       "pct_tm": [
+        72.0,
+        72.0
+       ],
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": 6.0,
+       "rir": null,
+       "must_do_sets": 2,
+       "cluster_reps_max": 3,
+       "power": false,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [
+        {
+         "reps": 8,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 5,
+         "load_lb": 95.0,
+         "bar": false
+        },
+        {
+         "reps": 1,
+         "load_lb": 135.0,
+         "bar": false
+        }
+       ],
+       "rest_s": 180,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "split_squat",
+       "label": "split squat or rear-foot-elevated split squat",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": 2,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      },
+      {
+       "type": "hold",
+       "id": "copenhagen_plank",
+       "label": "Copenhagen plank",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": null,
+       "seconds": [
+        25,
+        25
+       ],
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-007"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "tibialis_raise",
+       "label": "tibialis raise",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": [
+        20,
+        20
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-007"
+       ]
+      }
+     ],
+     "notes": [],
+     "rules": [
+      "STR-001",
+      "OCC-001",
+      "OCC-006",
+      "STR-003",
+      "TEST-001",
+      "STR-010"
+     ]
+    },
+    {
+     "key": "2027-01-29:S2",
+     "session": "S2",
+     "date": "2027-01-29",
+     "title": "S2 upper",
+     "where": "station",
+     "where_name": "station",
+     "start": "08:25",
+     "rpe_cap": 6.0,
+     "must_do_sets": 2,
+     "blocks": [
+      {
+       "type": "lift",
+       "id": "bench_press",
+       "label": "bench press",
+       "role": "main",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": [
+        145.0,
+        145.0
+       ],
+       "load_mode": "total",
+       "pct_tm": [
+        72.0,
+        72.0
+       ],
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": 6.0,
+       "rir": null,
+       "must_do_sets": 2,
+       "cluster_reps_max": 3,
+       "power": false,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [
+        {
+         "reps": 8,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 5,
+         "load_lb": 95.0,
+         "bar": false
+        },
+        {
+         "reps": 1,
+         "load_lb": 135.0,
+         "bar": false
+        }
+       ],
+       "rest_s": 180,
+       "notes": [],
+       "rules": [
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001",
+        "STR-010"
+       ]
+      },
+      {
+       "type": "lift",
+       "id": "barbell_row",
+       "label": "barbell row",
+       "role": "accessory",
+       "sets": [
+        3,
+        3
+       ],
+       "reps": [
+        8,
+        8
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "total",
+       "pct_tm": null,
+       "tm_lb": 200,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": 2,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": {
+        "name": "barbell",
+        "lb": 45.0,
+        "sleeves": 2
+       },
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      },
+      {
+       "type": "sets",
+       "id": "cuff_external_rotation",
+       "label": "cuff external rotation and YTW (bands)",
+       "role": "accessory",
+       "sets": [
+        2,
+        2
+       ],
+       "reps": [
+        15,
+        15
+       ],
+       "seconds": null,
+       "metres": null,
+       "per_side": false,
+       "to_max": false,
+       "load_lb": null,
+       "load_mode": "none",
+       "pct_tm": null,
+       "tm_lb": null,
+       "bodyweight_lb": null,
+       "rpe": null,
+       "rpe_cap": null,
+       "rir": null,
+       "must_do_sets": null,
+       "cluster_reps_max": null,
+       "power": false,
+       "bar": null,
+       "warmups": [],
+       "rest_s": null,
+       "notes": [],
+       "rules": [
+        "STR-001"
+       ]
+      }
+     ],
+     "notes": [],
+     "rules": [
+      "STR-001",
+      "OCC-001",
+      "OCC-006",
+      "STR-003",
+      "TEST-001",
+      "STR-010"
+     ]
+    }
+   ]
+  }
+ ],
+ "checkins": [
+  {
+   "op": "shift_checkin",
+   "title": "Shift check-in",
+   "fields": [
+    {
+     "key": "calls",
+     "label": "calls run",
+     "kind": "count",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "LOAD-004"
+     ]
+    },
+    {
+     "key": "cpr_min",
+     "label": "CPR minutes",
+     "kind": "minutes",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "LOAD-004"
+     ]
+    },
+    {
+     "key": "heavy_lifts",
+     "label": "heavy patient lifts/carries",
+     "kind": "count",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "LOAD-004"
+     ]
+    },
+    {
+     "key": "fire_min_on_air",
+     "label": "working fire, minutes on air (0 = no working fire)",
+     "kind": "minutes",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "LOAD-004"
+     ]
+    },
+    {
+     "key": "strain",
+     "label": "strain 1-10",
+     "kind": "scale",
+     "scale": {
+      "low": 1,
+      "high": 10
+     },
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "LOAD-004"
+     ]
+    }
+   ],
+   "rules": [
+    "LOAD-004",
+    "OCC-003"
+   ]
+  },
+  {
+   "op": "morning_checkin",
+   "title": "Morning check-in",
+   "fields": [
+    {
+     "key": "slept_h",
+     "label": "Hours slept last night",
+     "kind": "hours",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "RDY-008"
+     ]
+    },
+    {
+     "key": "soreness",
+     "label": "Soreness",
+     "kind": "scale",
+     "scale": {
+      "low": 1,
+      "high": 10
+     },
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "RDY-003"
+     ]
+    },
+    {
+     "key": "mood",
+     "label": "Mood",
+     "kind": "scale",
+     "scale": {
+      "low": 1,
+      "high": 5
+     },
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "RDY-003"
+     ]
+    },
+    {
+     "key": "libido",
+     "label": "Libido",
+     "kind": "scale",
+     "scale": {
+      "low": 1,
+      "high": 5
+     },
+     "choices": [],
+     "choice_labels": [],
+     "rules": [
+      "RDY-003"
+     ]
+    },
+    {
+     "key": "illness",
+     "label": "Illness or skin",
+     "kind": "choice",
+     "scale": null,
+     "choices": [
+      "none",
+      "above_neck_mild",
+      "below_neck_or_fever",
+      "skin_lesion"
+     ],
+     "choice_labels": [
+      "None",
+      "Mild, above the neck (stuffy, sore throat)",
+      "Fever, or below the neck (chest, stomach, aches)",
+      "A skin lesion"
+     ],
+     "rules": [
+      "RDY-007"
+     ]
+    }
+   ],
+   "rules": [
+    "RDY-003",
+    "RDY-007",
+    "RDY-008"
+   ]
+  }
+ ],
+ "runner": {
+  "grind_rpe": 9.0,
+  "over_cap_cut_pct": 5,
+  "grind_cut_pct": 10,
+  "grinds_end_lift": 2,
+  "power_ends_on_grind": true,
+  "over_cap_rest_s": 240,
+  "load_round_lb": 5,
+  "plates_lb": [
+   45.0,
+   35.0,
+   25.0,
+   10.0,
+   5.0,
+   2.5
+  ],
+  "rpe_scale": [
+   5.0,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0
+  ],
+  "rules": [
+   "STR-010",
+   "STR-003",
+   "OCC-001"
+  ]
+ },
+ "tms": {
+  "barbell_row": 200,
+  "bench_press": 200,
+  "front_squat": 200,
+  "high_bar_back_squat": 200,
+  "landmine_push_press": 200,
+  "overhead_press": 200,
+  "pendlay_row": 200,
+  "power_clean": 200,
+  "pull_up_total_incl_bodyweight": 200,
+  "push_press": 200,
+  "safety_squat_bar_squat": 200,
+  "sumo_deadlift": 200,
+  "trap_bar_deadlift": 200
+ },
+ "note": null,
+ "problems": [],
+ "rules": [
+  "CYC-001",
+  "CYC-005",
+  "SLP-005",
+  "CYC-002",
+  "CYC-004",
+  "RDY-008",
+  "RDY-002",
+  "OCC-003",
+  "RDY-001",
+  "MOB-001",
+  "STR-001",
+  "STR-003",
+  "SKL-003",
+  "HEAD-004",
+  "LOAD-002",
+  "NUT-012",
+  "NUT-002",
+  "NUT-001",
+  "TEST-001",
+  "MED-001",
+  "SLP-008",
+  "TEST-002",
+  "BC-004",
+  "BC-001",
+  "MED-002",
+  "MED-004",
+  "MED-005",
+  "LOAD-005",
+  "SLP-002",
+  "COND-002",
+  "COND-006",
+  "MOB-002",
+  "MOB-003",
+  "SLP-006",
+  "NUT-011",
+  "OCC-001",
+  "OCC-006",
+  "SKL-009",
+  "STR-007",
+  "HEAD-005",
+  "COND-010",
+  "SKL-004",
+  "REC-004",
+  "SLP-003",
+  "LOAD-004",
+  "NUT-004",
+  "NUT-005",
+  "NUT-006",
+  "RDY-004",
+  "RDY-005",
+  "SLP-004",
+  "SKL-001",
+  "HEAD-001",
+  "REC-001",
+  "HEAD-002",
+  "STR-010"
+ ]
+}

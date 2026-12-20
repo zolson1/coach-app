@@ -301,3 +301,119 @@ export function pendingBatches(sent, plan) {
   const applied = new Set(plan?.applied_ops || []);
   return (sent || []).filter((b) => !applied.has(b.id));
 }
+
+// ------------------------------------------------------------------ the skill log (SKL-004, SKL-010)
+// SKL-010 comes in the plan (plan.skill: how many focus problems a block holds, the score scale and its words, the
+// film note's counts, the text limit) and each day's log in its record (record.skill: the block's problems, their
+// scores and trend, today's focus). These build the three ops coach.ingest.skill reads, and fold in what you've
+// sent that the coach hasn't read yet, so a class can be logged against problems you set an hour ago.
+
+export const SKILL_OPS = ["skill_focus", "class_log", "film_note"];
+const ID_MAX = 40; // coach.schema.skill's problem id: lower-case letters, digits and dashes, up to 40 characters
+
+// The skill ops in batches sent but not yet read (pendingBatches), oldest first.
+export function pendingSkillOps(batches) {
+  return (batches || []).flatMap((b) => (b.ops || []).filter((o) => SKILL_OPS.includes(o.op)));
+}
+
+// The skill log as the Skill tab shows it on `date`: the record's, with a focus you've sent since in its place.
+// A sent focus counts for the day's block when it is dated on or before the day and the plan puts its date in
+// the same block. Its problems keep the scores the record holds for the same ids.
+export function skillView(plan, date, pending = []) {
+  const day = dayOf(plan, date) || plan?.days?.[0];
+  const k = day?.record?.skill;
+  if (!k) return null;
+  const blockOf = (d) => dayOf(plan, d)?.record?.skill?.block;
+  const sent = pending.filter((o) => o.op === "skill_focus" && o.date <= day.record.date && blockOf(o.date) === k.block).at(-1);
+  if (!sent) return { ...k, date: day.record.date, pendingFocus: false };
+  const problems = sent.problems.map((p) => {
+    const known = k.problems.find((x) => x.id === p.id);
+    return known ? { ...known, name: p.name } : { id: p.id, name: p.name, scores: [], mean: null, recent_mean: null,
+      trend: null, earlier_mean: null, later_mean: null, film: null };
+  });
+  const focus = problems.find((p) => p.id === k.focus) || null;
+  return { ...k, date: day.record.date, problems, focus: focus?.id ?? null, focus_name: focus?.name ?? null,
+    focus_why: focus ? k.focus_why : null, pendingFocus: true };
+}
+
+// A problem id from its name: "p-" and a slug, plus a few random characters so two blocks' problems never clash.
+export function problemId(name, rand = Math.random) {
+  const slug = String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24).replace(/-+$/, "");
+  const tail = rand().toString(36).slice(2, 6) || "0";
+  return `p-${slug ? `${slug}-` : ""}${tail}`.slice(0, ID_MAX);
+}
+
+const tooLong = (form, label, text) => (text && text.length > form.text_max_chars ? [`${label}: ${form.text_max_chars} characters at most`] : []);
+const clean = (x) => String(x ?? "").trim();
+
+// The block's focus problems (skill_focus). `entries` are the form's fields: { name, id } where id is the problem
+// the field was filled from (this block's, or last block's to keep it). A field whose text is unchanged keeps its
+// id, so its scores carry on; new or changed text is a new problem.
+export function focusOp(form, date, entries, rand = Math.random) {
+  const problems = [], seen = new Set(), out = [];
+  for (const e of entries) {
+    const name = clean(e.name);
+    if (!name) continue;
+    out.push(...tooLong(form, name.slice(0, 20), name));
+    const base = e.id && clean(e.from) === name ? e.id : problemId(name, rand);
+    let id = base;
+    for (let n = 2; seen.has(id); n++) id = `${base.slice(0, ID_MAX - 4)}-${n}`;
+    seen.add(id);
+    problems.push({ id, name });
+  }
+  if (!problems.length) out.push("Name at least one problem");
+  if (problems.length > form.problems_per_block) out.push(`A block has ${form.problems_per_block} focus problems at most`);
+  return { op: { op: "skill_focus", date, problems }, problems: out };
+}
+
+// After a class (class_log): a score per focus problem on the plan's scale, and the one leak that kept coming back.
+export function classLogOp(form, date, cls, scores, leak) {
+  const out = [];
+  const name = clean(cls.name);
+  if (!name) out.push("Which class?");
+  if (!cls.session) out.push(...tooLong(form, "The class", name)); // a planned session's name is the plan's own
+  const op = { op: "class_log", date, session: cls.session || null, name, scores: {} };
+  for (const [id, raw] of Object.entries(scores || {})) {
+    if (raw === "" || raw == null) continue;
+    const v = Number(raw);
+    if (!Number.isInteger(v) || v < form.scale.low || v > form.scale.high) { out.push(`Scores are ${form.scale.low} to ${form.scale.high}`); continue; }
+    op.scores[id] = v;
+  }
+  const l = clean(leak);
+  if (l) op.leak = l;
+  out.push(...tooLong(form, "The leak", l));
+  if (!Object.keys(op.scores).length && !l) out.push("Score a problem or name a leak");
+  return { op, problems: out };
+}
+
+// A film note (film_note, M10): what you watched, up to the plan's errors and successes, the next constraint.
+export function filmNoteOp(form, date, problem, values) {
+  const out = [];
+  const errors = (values.errors || []).map(clean).filter(Boolean);
+  const successes = (values.successes || []).map(clean).filter(Boolean);
+  const op = { op: "film_note", date, problem, errors, successes };
+  const watched = clean(values.watched), next = clean(values.next);
+  if (watched) op.watched = watched;
+  if (next) op.next = next;
+  if (!problem) out.push("Pick the problem it's about");
+  if (errors.length > form.film_errors_max) out.push(`${form.film_errors_max} errors at most`);
+  if (successes.length > form.film_successes_max) out.push(`${form.film_successes_max} success${form.film_successes_max === 1 ? "" : "es"} at most`);
+  if (!watched && !next && !errors.length && !successes.length) out.push("Write at least one thing you saw");
+  for (const [label, text] of [["What you watched", watched], ["The next constraint", next], ...errors.map((e) => ["An error", e]),
+    ...successes.map((s) => ["A success", s])]) out.push(...tooLong(form, label, text));
+  return { op, problems: out };
+}
+
+// A focus problem's block in words: "average 2.8 (4 logged) · up, 2 → 3.5". Every number is the record's.
+export function trendText(p, k) {
+  if (!p.scores?.length) return "no score yet this block";
+  const base = `average ${p.mean} (${p.scores.length} logged)`;
+  if (p.trend) return `${base} · ${p.trend}, ${p.earlier_mean} → ${p.later_mean}`;
+  return `${base} · a trend from ${k.trend_min_scores} scores`;
+}
+
+// Leaks to offer as you type, so the same leak is written the same way and counts as recurring.
+export function leakSuggestions(k, pending = []) {
+  const out = [k?.leak?.text, k?.last_leak?.text, ...pending.filter((o) => o.op === "class_log").map((o) => o.leak)];
+  return [...new Set(out.filter(Boolean))];
+}

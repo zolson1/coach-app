@@ -397,6 +397,86 @@
     },
     "nutrition": null,
     "health": [],
+    "skill": {
+     "block": 0,
+     "set_on": "2027-01-21",
+     "problems": [
+      {
+       "id": "p-clinch-takedown",
+       "name": "Getting taken down from the clinch",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 2,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 2.0,
+       "recent_mean": 2.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": {
+        "date": "2027-01-21",
+        "watched": "Thursday's Muay Thai clinch rounds",
+        "errors": [
+         "Head down when I reach for the body lock",
+         "Hips square to him"
+        ],
+        "successes": [
+         "Won the inside tie twice"
+        ],
+        "next": "Win the inside tie before going for the trip"
+       }
+      },
+      {
+       "id": "p-half-guard-pass",
+       "name": "Passing half guard",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 3,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 3.0,
+       "recent_mean": 3.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": null
+      }
+     ],
+     "focus": "p-clinch-takedown",
+     "focus_name": "Getting taken down from the clinch",
+     "focus_why": "the lower average over its last 3 scores (2 against 3)",
+     "leak": null,
+     "last_leak": {
+      "text": "Flat-footed when he pummels in",
+      "count": 1,
+      "last": "2027-01-22"
+     },
+     "log_sessions": [
+      {
+       "key": "SKL-003",
+       "name": "MMA transitions block with a partner (wall-walk get-ups, strike-to-shot entries, clinch to body-lock trips, ground-and-pound on pads, half guard with strikes as touches)"
+      }
+     ],
+     "film_today": false,
+     "previous": [],
+     "scale": [
+      1,
+      5
+     ],
+     "trend_min_scores": 4,
+     "film_errors_max": 3,
+     "film_successes_max": 1,
+     "prompts": [],
+     "rules": [
+      "SKL-004",
+      "SKL-010"
+     ]
+    },
     "alerts": [],
     "notes": [],
     "rules": [
@@ -426,7 +506,9 @@
      "BC-001",
      "MED-002",
      "MED-004",
-     "MED-005"
+     "MED-005",
+     "SKL-004",
+     "SKL-010"
     ]
    },
    "runs": [
@@ -924,6 +1006,81 @@
     },
     "nutrition": null,
     "health": [],
+    "skill": {
+     "block": 0,
+     "set_on": "2027-01-21",
+     "problems": [
+      {
+       "id": "p-clinch-takedown",
+       "name": "Getting taken down from the clinch",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 2,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 2.0,
+       "recent_mean": 2.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": {
+        "date": "2027-01-21",
+        "watched": "Thursday's Muay Thai clinch rounds",
+        "errors": [
+         "Head down when I reach for the body lock",
+         "Hips square to him"
+        ],
+        "successes": [
+         "Won the inside tie twice"
+        ],
+        "next": "Win the inside tie before going for the trip"
+       }
+      },
+      {
+       "id": "p-half-guard-pass",
+       "name": "Passing half guard",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 3,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 3.0,
+       "recent_mean": 3.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": null
+      }
+     ],
+     "focus": "p-clinch-takedown",
+     "focus_name": "Getting taken down from the clinch",
+     "focus_why": "the lower average over its last 3 scores (2 against 3)",
+     "leak": null,
+     "last_leak": {
+      "text": "Flat-footed when he pummels in",
+      "count": 1,
+      "last": "2027-01-22"
+     },
+     "log_sessions": [],
+     "film_today": false,
+     "previous": [],
+     "scale": [
+      1,
+      5
+     ],
+     "trend_min_scores": 4,
+     "film_errors_max": 3,
+     "film_successes_max": 1,
+     "prompts": [],
+     "rules": [
+      "SKL-004",
+      "SKL-010"
+     ]
+    },
     "alerts": [],
     "notes": [],
     "rules": [
@@ -1901,6 +2058,81 @@
     },
     "nutrition": null,
     "health": [],
+    "skill": {
+     "block": 0,
+     "set_on": "2027-01-21",
+     "problems": [
+      {
+       "id": "p-clinch-takedown",
+       "name": "Getting taken down from the clinch",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 2,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 2.0,
+       "recent_mean": 2.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": {
+        "date": "2027-01-21",
+        "watched": "Thursday's Muay Thai clinch rounds",
+        "errors": [
+         "Head down when I reach for the body lock",
+         "Hips square to him"
+        ],
+        "successes": [
+         "Won the inside tie twice"
+        ],
+        "next": "Win the inside tie before going for the trip"
+       }
+      },
+      {
+       "id": "p-half-guard-pass",
+       "name": "Passing half guard",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 3,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 3.0,
+       "recent_mean": 3.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": null
+      }
+     ],
+     "focus": "p-clinch-takedown",
+     "focus_name": "Getting taken down from the clinch",
+     "focus_why": "the lower average over its last 3 scores (2 against 3)",
+     "leak": null,
+     "last_leak": {
+      "text": "Flat-footed when he pummels in",
+      "count": 1,
+      "last": "2027-01-22"
+     },
+     "log_sessions": [],
+     "film_today": true,
+     "previous": [],
+     "scale": [
+      1,
+      5
+     ],
+     "trend_min_scores": 4,
+     "film_errors_max": 3,
+     "film_successes_max": 1,
+     "prompts": [],
+     "rules": [
+      "SKL-004",
+      "SKL-010"
+     ]
+    },
     "alerts": [],
     "notes": [],
     "rules": [
@@ -1931,7 +2163,8 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006"
+     "NUT-006",
+     "SKL-010"
     ]
    },
    "runs": [
@@ -2515,6 +2748,90 @@
     },
     "nutrition": null,
     "health": [],
+    "skill": {
+     "block": 0,
+     "set_on": "2027-01-21",
+     "problems": [
+      {
+       "id": "p-clinch-takedown",
+       "name": "Getting taken down from the clinch",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 2,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 2.0,
+       "recent_mean": 2.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": {
+        "date": "2027-01-21",
+        "watched": "Thursday's Muay Thai clinch rounds",
+        "errors": [
+         "Head down when I reach for the body lock",
+         "Hips square to him"
+        ],
+        "successes": [
+         "Won the inside tie twice"
+        ],
+        "next": "Win the inside tie before going for the trip"
+       }
+      },
+      {
+       "id": "p-half-guard-pass",
+       "name": "Passing half guard",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 3,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 3.0,
+       "recent_mean": 3.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": null
+      }
+     ],
+     "focus": "p-clinch-takedown",
+     "focus_name": "Getting taken down from the clinch",
+     "focus_why": "the lower average over its last 3 scores (2 against 3)",
+     "leak": null,
+     "last_leak": {
+      "text": "Flat-footed when he pummels in",
+      "count": 1,
+      "last": "2027-01-22"
+     },
+     "log_sessions": [
+      {
+       "key": "class_1030",
+       "name": "Nogi Jiu-Jitsu - All Levels (Daniel Saunders)"
+      },
+      {
+       "key": "class_1200",
+       "name": "Muay Thai - All Levels (Reginald James)"
+      }
+     ],
+     "film_today": false,
+     "previous": [],
+     "scale": [
+      1,
+      5
+     ],
+     "trend_min_scores": 4,
+     "film_errors_max": 3,
+     "film_successes_max": 1,
+     "prompts": [],
+     "rules": [
+      "SKL-004",
+      "SKL-010"
+     ]
+    },
     "alerts": [],
     "notes": [],
     "rules": [
@@ -2537,7 +2854,9 @@
      "NUT-012",
      "NUT-002",
      "NUT-001",
-     "NUT-011"
+     "NUT-011",
+     "SKL-004",
+     "SKL-010"
     ]
    },
    "runs": []
@@ -3080,6 +3399,94 @@
     },
     "nutrition": null,
     "health": [],
+    "skill": {
+     "block": 0,
+     "set_on": "2027-01-21",
+     "problems": [
+      {
+       "id": "p-clinch-takedown",
+       "name": "Getting taken down from the clinch",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 2,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 2.0,
+       "recent_mean": 2.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": {
+        "date": "2027-01-21",
+        "watched": "Thursday's Muay Thai clinch rounds",
+        "errors": [
+         "Head down when I reach for the body lock",
+         "Hips square to him"
+        ],
+        "successes": [
+         "Won the inside tie twice"
+        ],
+        "next": "Win the inside tie before going for the trip"
+       }
+      },
+      {
+       "id": "p-half-guard-pass",
+       "name": "Passing half guard",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 3,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 3.0,
+       "recent_mean": 3.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": null
+      }
+     ],
+     "focus": "p-clinch-takedown",
+     "focus_name": "Getting taken down from the clinch",
+     "focus_why": "the lower average over its last 3 scores (2 against 3)",
+     "leak": null,
+     "last_leak": {
+      "text": "Flat-footed when he pummels in",
+      "count": 1,
+      "last": "2027-01-22"
+     },
+     "log_sessions": [
+      {
+       "key": "class_1030",
+       "name": "BJJ Class - All Levels (gi) (Daniel Saunders)"
+      },
+      {
+       "key": "class_1200",
+       "name": "Muay Thai - All Levels (Reginald James)"
+      },
+      {
+       "key": "SKL-003",
+       "name": "MMA transitions block with a partner (wall-walk get-ups, strike-to-shot entries, clinch to body-lock trips, ground-and-pound on pads, half guard with strikes as touches)"
+      }
+     ],
+     "film_today": false,
+     "previous": [],
+     "scale": [
+      1,
+      5
+     ],
+     "trend_min_scores": 4,
+     "film_errors_max": 3,
+     "film_successes_max": 1,
+     "prompts": [],
+     "rules": [
+      "SKL-004",
+      "SKL-010"
+     ]
+    },
     "alerts": [],
     "notes": [],
     "rules": [
@@ -3112,7 +3519,9 @@
      "BC-001",
      "MED-002",
      "MED-004",
-     "MED-005"
+     "MED-005",
+     "SKL-004",
+     "SKL-010"
     ]
    },
    "runs": [
@@ -3742,6 +4151,90 @@
     },
     "nutrition": null,
     "health": [],
+    "skill": {
+     "block": 0,
+     "set_on": "2027-01-21",
+     "problems": [
+      {
+       "id": "p-clinch-takedown",
+       "name": "Getting taken down from the clinch",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 2,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 2.0,
+       "recent_mean": 2.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": {
+        "date": "2027-01-21",
+        "watched": "Thursday's Muay Thai clinch rounds",
+        "errors": [
+         "Head down when I reach for the body lock",
+         "Hips square to him"
+        ],
+        "successes": [
+         "Won the inside tie twice"
+        ],
+        "next": "Win the inside tie before going for the trip"
+       }
+      },
+      {
+       "id": "p-half-guard-pass",
+       "name": "Passing half guard",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 3,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 3.0,
+       "recent_mean": 3.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": null
+      }
+     ],
+     "focus": "p-clinch-takedown",
+     "focus_name": "Getting taken down from the clinch",
+     "focus_why": "the lower average over its last 3 scores (2 against 3)",
+     "leak": null,
+     "last_leak": {
+      "text": "Flat-footed when he pummels in",
+      "count": 1,
+      "last": "2027-01-22"
+     },
+     "log_sessions": [
+      {
+       "key": "class_1030",
+       "name": "Nogi Jiu-Jitsu - All Levels (Daniel Saunders)"
+      },
+      {
+       "key": "class_1200",
+       "name": "Muay Thai - All Levels (Reginald James)"
+      }
+     ],
+     "film_today": false,
+     "previous": [],
+     "scale": [
+      1,
+      5
+     ],
+     "trend_min_scores": 4,
+     "film_errors_max": 3,
+     "film_successes_max": 1,
+     "prompts": [],
+     "rules": [
+      "SKL-004",
+      "SKL-010"
+     ]
+    },
     "alerts": [],
     "notes": [],
     "rules": [
@@ -3773,7 +4266,9 @@
      "TEST-002",
      "MED-002",
      "MED-004",
-     "MED-005"
+     "MED-005",
+     "SKL-004",
+     "SKL-010"
     ]
    },
    "runs": []
@@ -4722,6 +5217,81 @@
     },
     "nutrition": null,
     "health": [],
+    "skill": {
+     "block": 0,
+     "set_on": "2027-01-21",
+     "problems": [
+      {
+       "id": "p-clinch-takedown",
+       "name": "Getting taken down from the clinch",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 2,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 2.0,
+       "recent_mean": 2.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": {
+        "date": "2027-01-21",
+        "watched": "Thursday's Muay Thai clinch rounds",
+        "errors": [
+         "Head down when I reach for the body lock",
+         "Hips square to him"
+        ],
+        "successes": [
+         "Won the inside tie twice"
+        ],
+        "next": "Win the inside tie before going for the trip"
+       }
+      },
+      {
+       "id": "p-half-guard-pass",
+       "name": "Passing half guard",
+       "scores": [
+        {
+         "date": "2027-01-22",
+         "score": 3,
+         "name": "Randori / Grappling"
+        }
+       ],
+       "mean": 3.0,
+       "recent_mean": 3.0,
+       "trend": null,
+       "earlier_mean": null,
+       "later_mean": null,
+       "film": null
+      }
+     ],
+     "focus": "p-clinch-takedown",
+     "focus_name": "Getting taken down from the clinch",
+     "focus_why": "the lower average over its last 3 scores (2 against 3)",
+     "leak": null,
+     "last_leak": {
+      "text": "Flat-footed when he pummels in",
+      "count": 1,
+      "last": "2027-01-22"
+     },
+     "log_sessions": [],
+     "film_today": true,
+     "previous": [],
+     "scale": [
+      1,
+      5
+     ],
+     "trend_min_scores": 4,
+     "film_errors_max": 3,
+     "film_successes_max": 1,
+     "prompts": [],
+     "rules": [
+      "SKL-004",
+      "SKL-010"
+     ]
+    },
     "alerts": [],
     "notes": [],
     "rules": [
@@ -4752,7 +5322,8 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006"
+     "NUT-006",
+     "SKL-010"
     ]
    },
    "runs": [
@@ -5276,6 +5847,27 @@
    ]
   }
  ],
+ "skill": {
+  "problems_per_block": 2,
+  "scale": {
+   "low": 1,
+   "high": 5
+  },
+  "scale_labels": [
+   "almost never (under 20% of tries)",
+   "sometimes (20-40%)",
+   "about half (40-60%)",
+   "mostly (60-80%)",
+   "almost always (over 80%)"
+  ],
+  "film_errors_max": 3,
+  "film_successes_max": 1,
+  "text_max_chars": 120,
+  "rules": [
+   "SKL-004",
+   "SKL-010"
+  ]
+ },
  "runner": {
   "grind_rpe": 9.0,
   "over_cap_cut_pct": 5,
@@ -5355,6 +5947,8 @@
   "MED-002",
   "MED-004",
   "MED-005",
+  "SKL-004",
+  "SKL-010",
   "LOAD-005",
   "SLP-002",
   "COND-002",
@@ -5369,7 +5963,6 @@
   "STR-007",
   "HEAD-005",
   "COND-010",
-  "SKL-004",
   "REC-004",
   "SLP-003",
   "LOAD-004",

@@ -1,12 +1,13 @@
-// The shell: three tabs over one plan file, the session runner on top, one bottom sheet.
+// The shell: four tabs over one plan file, the session runner on top, one bottom sheet.
 import { S, A, esc, root, overlay, tabbar, store, T, L, today, flash, render, setRenderer, refreshPlan, flush,
   pollRequests, queue, sent, closeSheet, DEV } from "./core.js";
 import { viewToday, viewWeek } from "./today.js";
 import { viewCheckin } from "./checkin.js";
+import { viewSkill } from "./skill.js";
 import { viewSession, renderTimer } from "./train.js";
 
-const TABS = [["today", "Today", "☀"], ["week", "Week", "📅"], ["checkin", "Check in", "✍"]];
-const TAB_VIEW = { today: viewToday, week: viewWeek, checkin: viewCheckin };
+const TABS = [["today", "Today", "☀"], ["week", "Week", "📅"], ["checkin", "Check in", "✍"], ["skill", "Skill", "🥋"]];
+const TAB_VIEW = { today: viewToday, week: viewWeek, checkin: viewCheckin, skill: viewSkill };
 
 function header(title, sub) {
   const n = queue().length;

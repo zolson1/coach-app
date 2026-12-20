@@ -200,7 +200,7 @@ body.holding .t-btns .btn { flex: 1; min-height: 64px; }
 
 /* ======================= dashboard ======================= */
 body.tabs { padding-bottom: calc(var(--tabbar) + 28px + env(safe-area-inset-bottom)); }
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(3, 1fr);
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .tabbar:empty { display: none; }
 .tab { display: grid; justify-items: center; gap: 2px; min-height: var(--tabbar); padding: 6px 2px; border: 0; background: transparent;

@@ -254,7 +254,66 @@ export function buildLog(run, active, now = new Date()) {
 
 // ------------------------------------------------------------------ check-ins
 // A check-in op from a form in the plan (plan.checkins) and the answers. The fields and scales are the
-// rules' (LOAD-004, RDY-003, RDY-007, RDY-008); this only checks what the form says and builds the op.
+// rules' (LOAD-004, RDY-003, RDY-007, RDY-008, INJ-001); this only checks what the form says and builds the op.
+//
+// A value is a string from an input, a list (a ``choices`` field: the picks; a ``spots`` field: one object of
+// sub-answers per entry) or a boolean (``yesno``). null or "" means not answered. A ``spots`` field answered with
+// an empty list says "none" (INJ-001: nothing hurts).
+const OPTIONAL_KINDS = new Set(["choices", "yesno"]); // inside a spot: no pick is an answer (no red flags, not cleared)
+
+function fieldValue(f, v) {
+  if (f.kind === "choice") return f.choices.includes(v) ? { value: v } : { value: v, problem: "pick one" };
+  if (f.kind === "choices") {
+    const picks = Array.isArray(v) ? v : [v];
+    return picks.every((x) => f.choices.includes(x)) ? { value: [...new Set(picks)] } : { value: picks, problem: "pick from the list" };
+  }
+  if (f.kind === "yesno") return { value: v === true || v === "yes" || v === "on" };
+  if (f.kind === "spots") return spotsValue(f, v);
+  const n = Number(v);
+  if (!Number.isFinite(n)) return { problem: "a number" };
+  if (f.kind !== "hours" && !Number.isInteger(n)) return { value: n, problem: "a whole number" };
+  if (f.kind === "hours" && (n < 0 || n > 24)) return { value: n, problem: "0 to 24" };
+  if (f.kind !== "hours" && n < 0) return { value: n, problem: "0 or more" };
+  if (f.scale && (n < f.scale.low || n > f.scale.high)) return { value: n, problem: `${f.scale.low} to ${f.scale.high}` };
+  return { value: n };
+}
+
+// INJ-001's sore spots: up to max_items entries, each with its own fields; the first field names the entry
+// (the region), so it can't come twice.
+function spotsValue(f, v) {
+  if (!Array.isArray(v)) return { problem: "a list" };
+  const problems = [];
+  if (f.max_items != null && v.length > f.max_items) problems.push(`${f.max_items} at most`);
+  const out = v.map((entry, i) => {
+    const item = {};
+    for (const sub of f.fields) {
+      let x = entry?.[sub.key];
+      if (x === "" || x === undefined) x = null;
+      if (x == null || (Array.isArray(x) && !x.length)) {
+        if (!OPTIONAL_KINDS.has(sub.kind)) problems.push(`spot ${i + 1}, ${sub.label}: needed`);
+        else item[sub.key] = sub.kind === "choices" ? [] : false;
+        continue;
+      }
+      const r = fieldValue(sub, x);
+      if (r.problem) problems.push(`spot ${i + 1}, ${sub.label}: ${r.problem}`);
+      item[sub.key] = r.value;
+    }
+    // INJ-003: a spot cleared by a clinician carries no red flag of its own (coach-v2 refuses the pair).
+    if (item.cleared === true && item.red_flags?.length) problems.push(`spot ${i + 1}: a red flag and cleared, pick one`);
+    return item;
+  });
+  const first = f.fields[0]?.key;
+  const names = out.map((x) => x[first]).filter((x) => x != null);
+  const twice = names.filter((x, i) => names.indexOf(x) !== i);
+  if (twice.length) problems.push(`${labelOf(f.fields[0], twice[0])} more than once`);
+  return { value: out, problem: problems.length ? problems.join("; ") : undefined };
+}
+
+function labelOf(f, v) {
+  const i = f?.choices?.indexOf(v) ?? -1;
+  return i >= 0 ? f.choice_labels?.[i] || v : String(v);
+}
+
 export function checkinOp(form, values, date) {
   const op = { op: form.op, [form.op === "shift_checkin" ? "shift_date" : "date"]: date };
   const problems = [];
@@ -265,21 +324,28 @@ export function checkinOp(form, values, date) {
       if (form.op === "shift_checkin") problems.push(`${f.label}: needed`);
       continue;
     }
-    if (f.kind === "choice") {
-      if (!f.choices.includes(v)) problems.push(`${f.label}: pick one`);
-      op[f.key] = v;
-      continue;
-    }
-    v = Number(v);
-    if (!Number.isFinite(v)) { problems.push(`${f.label}: a number`); continue; }
-    if (f.kind !== "hours" && !Number.isInteger(v)) problems.push(`${f.label}: a whole number`);
-    if (f.kind === "hours" && (v < 0 || v > 24)) problems.push(`${f.label}: 0 to 24`);
-    if (f.kind !== "hours" && v < 0) problems.push(`${f.label}: 0 or more`);
-    if (f.scale && (v < f.scale.low || v > f.scale.high)) problems.push(`${f.label}: ${f.scale.low} to ${f.scale.high}`);
-    op[f.key] = v;
+    const r = fieldValue(f, v);
+    if (r.problem) problems.push(`${f.label}: ${r.problem}`);
+    if (r.value !== undefined) op[f.key] = r.value;
   }
   if (form.op === "morning_checkin" && Object.keys(op).length <= 2) problems.push("Answer at least one question");
   return { op, problems };
+}
+
+// A spots answer in a line ("Knee 4/10, Low back 3/10, red flag"; "none"), for the proposal card and the form.
+export function spotsSummary(f, spots) {
+  if (!spots?.length) return "none";
+  const [name, ...rest] = f.fields;
+  return spots.map((s) => {
+    const bits = [labelOf(name, s[name.key])];
+    for (const sub of rest) {
+      const x = s[sub.key];
+      if (sub.kind === "scale" && x != null) bits[0] += ` ${x}/${sub.scale.high}`;
+      if (sub.kind === "choices" && x?.length) bits.push(x.map((c) => labelOf(sub, c).toLowerCase()).join(", "));
+      if (sub.kind === "yesno" && x === true) bits.push(sub.label.toLowerCase());
+    }
+    return bits.join(": ");
+  }).join("; ");
 }
 
 export function opBatch(ops, now = new Date(), rand = Math.random) {

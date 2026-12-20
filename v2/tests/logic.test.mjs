@@ -154,6 +154,38 @@ test("check-in forms: the plan's scales are enforced and the ops match coach-v2'
   assert.equal(L.checkinOp(morning, { illness: "flu" }, "2026-12-19").problems.length, 1);
 });
 
+test("INJ-001: the sore-spots field comes from the plan; spots are checked and built in coach-v2's shape", () => {
+  const morning = plan.checkins.find((f) => f.op === "morning_checkin");
+  const pain = morning.fields.find((f) => f.kind === "spots");
+  assert.ok(pain, "the morning form has a spots field");
+  assert.ok(pain.max_items >= 1);
+  const [region, level, compared, flags, cleared] = pain.fields;
+  assert.deepEqual([region.kind, level.kind, compared.kind, flags.kind, cleared.kind], ["choice", "scale", "choice", "choices", "yesno"]);
+  const spot = (r, n, extra = {}) => ({ [region.key]: r, [level.key]: String(n), [compared.key]: compared.choices[0], [flags.key]: [], [cleared.key]: false, ...extra });
+  const one = L.checkinOp(morning, { [pain.key]: [spot(region.choices[0], level.scale.high)] }, "2026-12-19");
+  assert.deepEqual(one.problems, []);
+  assert.deepEqual(one.op[pain.key], [{ [region.key]: region.choices[0], [level.key]: level.scale.high, [compared.key]: compared.choices[0], [flags.key]: [], [cleared.key]: false }]);
+  const none = L.checkinOp(morning, { [pain.key]: [] }, "2026-12-19");
+  assert.deepEqual(none.problems, [], "nothing hurts is an answer of its own");
+  assert.deepEqual(none.op[pain.key], []);
+  assert.ok(!(pain.key in L.checkinOp(morning, { [pain.key]: null, illness: "none" }, "2026-12-19").op), "not answered: not sent");
+  const flagged = L.checkinOp(morning, { [pain.key]: [spot(region.choices[1], 2, { [flags.key]: [flags.choices[0]] })] }, "2026-12-19");
+  assert.deepEqual(flagged.op[pain.key][0][flags.key], [flags.choices[0]]);
+  const bad = (spots) => L.checkinOp(morning, { [pain.key]: spots }, "2026-12-19").problems;
+  assert.equal(bad(region.choices.slice(0, pain.max_items + 1).map((r) => spot(r, 1))).length, 1, "too many spots");
+  assert.equal(bad([spot(region.choices[0], 1), spot(region.choices[0], 2)]).length, 1, "a region twice");
+  assert.equal(bad([spot(region.choices[0], level.scale.high + 1)]).length, 1, "off the scale");
+  assert.equal(bad([spot(region.choices[0], "")]).length, 1, "pain is needed");
+  assert.equal(bad([spot("toe", 1)]).length, 1, "a region the plan doesn't list");
+  assert.equal(bad([spot(region.choices[0], 1, { [flags.key]: [flags.choices[0]], [cleared.key]: true })]).length, 1, "INJ-003: cleared and flagged");
+  assert.match(L.spotsSummary(pain, flagged.op[pain.key]), new RegExp(`^${region.choice_labels[1]} 2/${level.scale.high}: `));
+  assert.equal(L.spotsSummary(pain, []), "none");
+});
+
+test("INJ-001: the record carries the day's sore spots for Today", () => {
+  for (const d of plan.days) assert.ok(Array.isArray(d.record.pain));
+});
+
 test("an op batch is what coach.ingest.checkin reads; it stays pending until the plan lists it", () => {
   const batch = L.opBatch([{ op: "morning_checkin", date: "2026-12-19", slept_h: 7 }], NOW, () => 0.5);
   assert.match(batch.id, /^2026-12-19T14-00-00-/);

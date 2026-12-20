@@ -1,0 +1,168 @@
+// Today and the week: the decision record laid out. Every number shown is a field of the record in the plan
+// file; nothing here decides or computes a coaching number.
+import { S, A, esc, rules, today, L, render, requests, sent } from "./core.js";
+
+const STATE_CLASS = { green: "ok", amber: "warn", red: "bad" };
+
+export function stateChip(state) {
+  return `<span class="state ${STATE_CLASS[state] || ""}">${esc(String(state).toUpperCase())}</span>`;
+}
+
+function dose(i) {
+  let t = L.rng(i.sets);
+  if (i.reps) t += ` × ${L.rng(i.reps)}`;
+  else if (i.seconds) t += ` × ${L.rng(i.seconds, " s")}`;
+  else if (i.metres) t += ` × ${i.metres} m`;
+  if (i.to_max) t += i.reps || i.seconds || i.metres ? " to max" : " × max";
+  if (i.per_side) t += " a side";
+  if (i.load_lb) t += ` @ ${L.rng(i.load_lb)} lb`;
+  if (i.pct_tm) t += ` (${L.rng(i.pct_tm)}% TM)`;
+  const bits = [];
+  if (i.rpe != null) bits.push(`RPE ${i.rpe}`);
+  if (i.rpe_cap != null) bits.push(`cap RPE ${i.rpe_cap}`);
+  if (i.rir != null) bits.push(`${i.rir} in reserve`);
+  if (i.must_do_sets != null) bits.push(`${i.must_do_sets} sets must-do`);
+  if (i.cluster_reps_max != null) bits.push(`clusters of ${i.cluster_reps_max} or fewer`);
+  if (i.power) bits.push("fast");
+  return bits.length ? `${t}, ${bits.join(", ")}` : t;
+}
+
+function signed([lo, hi]) {
+  const one = (x) => (x > 0 ? `+${x}` : `${x}`.replace("-", "−"));
+  return lo === hi ? one(lo) : `${one(lo)} to ${one(hi)}`;
+}
+
+function when(s) {
+  return s.start && s.end ? `${s.start}–${s.end}` : s.start || "any time";
+}
+
+function sessionCard(s, day, isToday) {
+  const run = L.runFor(day, s.key);
+  const active = S.active && run && S.active.key === run.key;
+  const tags = [s.where_name, s.coach, s.core ? null : "flex", s.optional ? "optional" : null].filter(Boolean);
+  const items = s.lifting ? `<ul class="items">${s.lifting.items.map((i) =>
+    `<li><b>${esc(i.name)}</b> <span class="muted">${esc(dose(i))}</span></li>`).join("")}</ul>` : "";
+  const dropped = s.lifting?.dropped?.length ? `<ul class="plain small muted">${s.lifting.dropped.map((d) =>
+    `<li>Not today: ${esc(d.what)}: ${esc(d.why)}${rules(d.rules)}</li>`).join("")}</ul>` : "";
+  const button = run ? `<button class="btn ${isToday ? "primary" : ""}" data-a="open" data-k="${esc(run.key)}">${active ? "Resume" : "Start"}</button>` : "";
+  return `<div class="session">
+    <div class="s-head"><span class="s-when">${esc(when(s))}</span>${button}</div>
+    <span class="s-title">${esc(s.name)}</span>
+    ${tags.length ? `<span class="s-sub muted">${tags.map(esc).join(" · ")}</span>` : ""}
+    ${s.caps.map((c) => `<p class="adj">Cap: ${esc(c)}</p>`).join("")}
+    ${items}${dropped}
+    ${s.notes.map((n) => `<p class="small muted">${esc(n)}</p>`).join("")}
+  </div>`;
+}
+
+function list(items, fn) {
+  return items.length ? `<ul class="plain">${items.map(fn).join("")}</ul>` : "";
+}
+
+function food(f) {
+  if (!f) return "";
+  const t = f.targets;
+  const meals = f.meals.map((m) => `<li><b>${esc(m.slot.replaceAll("_", " "))}</b>: ${m.items.map((i) => esc(i.name)).join(" + ")}
+    <span class="muted small">${m.macros.kcal} kcal · ${m.macros.p} g P</span></li>`).join("");
+  const st = f.station;
+  return `<section class="card">
+    <h2>Food · ${esc(f.day_type)} day${rules(["NUT-002"])}</h2>
+    <p class="big-num">${t.kcal.toLocaleString("en-US")} kcal <span class="muted">· P ${t.p} · C ${t.c} · F ${t.f} g</span></p>
+    ${f.kcal_range[0] !== f.kcal_range[1] ? `<p class="small muted">${L.rng(f.kcal_range)} kcal with the changes below</p>` : ""}
+    ${list(f.adjustments, (a) => `<li>${esc(a.what)}: ${signed(a.kcal)} kcal${rules(a.rules)}</li>`)}
+    ${f.prep_today ? `<p class="flash">Meal prep ${L.rng(f.prep_today.window)}: prep ${esc(f.prep_today.prep)} (${f.prep_today.mains.map(esc).join(" + ")}, breakfast ${esc(f.prep_today.breakfast)})</p>` : ""}
+    ${meals ? `<ul class="plain">${meals}</ul>` : ""}
+    ${f.totals ? `<p class="small muted">Adds up to ${f.totals.kcal.toLocaleString("en-US")} kcal · P ${f.totals.p} · C ${f.totals.c} · F ${f.totals.f} g${f.fit ? ` · fiber ${f.fit.fiber_g} g` : ""}</p>` : ""}
+    ${st ? `<details><summary>At the station</summary><ul class="plain small">
+      <li>Eat ${L.rng(st.window)}; breakfast ${st.breakfast_protein_g_min} g protein or more; pre-sleep protein by ${esc(st.pre_sleep_by)}${rules(st.rules)}</li>
+      ${st.plate.map((p) => `<li>${esc(p)}</li>`).join("")}
+      <li>Busy shift: an RTD shake every ${L.rng(st.busy_rtd_every_h)} h; ${L.rng(st.overnight)} only a protein snack under ${st.overnight_snack_kcal_under} kcal, and only if up on calls over ${st.overnight_snack_if_awake_h_over} h</li>
+      ${st.backups.length ? `<li>Backups: ${st.backups.map(esc).join(", ")}</li>` : ""}
+    </ul></details>` : ""}
+    ${list(f.notes, (n) => `<li class="small">${esc(n)}</li>`)}
+    ${list(f.alerts, (n) => `<li class="warn-text">${esc(n)}</li>`)}
+  </section>`;
+}
+
+function sleep(r) {
+  const s = r.sleep, c = s.caffeine;
+  const caf = [c.mg_max != null ? `${c.mg_max} mg or less` : null, `last by ${c.last}`,
+    c.dose_mg_max != null ? `later doses ${c.dose_mg_max} mg or less` : null,
+    c.per_24h_mg_max != null ? `${c.per_24h_mg_max} mg a day at most` : null].filter(Boolean).join("; ");
+  return `<section class="card"><h2>Sleep and caffeine${rules(s.rules)}</h2><ul class="plain">
+    ${s.lights_out ? `<li>Lights out ${L.rng(s.lights_out)}${s.wake ? `; wake ${L.rng(s.wake)}` : ""}</li>` : ""}
+    <li>Caffeine: ${esc(caf)}</li>
+    ${[...c.notes, ...s.notes].map((n) => `<li class="small muted">${esc(n)}</li>`).join("")}
+  </ul></section>`;
+}
+
+function readiness(r, day) {
+  const rd = r.readiness;
+  const prompts = r.prompts.map((p) => `<div class="banner warn">${esc(p.text)}
+    <button class="btn sm primary" data-a="checkin" data-op="${esc(p.kind)}" data-date="${esc(p.shift_date || r.date)}">Answer</button></div>`).join("");
+  return `<section class="card">
+    <div class="lift-head"><h2>${stateChip(rd.state)}${rd.sleep_h != null ? ` <span class="muted small">${rd.sleep_h} h sleep (${rd.sleep_source === "oura" ? "Oura" : "your check-in"})</span>` : ""}</h2></div>
+    ${list(rd.reasons, (x) => `<li>${esc(x.text)}${rules(x.rules)}</li>`)}
+    ${rd.reactive_unload ? `<p class="adj">Reactive unload: today runs as an unload day${rules(["RDY-003", "CYC-003"])}</p>` : ""}
+    ${prompts}
+  </section>`;
+}
+
+export function dayView(day, { isToday }) {
+  const r = day.record;
+  const head = `<p class="eyebrow">${esc(L.fmtDate(r.date))} · Day ${esc(r.template)}${r.block != null ? ` · block ${r.block}${r.cycle != null ? `, cycle ${r.cycle}` : ""}` : ""}${r.unload ? " · unload" : ""}${r.away ? ` · away: ${esc(r.away)}` : ""}</p>`;
+  const note = isToday && S.plan.note && S.plan.date === r.date ? `<section class="card note"><p class="eyebrow">Coach's note</p><p>${esc(S.plan.note)}</p></section>` : "";
+  const busy = r.busy_shift.length ? `<details class="card"><summary>If the shift turns busy${rules(["OCC-006"])}</summary>
+    ${list(r.busy_shift, (s) => `<li>${esc(s.name)}${s.minutes ? ` (${L.rng(s.minutes)} min)` : ""}${s.notes.map((n) => `<br><span class="small muted">${esc(n)}</span>`).join("")}</li>`)}</details>` : "";
+  const dropped = r.dropped.length ? `<details class="card"><summary>Dropped, not made up${rules(["LOAD-002"])}</summary>
+    ${list(r.dropped, (d) => `<li>${esc(d.what)}: ${esc(d.why)}${rules(d.rules)}</li>`)}</details>` : "";
+  const also = [...r.alerts.map((a) => `<li>${esc(a.text)}${rules(a.rules)}</li>`), ...r.notes.map((n) => `<li>${esc(n)}</li>`),
+    ...(isToday ? r.readiness.unmeasured.map((u) => `<li class="muted">Not checked today: ${esc(u.text)}${rules(u.rules)}</li>`) : [])];
+  return `${head}
+    ${isToday ? readiness(r, day) : ""}
+    ${note}
+    <section class="card"><h2>${isToday ? "Today" : "Sessions"}</h2>
+      ${r.sessions.length ? r.sessions.map((s) => sessionCard(s, day, isToday)).join("") : `<p class="muted">Nothing planned.</p>`}
+    </section>
+    ${busy}${dropped}
+    ${food(r.nutrition)}
+    ${sleep(r)}
+    <section class="card"><h2>Load${rules(r.load.rules)}</h2><p>${r.load.hours} h planned; ${r.load.rolling_hours} h in the rolling window, against ${L.rng(r.load.envelope)} h</p>
+      ${list(r.load.busy_station, (t) => `<li class="small">Busy-station envelope: ${esc(t)}</li>`)}</section>
+    ${r.health.length ? `<details class="card"><summary>Health checks (${r.health.length})</summary>${list(r.health, (h) => `<li>${esc(h.text)}${rules(h.rules)}</li>`)}</details>` : ""}
+    ${also.length ? `<details class="card"><summary>Also</summary><ul class="plain">${also.join("")}</ul></details>` : ""}`;
+}
+
+export function viewToday() {
+  const t = today();
+  const day = L.dayOf(S.plan, t) || S.plan.days[0];
+  const pending = sent().length;
+  const answers = requests().filter((r) => r.response && r.response.status === "proposed" && !r.done).length;
+  return `${pending ? `<div class="banner">${pending} check-in${pending > 1 ? "s" : ""} sent; the coach reads ${pending > 1 ? "them" : "it"} on its next run.</div>` : ""}
+    ${answers ? `<div class="banner ok">The coach read your note. <button class="btn sm primary" data-a="tab" data-t="checkin">Review</button></div>` : ""}
+    ${dayView(day, { isToday: day.record.date === t })}
+    <button class="btn big" data-a="tab" data-t="checkin">Check in or tell the coach</button>`;
+}
+
+export function viewWeek() {
+  const t = today();
+  const open = S.weekDate && L.dayOf(S.plan, S.weekDate);
+  const strip = `<div class="daystrip">${S.plan.days.map((d) => {
+    const r = d.record;
+    return `<button class="daychip ${open && r.date === S.weekDate ? "on" : ""}" data-a="week" data-d="${esc(r.date)}">
+      <b>${esc(r.weekday)}</b><span>${esc(r.date.slice(8))}</span><em>${esc(r.template)}</em></button>`;
+  }).join("")}</div>`;
+  if (open) return `${strip}${dayView(open, { isToday: S.weekDate === t })}`;
+  return `${strip}${S.plan.days.map((d) => {
+    const r = d.record;
+    const names = r.sessions.filter((s) => s.core || s.lifting).map((s) => esc(s.name));
+    return `<button class="session" data-a="week" data-d="${esc(r.date)}">
+      <span class="s-when">${esc(L.fmtDate(r.date))}${r.date === t ? " · today" : ""}</span>
+      <span class="s-title">Day ${esc(r.template)}${r.unload ? " · unload" : ""}${r.nutrition ? ` · ${esc(r.nutrition.day_type)} day` : ""}</span>
+      <span class="s-sub muted">${names.join(" · ") || "Rest"}</span></button>`;
+  }).join("")}`;
+}
+
+Object.assign(A, {
+  week(d) { S.weekDate = S.weekDate === d.d ? null : d.d; render(); window.scrollTo(0, 0); },
+});

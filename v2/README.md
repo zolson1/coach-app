@@ -6,9 +6,9 @@ its own service worker and cache, its own settings.
 
 | Tab | What it does |
 |---|---|
-| **Today** | The engine's decision record for today: green, amber or red and why, what it asks you this morning, the coach's note (when one passed the validator), the sessions with their caps and loads, what was dropped (not made up), the busy-shift version, food, sleep and caffeine, the load, health checks due |
+| **Today** | The engine's decision record for today: green, amber or red and why, each sore spot's call (train, swap, block, or a red flag and who to see), what it asks you this morning, the coach's note (when one passed the validator), the sessions with their caps and loads, what was dropped (not made up), the busy-shift version, food, sleep and caffeine, the load, health checks due |
 | **Week** | Today and the six days after it, from the same plan file |
-| **Check in** | The morning check-in and the shift check-in (their fields and scales come from the plan, so the rules in coach-v2 decide them), and **Tell the coach**: free text the coach turns into proposed check-ins, shown on a card. Nothing is sent as a check-in until you confirm it, and a value it couldn't read stays blank for you to fill in |
+| **Check in** | The morning check-in (with up to 3 sore spots: where, pain 0–10, compared with yesterday, red flags, cleared by a clinician; INJ-001) and the shift check-in (their fields and scales come from the plan, so the rules in coach-v2 decide them), and **Tell the coach**: free text the coach turns into proposed check-ins, shown on a card. Nothing is sent as a check-in until you confirm it, and a value it couldn't read stays blank for you to fill in |
 
 **The session runner** (Start on a lifting session): warm-up ramps, plate math, RPE logging, rests and holds,
 and the in-session rules (STR-010: a set over the RPE cap or a grind lowers the remaining sets; the second

@@ -255,3 +255,6 @@ details.banner { display: block; }
 details.banner > summary { font-weight: 600; }
 .dot { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--line); background: var(--card-2); font-weight: 700; }
 .dot.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.spots .spot-list { display: grid; gap: 10px; }
+.spot { display: grid; gap: 8px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); font-weight: 400; }
+.spots .toolrow { justify-content: flex-start; }

@@ -1,27 +1,109 @@
 // Check-ins and free text. The forms are the plan's (plan.checkins: fields and scales from LOAD-004, RDY-003,
-// RDY-007 and RDY-008). Free text goes to the coach as a request; its answer comes back as proposed check-ins
+// RDY-007, RDY-008, and INJ-001's sore spots). Free text goes to the coach as a request; its answer comes back as proposed check-ins
 // on a card, and nothing is sent as a check-in until you confirm it (docs/v1-audit.md §7).
 import { S, A, esc, rules, today, L, render, flash, openSheet, closeSheet, sendOps, ask, requests, dropRequest,
   pollRequests, sent, store } from "./core.js";
 
 const formFor = (op) => S.plan?.checkins?.find((f) => f.op === op) || null;
 
-function fieldHTML(f, value) {
+// ``name``: the input's name (a spot's field is "pain.0.region"); ``f.key`` otherwise.
+function fieldHTML(f, value, ctx = {}, name = f.key) {
   const v = value ?? "";
+  if (f.kind === "spots") return spotsHTML(f, value, ctx);
+  if (f.kind === "choices") {
+    const picked = new Set(Array.isArray(value) ? value : []);
+    return `<fieldset class="fld"><legend>${esc(f.label)}</legend><div>
+      ${f.choices.map((c, i) => `<label class="chip wide"><input type="checkbox" name="${esc(name)}" value="${esc(c)}" ${picked.has(c) ? "checked" : ""}> ${esc(f.choice_labels[i] || c)}</label>`).join("")}
+      </div></fieldset>`;
+  }
+  if (f.kind === "yesno") {
+    return `<label class="chip wide"><input type="checkbox" name="${esc(name)}" value="yes" ${value === true ? "checked" : ""}> ${esc(f.label)}</label>`;
+  }
   if (f.kind === "scale") {
     const opts = [];
     for (let n = f.scale.low; n <= f.scale.high; n++) opts.push(n);
     return `<fieldset class="fld"><legend>${esc(f.label)} <span class="muted small">${f.scale.low}–${f.scale.high}</span></legend>
-      <div class="scale">${opts.map((n) => `<button type="button" class="dot ${String(v) === String(n) ? "on" : ""}" data-a="pick" data-k="${esc(f.key)}" data-v="${n}">${n}</button>`).join("")}</div>
-      <input type="hidden" name="${esc(f.key)}" value="${esc(v)}"></fieldset>`;
+      <div class="scale">${opts.map((n) => `<button type="button" class="dot ${String(v) === String(n) ? "on" : ""}" data-a="pick" data-k="${esc(name)}" data-v="${n}">${n}</button>`).join("")}</div>
+      <input type="hidden" name="${esc(name)}" value="${esc(v)}"></fieldset>`;
   }
   if (f.kind === "choice") {
-    return `<label class="fld">${esc(f.label)}<select name="${esc(f.key)}"><option value="">(not answered)</option>
+    return `<label class="fld">${esc(f.label)}<select name="${esc(name)}"><option value="">(not answered)</option>
       ${f.choices.map((c, i) => `<option value="${esc(c)}" ${c === v ? "selected" : ""}>${esc(f.choice_labels[i] || c)}</option>`).join("")}</select></label>`;
   }
   const step = f.kind === "hours" ? "0.25" : "1";
   const unit = f.kind === "minutes" ? " (min)" : f.kind === "hours" ? " (h)" : "";
-  return `<label class="fld">${esc(f.label)}${unit}<input class="num" type="number" inputmode="decimal" min="0" step="${step}" name="${esc(f.key)}" value="${esc(v)}"></label>`;
+  return `<label class="fld">${esc(f.label)}${unit}<input class="num" type="number" inputmode="decimal" min="0" step="${step}" name="${esc(name)}" value="${esc(v)}"></label>`;
+}
+
+// INJ-001's sore spots. Three states, kept in the hidden input named for the field: "" not answered (the last
+// answer stands a few days, coach-v2 decides how long), "none" (nothing hurts: clears them), "spots" (the list).
+// Nothing is filled in for you: a spot from an earlier answer is only named, so an old pain is never sent as today's.
+function spotsHTML(f, value, ctx) {
+  const spots = Array.isArray(value) ? value : [];
+  const state = Array.isArray(value) ? (value.length ? "spots" : "none") : "";
+  const standing = ctx.standing || [];
+  return `<fieldset class="fld spots" data-k="${esc(f.key)}">
+    <legend>${esc(f.label)}${rules(f.rules)}</legend>
+    ${f.help ? `<p class="small muted">${esc(f.help)}</p>` : ""}
+    ${standing.length ? `<div class="small muted">From your last answer:<ul class="plain">${standing.map((p) =>
+      `<li>${esc(p.name)} ${p.pain}/10${p.red_flags.length ? `, red flag (${p.red_flags.map(esc).join(", ")}): tick cleared once a clinician has seen it` : ""}</li>`).join("")}</ul></div>` : ""}
+    <div class="spot-list">${spots.map((sp, i) => spotHTML(f, sp, i)).join("")}</div>
+    <input type="hidden" name="${esc(f.key)}" value="${state}">
+    <div class="toolrow">
+      <button type="button" class="btn sm" data-a="spot-add" data-k="${esc(f.key)}">Add a sore spot</button>
+      ${standing.length ? `<button type="button" class="btn sm" data-a="spot-same" data-k="${esc(f.key)}">Answer for the same spots</button>` : ""}
+      <button type="button" class="btn sm ${state === "none" ? "primary" : ""}" data-a="spot-none" data-k="${esc(f.key)}">Nothing hurts</button>
+    </div></fieldset>`;
+}
+
+function spotHTML(f, spot, i) {
+  return `<div class="spot" data-i="${i}">
+    ${f.fields.map((sub) => fieldHTML(sub, spot?.[sub.key], {}, `${f.key}.${i}.${sub.key}`)).join("")}
+    <button type="button" class="link" data-a="spot-remove">Remove this spot</button></div>`;
+}
+
+const spotsField = (op, key) => formFor(op)?.fields.find((f) => f.key === key);
+
+function addSpot(el, values = {}) {
+  const box = el.closest(".spots");
+  const form = el.closest("form");
+  const f = spotsField(form.dataset.op, box.dataset.k);
+  const list = box.querySelector(".spot-list");
+  // Not flash(): it re-renders the sheet from its first HTML and would wipe what you've filled in.
+  if (f.max_items != null && list.children.length >= f.max_items) {
+    form.querySelector("#form-problems").textContent = `${f.max_items} spots at most: the worst ones.`;
+    return false;
+  }
+  const next = Math.max(-1, ...[...list.children].map((c) => Number(c.dataset.i))) + 1;
+  list.insertAdjacentHTML("beforeend", spotHTML(f, values, next));
+  setSpotsState(box, "spots");
+  return true;
+}
+
+function setSpotsState(box, state) {
+  box.querySelector(`input[name="${box.dataset.k}"]`).value = state;
+  box.querySelector('[data-a="spot-none"]').classList.toggle("primary", state === "none");
+}
+
+// The form's answers: a plain value per field, a list for ``choices``, true/false for ``yesno`` and a list of
+// objects for ``spots`` (null when not answered).
+function formValues(formEl, form) {
+  const fd = new FormData(formEl);
+  const read = (f, name) => {
+    if (f.kind === "choices") return fd.getAll(name);
+    if (f.kind === "yesno") return fd.has(name);
+    if (f.kind === "spots") {
+      const state = fd.get(name);
+      if (state === "none") return [];
+      if (state !== "spots") return null;
+      return [...formEl.querySelectorAll(`.spots[data-k="${name}"] .spot`)].map((el) =>
+        Object.fromEntries(f.fields.map((sub) => [sub.key, read(sub, `${name}.${el.dataset.i}.${sub.key}`)])));
+    }
+    return fd.get(name) ?? "";
+  };
+  const values = { __date: fd.get("__date") };
+  for (const f of form.fields) values[f.key] = read(f, f.key);
+  return values;
 }
 
 // The form as a sheet. ``values`` prefills it (a proposal to finish); ``date`` is the shift's or the morning's.
@@ -32,12 +114,17 @@ export function openForm(op, date, values = {}, fromRequest = null) {
   openSheet(`<form class="sheet" id="checkin-form" data-op="${esc(op)}" data-req="${esc(fromRequest || "")}">
     <h3>${esc(form.title)}${rules(form.rules)}</h3>
     <label class="fld">${dateLabel}<input type="date" name="__date" value="${esc(date)}" max="${esc(today())}"></label>
-    ${form.fields.map((f) => fieldHTML(f, values[f.key])).join("")}
+    ${form.fields.map((f) => fieldHTML(f, values[f.key], { standing: op === "morning_checkin" ? standingSpots(date) : [] })).join("")}
     ${op === "morning_checkin" ? `<p class="small muted">Every question is optional: answer what you know.</p>` : ""}
     <p class="small warn-text" id="form-problems"></p>
     <div class="sheet-foot"><button type="button" class="btn ghost" data-a="close">Cancel</button>
       <button type="button" class="btn primary" data-a="submit-checkin">Send</button></div>
   </form>`);
+}
+
+// The sore spots the record carries for ``date`` (INJ-001: an earlier answer still standing, or a red flag).
+function standingSpots(date) {
+  return L.dayOf(S.plan, date)?.record.pain || [];
 }
 
 export function viewCheckin() {
@@ -65,6 +152,7 @@ function valueList(op) {
   return (form?.fields || []).filter((f) => op[f.key] != null).map((f) => {
     let v = op[f.key];
     if (f.kind === "choice") v = f.choice_labels[f.choices.indexOf(v)] || v;
+    if (f.kind === "spots") v = L.spotsSummary(f, v);
     return `<li>${esc(f.label)}: <b>${esc(v)}</b></li>`;
   }).join("");
 }
@@ -128,7 +216,7 @@ Object.assign(A, {
   "submit-checkin"(d, el) {
     const formEl = el.closest("form");
     const op = formEl.dataset.op;
-    const values = Object.fromEntries(new FormData(formEl).entries());
+    const values = formValues(formEl, formFor(op));
     const date = values.__date;
     delete values.__date;
     const { op: built, problems } = L.checkinOp(formFor(op), values, date);
@@ -164,4 +252,23 @@ Object.assign(A, {
     openForm(p.op.op, p.op.shift_date || p.op.date, p.op, d.id);
   },
   close() { closeSheet(); },
+  "spot-add"(d, el) { addSpot(el); },
+  "spot-same"(d, el) {
+    const box = el.closest(".spots");
+    const f = spotsField(el.closest("form").dataset.op, d.k);
+    const have = new Set([...box.querySelectorAll(".spot select")].map((s) => s.value));
+    const region = f.fields[0].key;
+    const date = el.closest("form").querySelector('input[name="__date"]').value;
+    for (const p of standingSpots(date)) if (!have.has(p.region) && !addSpot(el, { [region]: p.region })) break;
+  },
+  "spot-none"(d, el) {
+    const box = el.closest(".spots");
+    box.querySelector(".spot-list").innerHTML = "";
+    setSpotsState(box, "none");
+  },
+  "spot-remove"(d, el) {
+    const box = el.closest(".spots");
+    el.closest(".spot").remove();
+    if (!box.querySelector(".spot")) setSpotsState(box, "");
+  },
 });

@@ -108,6 +108,16 @@ function readiness(r, day) {
   </section>`;
 }
 
+// INJ-001..003: each sore spot's call, worst first. Swap and block shade like a cap; a red flag like a stop.
+const PAIN_CLASS = { swap: "adj", block: "adj stop", stop: "adj stop" };
+
+function soreSpots(r) {
+  if (!r.pain?.length) return "";
+  return `<section class="card"><h2>Sore spots</h2>
+    ${r.pain.map((p) => `<p class="${PAIN_CLASS[p.level] || ""}">${esc(p.text)}${rules(p.rules)}</p>`).join("")}
+  </section>`;
+}
+
 export function dayView(day, { isToday }) {
   const r = day.record;
   const head = `<p class="eyebrow">${esc(L.fmtDate(r.date))} · Day ${esc(r.template)}${r.block != null ? ` · block ${r.block}${r.cycle != null ? `, cycle ${r.cycle}` : ""}` : ""}${r.unload ? " · unload" : ""}${r.away ? ` · away: ${esc(r.away)}` : ""}</p>`;
@@ -120,6 +130,7 @@ export function dayView(day, { isToday }) {
     ...(isToday ? r.readiness.unmeasured.map((u) => `<li class="muted">Not checked today: ${esc(u.text)}${rules(u.rules)}</li>`) : [])];
   return `${head}
     ${isToday ? readiness(r, day) : ""}
+    ${isToday ? soreSpots(r) : ""}
     ${note}
     <section class="card"><h2>${isToday ? "Today" : "Sessions"}</h2>
       ${r.sessions.length ? r.sessions.map((s) => sessionCard(s, day, isToday)).join("") : `<p class="muted">Nothing planned.</p>`}

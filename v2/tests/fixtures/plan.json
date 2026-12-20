@@ -51,6 +51,7 @@
       "RDY-001"
      ]
     },
+    "pain": [],
     "prompts": [
      {
       "kind": "morning_checkin",
@@ -776,6 +777,7 @@
       "RDY-001"
      ]
     },
+    "pain": [],
     "prompts": [
      {
       "kind": "morning_checkin",
@@ -994,6 +996,7 @@
       "RDY-008"
      ]
     },
+    "pain": [],
     "prompts": [
      {
       "kind": "morning_checkin",
@@ -2322,6 +2325,7 @@
       "OCC-003"
      ]
     },
+    "pain": [],
     "prompts": [
      {
       "kind": "morning_checkin",
@@ -2579,6 +2583,7 @@
       "RDY-002"
      ]
     },
+    "pain": [],
     "prompts": [
      {
       "kind": "morning_checkin",
@@ -3514,6 +3519,7 @@
       "RDY-001"
      ]
     },
+    "pain": [],
     "prompts": [
      {
       "kind": "morning_checkin",
@@ -3813,6 +3819,7 @@
       "RDY-008"
      ]
     },
+    "pain": [],
     "prompts": [
      {
       "kind": "morning_checkin",
@@ -5133,6 +5140,9 @@
      "scale": null,
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "LOAD-004"
      ]
@@ -5144,6 +5154,9 @@
      "scale": null,
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "LOAD-004"
      ]
@@ -5155,6 +5168,9 @@
      "scale": null,
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "LOAD-004"
      ]
@@ -5166,6 +5182,9 @@
      "scale": null,
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "LOAD-004"
      ]
@@ -5180,6 +5199,9 @@
      },
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "LOAD-004"
      ]
@@ -5201,6 +5223,9 @@
      "scale": null,
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "RDY-008"
      ]
@@ -5215,6 +5240,9 @@
      },
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "RDY-003"
      ]
@@ -5229,6 +5257,9 @@
      },
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "RDY-003"
      ]
@@ -5243,6 +5274,9 @@
      },
      "choices": [],
      "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "RDY-003"
      ]
@@ -5264,15 +5298,148 @@
       "Fever, or below the neck (chest, stomach, aches)",
       "A skin lesion"
      ],
+     "max_items": null,
+     "fields": [],
+     "help": null,
      "rules": [
       "RDY-007"
+     ]
+    },
+    {
+     "key": "pain",
+     "label": "Sore spots",
+     "kind": "spots",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "max_items": 3,
+     "fields": [
+      {
+       "key": "region",
+       "label": "Where",
+       "kind": "choice",
+       "scale": null,
+       "choices": [
+        "neck",
+        "shoulder",
+        "elbow",
+        "wrist_hand",
+        "ribs",
+        "low_back",
+        "hip_groin",
+        "knee",
+        "ankle_foot"
+       ],
+       "choice_labels": [
+        "Neck",
+        "Shoulder",
+        "Elbow",
+        "Wrist, hand or fingers",
+        "Ribs or chest",
+        "Low back",
+        "Hip, groin or thigh",
+        "Knee",
+        "Ankle, foot, Achilles or shin"
+       ],
+       "max_items": null,
+       "fields": [],
+       "help": null,
+       "rules": [
+        "INJ-004"
+       ]
+      },
+      {
+       "key": "pain",
+       "label": "Pain (0 = none, 10 = the worst imaginable)",
+       "kind": "scale",
+       "scale": {
+        "low": 0,
+        "high": 10
+       },
+       "choices": [],
+       "choice_labels": [],
+       "max_items": null,
+       "fields": [],
+       "help": null,
+       "rules": [
+        "INJ-001",
+        "INJ-002"
+       ]
+      },
+      {
+       "key": "compared",
+       "label": "Since yesterday morning",
+       "kind": "choice",
+       "scale": null,
+       "choices": [
+        "new",
+        "same_or_better",
+        "worse"
+       ],
+       "choice_labels": [
+        "New today",
+        "Same or better",
+        "Worse"
+       ],
+       "max_items": null,
+       "fields": [],
+       "help": null,
+       "rules": [
+        "INJ-002"
+       ]
+      },
+      {
+       "key": "red_flags",
+       "label": "Red flags",
+       "kind": "choices",
+       "scale": null,
+       "choices": [
+        "locking_or_giving_way",
+        "numbness_or_travelling_pain",
+        "swelling_after_twist",
+        "night_pain"
+       ],
+       "choice_labels": [
+        "Locking or giving way",
+        "Numbness or pain that travels",
+        "Swelling after a twist",
+        "Night pain"
+       ],
+       "max_items": null,
+       "fields": [],
+       "help": null,
+       "rules": [
+        "INJ-003"
+       ]
+      },
+      {
+       "key": "cleared",
+       "label": "A clinician has cleared its red flag",
+       "kind": "yesno",
+       "scale": null,
+       "choices": [],
+       "choice_labels": [],
+       "max_items": null,
+       "fields": [],
+       "help": null,
+       "rules": [
+        "INJ-003"
+       ]
+      }
+     ],
+     "help": "Up to 3, worst first. Leave it empty when nothing hurts.",
+     "rules": [
+      "INJ-001",
+      "INJ-002",
+      "INJ-003"
      ]
     }
    ],
    "rules": [
     "RDY-003",
     "RDY-007",
-    "RDY-008"
+    "RDY-008",
+    "INJ-001"
    ]
   }
  ],

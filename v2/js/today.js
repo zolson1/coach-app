@@ -1,6 +1,7 @@
 // Today and the week: the decision record laid out. Every number shown is a field of the record in the plan
 // file; nothing here decides or computes a coaching number.
 import { S, A, esc, rules, today, L, render, requests, sent } from "./core.js";
+import { skillCard, logButton } from "./skill.js";
 
 const STATE_CLASS = { green: "ok", amber: "warn", red: "bad" };
 
@@ -44,7 +45,8 @@ function sessionCard(s, day, isToday) {
     `<li><b>${esc(i.name)}</b> <span class="muted">${esc(dose(i))}</span></li>`).join("")}</ul>` : "";
   const dropped = s.lifting?.dropped?.length ? `<ul class="plain small muted">${s.lifting.dropped.map((d) =>
     `<li>Not today: ${esc(d.what)}: ${esc(d.why)}${rules(d.rules)}</li>`).join("")}</ul>` : "";
-  const button = run ? `<button class="btn ${isToday ? "primary" : ""}" data-a="open" data-k="${esc(run.key)}">${active ? "Resume" : "Start"}</button>` : "";
+  const button = run ? `<button class="btn ${isToday ? "primary" : ""}" data-a="open" data-k="${esc(run.key)}">${active ? "Resume" : "Start"}</button>`
+    : logButton(day.record, s, isToday);
   return `<div class="session">
     <div class="s-head"><span class="s-when">${esc(when(s))}</span>${button}</div>
     <span class="s-title">${esc(s.name)}</span>
@@ -124,6 +126,7 @@ export function dayView(day, { isToday }) {
     <section class="card"><h2>${isToday ? "Today" : "Sessions"}</h2>
       ${r.sessions.length ? r.sessions.map((s) => sessionCard(s, day, isToday)).join("") : `<p class="muted">Nothing planned.</p>`}
     </section>
+    ${skillCard(r, isToday)}
     ${busy}${dropped}
     ${food(r.nutrition)}
     ${sleep(r)}
@@ -138,7 +141,7 @@ export function viewToday() {
   const day = L.dayOf(S.plan, t) || S.plan.days[0];
   const pending = sent().length;
   const answers = requests().filter((r) => r.response && r.response.status === "proposed" && !r.done).length;
-  return `${pending ? `<div class="banner">${pending} check-in${pending > 1 ? "s" : ""} sent; the coach reads ${pending > 1 ? "them" : "it"} on its next run.</div>` : ""}
+  return `${pending ? `<div class="banner">${pending} sent to the coach; it reads ${pending > 1 ? "them" : "it"} on its next run.</div>` : ""}
     ${answers ? `<div class="banner ok">The coach read your note. <button class="btn sm primary" data-a="tab" data-t="checkin">Review</button></div>` : ""}
     ${dayView(day, { isToday: day.record.date === t })}
     <button class="btn big" data-a="tab" data-t="checkin">Check in or tell the coach</button>`;

@@ -1,10 +1,11 @@
-// The shell: four tabs over one plan file, the session runner on top, one bottom sheet.
+// The shell: four tabs over one plan file, the session runner (or the guided runner) on top, one bottom sheet.
 import { S, A, esc, root, overlay, tabbar, store, T, L, today, flash, render, setRenderer, refreshPlan, flush,
   pollRequests, queue, sent, closeSheet, DEV } from "./core.js";
 import { viewToday, viewWeek } from "./today.js";
 import { viewCheckin } from "./checkin.js";
 import { viewSkill } from "./skill.js";
 import { viewSession, renderTimer } from "./train.js";
+import { viewGuide } from "./guide.js";
 
 const TABS = [["today", "Today", "☀"], ["week", "Week", "📅"], ["checkin", "Check in", "✍"], ["skill", "Skill", "🥋"]];
 const TAB_VIEW = { today: viewToday, week: viewWeek, checkin: viewCheckin, skill: viewSkill };
@@ -70,6 +71,7 @@ function viewSettings() {
 
 function shell() {
   if (S.view === "session" && S.active && S.plan) return viewSession();
+  if (S.view === "guide" && S.guide && S.plan) return viewGuide();
   if (S.view === "settings") return viewSettings();
   if (!S.settings.token) return viewSetup();
   const [, title] = TABS.find(([k]) => k === S.tab) || TABS[0];

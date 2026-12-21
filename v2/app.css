@@ -258,3 +258,21 @@ details.banner > summary { font-weight: 600; }
 .spots .spot-list { display: grid; gap: 10px; }
 .spot { display: grid; gap: 8px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); font-weight: 400; }
 .spots .toolrow { justify-content: flex-start; }
+
+/* ---------- guided steps (on-shift modules, daily mobility) ---------- */
+.items.steps { list-style: decimal; }
+.step { scroll-margin-top: 84px; }
+.step .how { margin: 0; font-size: .92rem; line-height: 1.4; }
+.step .focus { margin: 0; font-weight: 700; }
+.prompts { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: .92rem; }
+.prompts li.on { font-weight: 700; color: var(--accent); }
+.step .go { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.step .go span { font-weight: 600; }
+.step .go .btn { min-width: 110px; }
+.toolrow.left { justify-content: space-between; align-items: center; }
+.pacer { position: relative; display: grid; place-items: center; width: min(220px, 60vw); aspect-ratio: 1; margin: 6px auto;
+  border-radius: 50%; border: 2px solid var(--line); }
+.pacer i { position: absolute; inset: 0; border-radius: 50%; background: color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: scale(0); transition: transform .2s linear; }
+.pacer-text { position: relative; font-weight: 700; text-align: center; padding: 0 16px; }
+.pacer:not(.on) .pacer-text { color: var(--muted); }

@@ -42,14 +42,16 @@ export const S = {
   planError: null,
   loading: false,
   tab: store.get("tab") || "today",
-  view: null,              // an overlay view on top of the tabs: session | settings
+  view: null,              // an overlay view on top of the tabs: session | guide | settings
   active: store.get("active"),
+  guide: store.get("guide"),  // a guided session with steps, unfinished (guide.js)
   sheet: null,             // the bottom sheet: { html } or null
   flash: null,
   syncMsg: null,
   weekDate: null,          // the day the Week tab has open
 };
 if (S.active) S.view = "session";
+else if (S.guide) S.view = "guide";
 T.setPrefs({ sound: S.settings.sound, vibrate: S.settings.vibrate, background: S.settings.background !== false,
   voice: S.settings.voice !== false });
 

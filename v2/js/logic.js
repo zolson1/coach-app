@@ -483,3 +483,163 @@ export function leakSuggestions(k, pending = []) {
   const out = [k?.leak?.text, k?.last_leak?.text, ...pending.filter((o) => o.op === "class_log").map((o) => o.leak)];
   return [...new Set(out.filter(Boolean))];
 }
+
+// ------------------------------------------------------------------ module steps
+// The on-shift modules (OCC-006 M3–M11) and the daily mobility (MOB-001) come as steps in each session of the
+// day's record (session.steps): the drill, how to do it and its dose, all from coach-v2's rules (coach.modules).
+// This lays a step out as the pieces the guided runner times; it adds no coaching number of its own.
+const SEC_PER_MIN = 60;   // a unit, for the words
+
+export function durText(s) {
+  return s >= SEC_PER_MIN && s % SEC_PER_MIN === 0 ? `${s / SEC_PER_MIN} min` : `${s} s`;
+}
+
+function secondsText([lo, hi]) {
+  if (lo === hi) return durText(lo);
+  const minutes = lo >= SEC_PER_MIN && lo % SEC_PER_MIN === 0 && hi % SEC_PER_MIN === 0;
+  return minutes ? `${lo / SEC_PER_MIN}–${hi / SEC_PER_MIN} min` : `${lo}–${hi} s`;
+}
+
+const LEFT_RIGHT = ["left", "right"];
+const isLeftRight = (sides) => sides.length === LEFT_RIGHT.length && LEFT_RIGHT.every((x) => sides.includes(x));
+
+// "a side" for left and right; "each way (front, back, left, right)" for more.
+export function sidesText(sides) {
+  if (!sides?.length) return "";
+  return isLeftRight(sides) ? "a side" : `each way (${sides.join(", ")})`;
+}
+
+// A side as the runner says it: "right side", "back".
+export function sideName(side) {
+  return LEFT_RIGHT.includes(side) ? `${side} side` : side;
+}
+
+// A step's dose in words: "8 reps", "2 × 25", "4 × 30–45 s, about 70% effort, 45 s rest".
+export function stepDose(st) {
+  const each = st.reps != null ? `${st.reps}` : st.seconds ? secondsText(st.seconds) : "";
+  let t = st.sets > 1 && each ? `${st.sets} × ${each}` : st.reps != null ? `${st.reps} reps` : each;
+  const sides = sidesText(st.sides);
+  if (sides) t = t ? `${t} ${sides}` : sides;
+  const bits = [];
+  if (st.effort_pct) bits.push(`about ${rng(st.effort_pct)}% effort`);
+  if (st.rpe_max != null) bits.push(`RPE ${st.rpe_max} or less`);
+  if (st.rest_s) bits.push(`${durText(st.rest_s)} rest`);
+  if (st.hr_bpm) bits.push(`${rng(st.hr_bpm)} bpm`);
+  if (st.pace) bits.push(`in ${st.pace.inhale_s} s, top up ${st.pace.top_up_s} s, out ${st.pace.exhale_s} s`);
+  return [t, ...bits].filter(Boolean).join(", ");
+}
+
+// A set's focus: one prompt per set (the imagery's problems, the shadowboxing rounds), or one for all of them.
+export function setPrompt(st, n) {
+  const p = st.prompts || [];
+  if (p.length === st.sets) return p[n - 1];
+  return p.length === 1 ? p[0] : null;
+}
+
+// The pieces the runner goes through, in order, as coach.modules plans them (ModuleStep.planned_s): each set's
+// work, one piece per side with a switch of switch_s between sides, and rest_s between sets. A timed piece with a
+// range ("30–45 s") counts up to the low end and stops at the high end; a reps set is one piece, both sides.
+export function segments(st) {
+  const out = [];
+  const sides = st.sides?.length ? st.sides : [null];
+  for (let n = 1; n <= st.sets; n++) {
+    if (n > 1 && st.rest_s) out.push({ kind: "rest", set: n, secs: st.rest_s });
+    const prompt = setPrompt(st, n);
+    if (!st.seconds) {
+      out.push({ kind: "reps", set: n, reps: st.reps, sides: st.sides || [], prompt });
+      continue;
+    }
+    const [lo, hi] = st.seconds;
+    sides.forEach((side, i) => {
+      if (i > 0 && st.switch_s) out.push({ kind: "switch", set: n, side, secs: st.switch_s });
+      out.push({ kind: "work", set: n, side, secs: lo, max: hi > lo ? hi : null, prompt });
+    });
+  }
+  return out;
+}
+
+const WORK = new Set(["work", "reps"]);
+export const isWork = (seg) => WORK.has(seg?.kind);
+
+// Sets with every piece done, from the indexes of the pieces done.
+export function setsDone(st, done = []) {
+  const segs = segments(st);
+  let n = 0;
+  for (let set = 1; set <= st.sets; set++) {
+    const mine = segs.map((s, i) => [s, i]).filter(([s]) => s.set === set && isWork(s));
+    if (mine.length && mine.every(([, i]) => done.includes(i))) n += 1;
+  }
+  return n;
+}
+
+// The guided run of one session with steps, kept on the phone until it's finished.
+export function guideStart(day, session, now = new Date()) {
+  return { key: `${day.record.date}:${session.key}`, date: day.record.date, session: session.key, title: session.name,
+    kind: session.kind, started: now.toISOString(), idx: 0, seg: 0, done: {}, held: {} };
+}
+
+export function guideSession(plan, g) {
+  return dayOf(plan, g?.date)?.record.sessions.find((s) => s.key === g.session && s.steps?.length) || null;
+}
+
+// Move on one piece. ok: the piece was done (not skipped); held: the seconds a count-up hold was held.
+// Returns what comes next: the next piece of this step, { stepDone: true } at the end of the step, or
+// { finished: true } after the last step.
+export function guideNext(steps, g, { ok = true, held = null } = {}) {
+  const st = steps[g.idx];
+  if (!st) return { finished: true };
+  const segs = segments(st);
+  if (ok && isWork(segs[g.seg])) {
+    g.done[st.key] = [...new Set([...(g.done[st.key] || []), g.seg])];
+    if (held != null) g.held[st.key] = [...(g.held[st.key] || []), Math.round(held)];
+  }
+  g.seg += 1;
+  if (g.seg < segs.length) return { seg: segs[g.seg] };
+  return guideJump(steps, g, g.idx + 1);
+}
+
+// Go to step i (or the next step not yet done after it); its first piece.
+export function guideJump(steps, g, i) {
+  g.idx = Math.min(Math.max(i, 0), steps.length);
+  g.seg = 0;
+  if (g.idx >= steps.length) return { finished: true };
+  return { stepDone: true, seg: segments(steps[g.idx])[0] };
+}
+
+// The session log coach-v2 reads (coach.ingest.checkin.session_log, schema v 1): what was done of each step.
+// No lifts: a module's drills aren't loaded lifts; holds keep the seconds of each count-up hold.
+export function guideLog(session, g, now = new Date()) {
+  const steps = session.steps.map((st) => {
+    const out = { key: st.key, sets: st.sets, sets_done: setsDone(st, g.done[st.key]) };
+    if (g.held[st.key]?.length) out.held_s = g.held[st.key];
+    return out;
+  });
+  const holds = session.steps.filter((st) => g.held[st.key]?.length)
+    .map((st) => ({ id: st.exercise || st.key, sets: g.held[st.key].map((seconds) => ({ seconds })) }));
+  return {
+    v: 1,
+    id: `${g.date}-${session.key}`,
+    key: session.key,
+    kind: session.kind,
+    date: g.date,
+    started: g.started,
+    finished: now.toISOString(),
+    status: steps.every((s) => s.sets_done >= s.sets) ? "done" : "partial",
+    lifts: [],
+    holds,
+    sets_items: [],
+    steps,
+    app: "coach-app/v2",
+  };
+}
+
+// The breathing pacer (REC-004): where t seconds into the exercise falls in a breath, and how full the circle is
+// (0 empty, 1 full). The top-up fills the last part of the circle.
+const TOP_UP_FILL = 0.25;   // the circle's share for the top-up breath: a drawing choice
+export function breathPhase(pace, t) {
+  const { inhale_s: inh, top_up_s: top, exhale_s: out } = pace;
+  const x = ((t % (inh + top + out)) + (inh + top + out)) % (inh + top + out);
+  if (x < inh) return { phase: "in", text: "In through the nose", fill: (1 - TOP_UP_FILL) * (x / inh) };
+  if (x < inh + top) return { phase: "top", text: "Top up: a second sip in", fill: 1 - TOP_UP_FILL * (1 - (x - inh) / top) };
+  return { phase: "out", text: "Long, slow breath out", fill: 1 - (x - inh - top) / out };
+}

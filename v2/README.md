@@ -6,7 +6,7 @@ its own service worker and cache, its own settings.
 
 | Tab | What it does |
 |---|---|
-| **Today** | The engine's decision record for today: green, amber or red and why, each sore spot's call (train, swap, block, or a red flag and who to see), what it asks you this morning, the coach's note (when one passed the validator), the sessions with their caps and loads, what was dropped (not made up), the busy-shift version, food, sleep and caffeine, the load, health checks due |
+| **Today** | The engine's decision record for today: green, amber or red and why, each sore spot's call (train, swap, block, or a red flag and who to see), what it asks you this morning, the coach's note (when one passed the validator), the sessions with their caps and loads (and each module's steps), what was dropped (not made up), the busy-shift version, food, sleep and caffeine, the load, health checks due |
 | **Week** | Today and the six days after it, from the same plan file |
 | **Check in** | The morning check-in (with up to 3 sore spots: where, pain 0–10, compared with yesterday, red flags, cleared by a clinician; INJ-001) and the shift check-in (their fields and scales come from the plan, so the rules in coach-v2 decide them), and **Tell the coach**: free text the coach turns into proposed check-ins, shown on a card. Nothing is sent as a check-in until you confirm it, and a value it couldn't read stays blank for you to fill in |
 | **Skill** | The skill log (SKL-004, SKL-010): the block's two focus problems and each one's trend, today's focus, the leak that keeps coming back, and film notes. **After class: score it** takes a 1–5 score per problem (the words for each score come from the plan) and the one leak that kept coming back; **Film note (M10)** takes what you watched, the errors, the success and the next constraint, on one problem. The Today tab shows today's focus before class and a **Log** button on each class |
@@ -16,6 +16,14 @@ and the in-session rules (STR-010: a set over the RPE cap or a grind lowers the 
 grind ends the lift; a power lift ends on its first grind; load never goes up in the session). Every number
 it uses comes from the plan file: the loads and warm-ups in each block, the cuts and rests in `plan.runner`,
 the plates and bar weights from coach-v2's `profile/athlete.yaml`. The app holds no coaching number of its own.
+
+**The guided runner** (Start on an on-shift module, M3–M11 of OCC-006, or the daily mobility, MOB-001): each step's
+drill, how to do it and its dose, from coach-v2's rules (`coach.modules`). It times the timed pieces: a count-up for a
+hold with a range (STR-007's isometrics, said out loud like the runner's holds), a countdown otherwise, a switch
+between sides and the rest between sets, which start on their own; a reps set is ticked off. Zone 2 shows its
+heart-rate band (COND-001), the downshift a breathing pacer (REC-004), imagery and film the block's focus problems
+(SKL-010), and M10 has the film note. A step can be skipped or done out of order; a skipped step is just skipped
+(LOAD-002). Finishing writes a session log with what was done of each step.
 
 - **Data:** the plan is read from coach-v2's `app-data` branch (`out/app/plan.json`, version 2), never `main`.
   The app commits check-ins and the skill log to `app-logs/ops/`, finished sessions to `app-logs/` (schema `v: 1`, v2's

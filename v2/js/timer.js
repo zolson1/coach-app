@@ -90,7 +90,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // ---------------------------------------------------------------- the timer
-// t = { kind, label, mode: "down"|"up", secs (down: length; up: target), max?, onDone?, onStop? }
+// t = { kind, label, mode: "down"|"up", secs (down: length; up: target), max?, onDone?, onStop?, onSkip? }
 let current = null;
 let tick = null;
 const listeners = new Set();
@@ -136,6 +136,14 @@ export function stop(fire = true) {
   emit();
   if (fire && c.onStop) c.onStop(st.elapsed);
   return st.elapsed;
+}
+
+// Skip: stop without onStop, then the timer's onSkip (the guided runner moves on to the next piece).
+export function skip() {
+  const c = current;
+  const secs = stop(false);
+  if (c?.onSkip) c.onSkip(secs);
+  return secs;
 }
 
 function step() {

@@ -28,7 +28,15 @@ heart-rate band (COND-001), the downshift a breathing pacer (REC-004), imagery a
 - **Data:** the plan is read from coach-v2's `app-data` branch (`out/app/plan.json`, version 2), never `main`.
   The app commits check-ins and the skill log to `app-logs/ops/`, finished sessions to `app-logs/` (schema `v: 1`, v2's
   exercise keys) and free text to `app-requests/` on that branch; the coach answers in `out/app/responses/`.
-  A check-in shows as sent until the next plan lists it in `applied_ops`.
+  A check-in shows as sent until the next plan lists it in `applied_ops` (Today marks the question it answers as sent),
+  and a finished session shows **Done ✓** (from this phone, or once the plan lists its log in `ingested`). A push
+  starts the coach's run (app-data's `app-push.yml`), so for a few minutes after a send the open app looks for the new plan.
+- **Unfinished sessions:** a session keeps its own copy of the plan's run (or module), so one cut short by a call
+  (OCC-002) can still be saved after the plan has moved on. On its own day it opens again with the app; from an
+  earlier day it waits on Today: *Save what I did*, *Open it* or *Discard*.
+- **Forms:** a bottom sheet is drawn once when it opens, so coming back to the app (to read Oura, say) or a sync
+  finishing never wipes a half-filled check-in; "Tell the coach" keeps its text until it's sent. The shift check-in
+  offers the shift the plan asks about, else the last day on duty from the plans this phone has read.
 - **Offline:** the shell is cached by `sw.js`; the plan, the send queue and an unfinished session wait in localStorage.
 
 Install: open https://zolson1.github.io/coach-app/v2/ in Chrome on the phone → ⋮ → *Add to Home screen* →

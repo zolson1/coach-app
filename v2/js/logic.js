@@ -143,12 +143,12 @@ export function afterWorkSet(block, run, state, entry, runner) {
     }
     res.newLoad = cutLoad(entry.load ?? 0, runner.grind_cut_pct, block, runner);
     res.level = "cut";
-    res.reason = `That set was a grind${entry.slowed ? " (a rep slowed)" : ""}: the rest drop to ${loadText(res.newLoad, block)}. One more grind ends the lift.`;
+    res.reason = `That set was a grind${entry.slowed ? " (a rep slowed)" : ""}: the next sets drop to ${loadText(res.newLoad, block)}. One more grind ends the lift.`;
   } else if (cap != null && entry.rpe != null && entry.rpe > cap) {
     res.newLoad = cutLoad(entry.load ?? 0, runner.over_cap_cut_pct, block, runner);
     res.restS = block.rest_s == null ? null : Math.max(block.rest_s, runner.over_cap_rest_s);
     res.level = "cut";
-    res.reason = `RPE ${entry.rpe} is over today's cap of ${cap}: the rest drop to ${loadText(res.newLoad, block)}.`;
+    res.reason = `RPE ${entry.rpe} is over today's cap of ${cap}: the next sets drop to ${loadText(res.newLoad, block)}.`;
   }
   return res;
 }
@@ -162,9 +162,12 @@ export function holdCall(e, target, max) {
 }
 
 // ------------------------------------------------------------------ a session
+// The session keeps its own copy of the run, so it can still be finished and saved once the plan has moved on
+// (a tone-out, OCC-002: the session just ends, and what was logged still counts).
 export function startSession(run, now = new Date()) {
   return {
     key: run.key,
+    run: JSON.parse(JSON.stringify(run)),
     session: run.session,
     date: run.date,
     title: run.title,
@@ -196,6 +199,16 @@ export function sessionStatus(run, active) {
   return done ? "done" : any ? "partial" : "empty";
 }
 
+// A session is done once this phone finished it (its key in `finished`) or the coach has read its log (plan.ingested).
+export function sessionDone(run, finished = [], plan = null) {
+  return finished.includes(run.key) || (plan?.ingested || []).includes(`${run.date}-${run.session}`);
+}
+
+// An unfinished session from an earlier day: it doesn't open by itself, it waits on Today to be saved or discarded.
+export function staleSession(active, today) {
+  return !!active && !!active.date && active.date < today;
+}
+
 // Log a work set on a block and apply STR-010. Returns afterWorkSet's result (null for a hold or a ticked set).
 export function logWork(run, active, i, entry, runner, now = new Date()) {
   const block = run.blocks[i], s = active.blocks[i];
@@ -204,6 +217,7 @@ export function logWork(run, active, i, entry, runner, now = new Date()) {
     rpe: entry.rpe ?? null, slowed: !!entry.slowed, seconds: entry.seconds ?? null, at: now.toISOString() };
   s.sets.push(set);
   if (block.type !== "lift") return null;
+  if (s.load == null && set.load != null) s.load = set.load;   // a load by feel: the next set starts from this one
   const res = afterWorkSet(block, run, s, set, runner);
   if (res.newLoad != null) s.load = res.newLoad;
   if (res.endLift) s.ended = true;
@@ -346,6 +360,26 @@ export function spotsSummary(f, spots) {
     }
     return bits.join(": ");
   }).join("; ");
+}
+
+// The days the plan has you on duty, remembered from every plan this phone has read (newest last, `keep` at most),
+// so the shift check-in can offer the last shift even when it's no longer in the plan.
+export function dutyDates(plan, known = [], keep = 60) {
+  const mine = (plan?.days || []).filter((d) => d.record.on_duty).map((d) => d.record.date);
+  return [...new Set([...known, ...mine])].sort().slice(-keep);
+}
+
+// The shift a shift check-in is about, by default: the one the plan asks about, else the last day on duty before
+// today, else yesterday.
+export function lastShift(today, duty = [], prompt = null) {
+  if (prompt?.shift_date) return prompt.shift_date;
+  return [...duty].filter((d) => d < today).sort().at(-1) || addDays(today, -1);
+}
+
+// Whether a check-in the plan asks for (a record's prompt) is already in a batch sent but not yet read.
+export function promptAnswered(prompt, date, batches = []) {
+  const want = prompt.kind === "shift_checkin" ? ["shift_date", prompt.shift_date] : ["date", date];
+  return batches.some((b) => (b.ops || []).some((o) => o.op === prompt.kind && o[want[0]] === want[1]));
 }
 
 export function opBatch(ops, now = new Date(), rand = Math.random) {
@@ -579,13 +613,16 @@ export function setsDone(st, done = []) {
 }
 
 // The guided run of one session with steps, kept on the phone until it's finished.
+// Like startSession, it keeps its own copy of the session, so a module cut short by a call (OCC-002) can still be
+// saved once the plan has moved past its day.
 export function guideStart(day, session, now = new Date()) {
   return { key: `${day.record.date}:${session.key}`, date: day.record.date, session: session.key, title: session.name,
-    kind: session.kind, started: now.toISOString(), idx: 0, seg: 0, done: {}, held: {} };
+    kind: session.kind, started: now.toISOString(), idx: 0, seg: 0, done: {}, held: {},
+    copy: JSON.parse(JSON.stringify(session)) };
 }
 
 export function guideSession(plan, g) {
-  return dayOf(plan, g?.date)?.record.sessions.find((s) => s.key === g.session && s.steps?.length) || null;
+  return dayOf(plan, g?.date)?.record.sessions.find((s) => s.key === g.session && s.steps?.length) || g?.copy || null;
 }
 
 // Move on one piece. ok: the piece was done (not skipped); held: the seconds a count-up hold was held.

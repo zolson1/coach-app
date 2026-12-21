@@ -122,3 +122,15 @@ test("REC-004's pacer: in, top up, then the long breath out, round and round", (
   assert.ok(L.breathPhase(pace, breath - 0.01).fill < 0.01);
   assert.ok(L.breathPhase(pace, pace.inhale_s / 2).fill < L.breathPhase(pace, pace.inhale_s + pace.top_up_s / 2).fill);
 });
+
+test("OCC-002: a module cut short by a call can still be saved after the plan moves past its day", () => {
+  const { day, s } = onShift;
+  const g = JSON.parse(JSON.stringify(L.guideStart(day, s, new Date("2027-01-25T15:00:00Z"))));  // from localStorage
+  L.guideNext(s.steps, g, { ok: true });
+  const later = { ...plan, days: plan.days.filter((d) => d.record.date > day.record.date) };
+  assert.deepEqual(L.guideSession(later, g), s, "the session's own copy");
+  const log = L.guideLog(L.guideSession(later, g), g);
+  assert.equal(log.id, `${day.record.date}-${s.key}`);
+  assert.equal(log.status, "partial");
+  assert.equal(L.staleSession(g, L.addDays(day.record.date, 1)), true);
+});

@@ -36,7 +36,7 @@ export function skillCard(r, isToday) {
   if (!k || (!k.log_sessions.length && !k.film_today)) return "";
   if (!k.problems.length) {
     return `<section class="card"><h2>Skill${rules(k.rules)}</h2><p>${esc(k.prompts[0] || "Pick this block's focus problems.")}</p>
-      ${isToday ? `<button class="btn primary" data-a="tab" data-t="skill">Pick them</button>` : ""}</section>`;
+      ${isToday ? `<button class="btn primary" data-a="skill-focus">Pick them</button>` : ""}</section>`;
   }
   const focus = k.problems.find((p) => p.id === k.focus);
   const lines = [];
@@ -75,10 +75,10 @@ export function viewSkill() {
     ? `<button class="btn" data-a="skill-keep">Keep last block's: ${k.previous.map((p) => esc(p.name)).join(" · ")}</button>` : "";
   const leaks = [k.leak ? `<li>Recurring: <b>${esc(k.leak.text)}</b> (${k.leak.count} classes, last ${esc(L.fmtDate(k.leak.last))})</li>` : "",
     k.last_leak && k.last_leak.text !== k.leak?.text ? `<li>Last: ${esc(k.last_leak.text)} (${esc(L.fmtDate(k.last_leak.last))})</li>` : ""].join("");
-  const waiting = mine.length ? `<p class="small muted">${mine.length} sent; the coach reads ${mine.length > 1 ? "them" : "it"} on its next run.</p>` : "";
+  const waiting = mine.length ? `<p class="small muted">${mine.length} sent; the coach reads ${mine.length > 1 ? "them" : "it"} within a few minutes.</p>` : "";
   return `<section class="card"><h2>Block ${k.block} focus${rules(f.rules)}</h2>
       ${prompts.map((p) => `<div class="banner warn">${esc(p)}</div>`).join("")}
-      ${k.pendingFocus ? `<p class="small ok-text">New focus sent; the coach reads it on its next run.</p>` : ""}
+      ${k.pendingFocus ? `<p class="small ok-text">New focus sent; the coach reads it within a few minutes.</p>` : ""}
       ${problems}${keep}
       <button class="btn ${k.problems.length || suggested.length ? "" : "primary"}" data-a="skill-focus">${k.problems.length ? "Change the focus problems" : suggested.length ? "Pick my own" : "Pick the focus problems"}</button>
     </section>
@@ -167,7 +167,7 @@ function fail(formEl, problems) {
 function send(op, what) {
   sendOps([op]);
   closeSheet();
-  flash(`${what} sent. The coach reads it on its next run.`);
+  flash(`${what} sent. The coach reads it within a few minutes.`);
 }
 
 Object.assign(A, {

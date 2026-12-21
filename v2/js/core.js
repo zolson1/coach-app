@@ -49,9 +49,11 @@ export const S = {
   flash: null,
   syncMsg: null,
   weekDate: null,          // the day the Week tab has open
+  freeText: store.get("freeText") || "",   // "Tell the coach", kept while you're away from the tab or the app
 };
-if (S.active) S.view = "session";
-else if (S.guide) S.view = "guide";
+// An unfinished session opens again with the app on its own day; one from an earlier day waits on Today.
+if (S.active && !L.staleSession(S.active, L.localISO())) S.view = "session";
+else if (S.guide && !L.staleSession(S.guide, L.localISO())) S.view = "guide";
 T.setPrefs({ sound: S.settings.sound, vibrate: S.settings.vibrate, background: S.settings.background !== false,
   voice: S.settings.voice !== false });
 
@@ -87,6 +89,7 @@ export async function refreshPlan() {
       S.plan = plan;
       S.planError = null;
       store.set("plan", plan);
+      store.set("duty", L.dutyDates(plan, store.get("duty", [])));
       store.set("sent", L.pendingBatches(sent(), plan));   // the coach has read these: no longer pending
     }
   } catch (e) {
@@ -109,18 +112,33 @@ export async function flush() {
   if (flushing) return;
   if (!S.settings.token) { S.syncMsg = "Add your GitHub token in Settings to send."; render(); return; }
   flushing = true;
+  let pushed = 0;
   try {
     for (const item of queue()) {
       await gh.putJSON(S.settings, item.path, item.body, `app: ${item.kind} ${item.id}`);
       store.set("queue", queue().filter((q) => q.id !== item.id));
+      pushed++;
     }
     S.syncMsg = null;
   } catch (e) {
     S.syncMsg = `Not sent yet, waiting for a connection (${e.message || e}).`;
   } finally {
     flushing = false;
+    if (pushed) followUp();
     render();
   }
+}
+
+// What the app sends starts the coach's run on GitHub (app-data's app-push workflow), which rewrites the plan a few
+// minutes later. While the app is open, it looks for that plan a few times, and stops once nothing is waiting.
+const FOLLOW_UP_S = [90, 180, 360]; // not-a-rule: when to look for the coach's answer after a send
+let followUps = [];
+function followUp() {
+  followUps.forEach(clearTimeout);
+  followUps = FOLLOW_UP_S.map((s) => setTimeout(() => {
+    const waiting = sent().length || requests().some((r) => !r.response);
+    if (document.visibilityState === "visible" && waiting) refreshPlan();
+  }, s * 1000));
 }
 
 function enqueue(item) {
@@ -138,6 +156,12 @@ export function sendOps(ops) {
 
 export function sendLog(log) {
   enqueue({ kind: "log", id: log.id, path: `app-logs/${log.id}.json`, body: log });
+}
+
+// Sessions finished on this phone, by run key, so Today can mark them done before the coach has read the log.
+export const finished = () => store.get("finished", []);
+export function markFinished(key) {
+  store.set("finished", [...finished().filter((k) => k !== key), key].slice(-60)); // not-a-rule: how many to remember
 }
 
 // Free text for the coach (coach.proposals): app-requests/<id>.json, answered in out/app/responses/<id>.json.

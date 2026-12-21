@@ -212,3 +212,72 @@ test("rng shows a pair as one value or a range", () => {
   assert.equal(L.rng([2, 3], " s"), "2–3 s");
   assert.equal(L.rng(["13:30", "16:30"]), "13:30–16:30");
 });
+
+// ---- found in the Dec 21, 2026 review ---------------------------------------------------------------------------
+
+// A lift the plan leaves to feel (no load_lb), with a bar: a Romanian deadlift or a row.
+function byFeel() {
+  for (const d of plan.days) for (const r of d.runs) {
+    const i = r.blocks.findIndex((b) => b.type === "lift" && b.load_lb == null && b.bar && b.load_mode !== "added");
+    if (i >= 0) return { r, i, b: r.blocks[i] };
+  }
+  return null;
+}
+
+test("a load picked by feel carries to the next set, and a cut still works from it", () => {
+  const f = byFeel();
+  assert.ok(f, "the sample has a by-feel lift with a bar");
+  const a = L.startSession(f.r, NOW);
+  assert.equal(a.blocks[f.i].load, null);
+  const cap = L.capFor(f.b, f.r);
+  L.logWork(f.r, a, f.i, { load: 185, reps: 8, rpe: cap }, runner, NOW);
+  assert.equal(a.blocks[f.i].load, 185, "set 2 starts where set 1 was, not from the empty bar");
+  const over = L.logWork(f.r, a, f.i, { load: 185, reps: 8, rpe: cap + 0.5 }, runner, NOW);
+  assert.ok(over.newLoad < 185);
+  assert.equal(a.blocks[f.i].load, over.newLoad);
+});
+
+test("OCC-002: a session keeps its own copy of the run, so it can be saved after the plan moves on", () => {
+  const a = L.startSession(run, NOW);
+  assert.deepEqual(a.run, run);
+  assert.notEqual(a.run, run, "a copy, not the plan's object");
+  const stored = JSON.parse(JSON.stringify(a));                      // as localStorage hands it back
+  const i = mainLift();
+  L.logWork(stored.run, stored, i, { reps: run.blocks[i].reps[0], rpe: 6 }, runner, NOW);
+  const log = L.buildLog(stored.run, stored, NOW);
+  assert.equal(log.id, `${run.date}-${run.session}`);
+  assert.equal(log.lifts.length, 1);
+  assert.equal(L.staleSession(stored, run.date), false);
+  assert.equal(L.staleSession(stored, L.addDays(run.date, 1)), true);
+  assert.equal(L.staleSession(null, run.date), false);
+});
+
+test("a session is done once this phone finished it or the coach read its log", () => {
+  assert.equal(L.sessionDone(run, [], plan), false);
+  assert.equal(L.sessionDone(run, [run.key], plan), true);
+  assert.equal(L.sessionDone(run, [], { ingested: [`${run.date}-${run.session}`] }), true);
+});
+
+test("LOAD-004: the shift check-in offers the shift the plan asks about, else the last day on duty", () => {
+  const duty = L.dutyDates(plan, ["2026-01-01"]);
+  const onDuty = plan.days.filter((d) => d.record.on_duty).map((d) => d.record.date);
+  assert.deepEqual(duty, ["2026-01-01", ...onDuty]);
+  assert.equal(L.dutyDates(plan, duty).length, duty.length, "no repeats");
+  assert.equal(L.dutyDates(plan, [], 1).length, 1);
+  const shift = onDuty[0];
+  assert.equal(L.lastShift(L.addDays(shift, 2), duty), shift, "two days after a shift, still that shift");
+  assert.equal(L.lastShift(shift, duty), "2026-01-01", "on a shift day: the one before it");
+  assert.equal(L.lastShift(L.addDays(shift, 2), duty, { shift_date: "2027-02-02" }), "2027-02-02", "the plan's ask wins");
+  assert.equal(L.lastShift("2026-01-01", []), "2025-12-31", "nothing known: yesterday");
+});
+
+test("a prompt shows as sent once a pending batch answers it", () => {
+  const morning = { kind: "morning_checkin", shift_date: null };
+  const shift = { kind: "shift_checkin", shift_date: "2026-12-21" };
+  const batch = L.opBatch([{ op: "morning_checkin", date: "2026-12-22", slept_h: 7 }], NOW);
+  assert.equal(L.promptAnswered(morning, "2026-12-22", [batch]), true);
+  assert.equal(L.promptAnswered(morning, "2026-12-23", [batch]), false);
+  assert.equal(L.promptAnswered(shift, "2026-12-22", [batch]), false);
+  const sb = L.opBatch([{ op: "shift_checkin", shift_date: "2026-12-21", calls: 3 }], NOW);
+  assert.equal(L.promptAnswered(shift, "2026-12-22", [batch, sb]), true);
+});

@@ -1,6 +1,6 @@
 // Today and the week: the decision record laid out. Every number shown is a field of the record in the plan
 // file; nothing here decides or computes a coaching number.
-import { S, A, esc, rules, today, L, render, requests, sent } from "./core.js";
+import { S, A, esc, rules, today, L, render, requests, sent, finished } from "./core.js";
 import { skillCard, logButton } from "./skill.js";
 import { isGuided } from "./guide.js";
 
@@ -44,6 +44,12 @@ function guideButton(s, date, isToday) {
   return `<button class="btn ${isToday ? "primary" : ""}" data-a="guide-open" data-d="${esc(date)}" data-k="${esc(s.key)}">${on ? "Resume" : "Start"}</button>`;
 }
 
+// A lifting session's button: Start, Resume, or Done once it's finished (here, or read by the coach).
+function runButton(run, active, isToday) {
+  if (!active && L.sessionDone(run, finished(), S.plan)) return `<span class="ok-text small">Done ✓</span>`;
+  return `<button class="btn ${isToday ? "primary" : ""}" data-a="open" data-k="${esc(run.key)}">${active ? "Resume" : "Start"}</button>`;
+}
+
 function sessionCard(s, day, isToday) {
   const run = L.runFor(day, s.key);
   const active = S.active && run && S.active.key === run.key;
@@ -55,7 +61,7 @@ function sessionCard(s, day, isToday) {
   // A session that comes as steps (an on-shift module, the daily mobility): each drill and its dose, and the guided runner.
   const steps = s.steps?.length ? `<ol class="items steps">${s.steps.map((st) =>
     `<li><b>${esc(st.name)}</b> <span class="muted">${esc(L.stepDose(st))}</span></li>`).join("")}</ol>` : "";
-  const button = run ? `<button class="btn ${isToday ? "primary" : ""}" data-a="open" data-k="${esc(run.key)}">${active ? "Resume" : "Start"}</button>`
+  const button = run ? runButton(run, active, isToday)
     : steps ? guideButton(s, day.record.date, isToday) : logButton(day.record, s, isToday);
   return `<div class="session">
     <div class="s-head"><span class="s-when">${esc(when(s))}</span>${button}</div>
@@ -110,8 +116,10 @@ function sleep(r) {
 
 function readiness(r, day) {
   const rd = r.readiness;
-  const prompts = r.prompts.map((p) => `<div class="banner warn">${esc(p.text)}
-    <button class="btn sm primary" data-a="checkin" data-op="${esc(p.kind)}" data-date="${esc(p.shift_date || r.date)}">Answer</button></div>`).join("");
+  const prompts = r.prompts.map((p) => (L.promptAnswered(p, r.date, sent())
+    ? `<div class="banner">${esc(p.text)}<br><span class="small ok-text">Sent ✓ Your plan updates once the coach reads it, usually within a few minutes.</span></div>`
+    : `<div class="banner warn">${esc(p.text)}
+    <button class="btn sm primary" data-a="checkin" data-op="${esc(p.kind)}" data-date="${esc(p.shift_date || r.date)}">Answer</button></div>`)).join("");
   return `<section class="card">
     <div class="lift-head"><h2>${stateChip(rd.state)}${rd.sleep_h != null ? ` <span class="muted small">${rd.sleep_h} h sleep (${rd.sleep_source === "oura" ? "Oura" : "your check-in"})</span>` : ""}</h2></div>
     ${list(rd.reasons, (x) => `<li>${esc(x.text)}${rules(x.rules)}</li>`)}
@@ -162,7 +170,12 @@ export function viewToday() {
   const day = L.dayOf(S.plan, t) || S.plan.days[0];
   const pending = sent().length;
   const answers = requests().filter((r) => r.response && r.response.status === "proposed" && !r.done).length;
-  return `${pending ? `<div class="banner">${pending} sent to the coach; it reads ${pending > 1 ? "them" : "it"} on its next run.</div>` : ""}
+  const unfinished = (x, a) => (L.staleSession(x, t) ? `<div class="banner warn">You didn't finish ${esc(x.title)} (${esc(L.fmtDate(x.date))}). What you did still counts once it's saved.
+    <div class="toolrow"><button class="btn sm primary" data-a="${a.finish}">Save what I did</button><button class="btn sm" data-a="${a.open}">Open it</button>
+    <button class="btn sm ghost" data-a="${a.discard}">Discard</button></div></div>` : "");
+  const old = unfinished(S.active, { finish: "finish-session", open: "resume", discard: "abandon" })
+    + unfinished(S.guide, { finish: "guide-finish", open: "guide-resume", discard: "guide-abandon" });
+  return `${old}${pending ? `<div class="banner">${pending} sent to the coach; your plan updates once it reads ${pending > 1 ? "them" : "it"}, usually within a few minutes.</div>` : ""}
     ${answers ? `<div class="banner ok">The coach read your note. <button class="btn sm primary" data-a="tab" data-t="checkin">Review</button></div>` : ""}
     ${dayView(day, { isToday: day.record.date === t })}
     <button class="btn big" data-a="tab" data-t="checkin">Check in or tell the coach</button>`;

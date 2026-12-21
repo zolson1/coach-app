@@ -1,9 +1,10 @@
 // The session runner: runs one lifting session from the plan (a run: its blocks with loads, warm-ups and rests)
 // and applies STR-010 after each work set with the rules in plan.runner. It writes the session log coach-v2
 // reads (schema v 1, v2's exercise keys). Missed sets are just missed: nothing is made up later (LOAD-002).
-import { S, A, esc, rules, save, render, flash, openSheet, closeSheet, sendLog, L, T, bar } from "./core.js";
+import { S, A, esc, rules, save, render, flash, openSheet, closeSheet, sendLog, markFinished, L, T, bar } from "./core.js";
 
-const run = () => (S.active ? L.runByKey(S.plan, S.active.key) : null);
+// The plan's run, or the session's own copy once the plan has moved past its day.
+const run = () => (S.active ? L.runByKey(S.plan, S.active.key) || S.active.run || null : null);
 const runner = () => S.plan.runner;
 
 function prescription(b) {
@@ -84,8 +85,8 @@ function elapsedText() {
 
 export function viewSession() {
   const r = run();
-  if (!r) {
-    return `<main class="wrap"><p class="banner warn">That session isn't in the plan any more.</p>
+  if (!r) {   // started before the app kept its own copy: nothing to build the log from
+    return `<main class="wrap"><p class="banner warn">That session isn't in the plan any more, so it can't be saved.</p>
       <button class="btn big" data-a="abandon">Close it</button></main>`;
   }
   return `<header class="top"><button class="icon" data-a="leave" aria-label="Back">‹</button>
@@ -108,8 +109,9 @@ function setSheet() {
   const cap = L.capFor(b, r);
   return `<div class="sheet"><h3>${esc(b.label)}, set ${L.workSets(S.active.blocks[draft.i]).length + 1}</h3>
     <div class="steppers">
-      <div class="stepper"><span class="lbl">Load</span><button class="btn" data-a="d-load" data-d="-${step}">−</button>
-        <b>${esc(L.loadText(draft.load, b))}</b><button class="btn" data-a="d-load" data-d="${step}">+</button></div>
+      <div class="stepper"><span class="lbl">Load (lb${b.load_mode === "added" ? " added" : ""})</span><button class="btn" data-a="d-load" data-d="-${step}">−</button>
+        <input class="num stepnum" type="number" inputmode="decimal" min="0" step="any" data-in="set-load" value="${esc(draft.load ?? "")}" aria-label="Load in pounds">
+        <button class="btn" data-a="d-load" data-d="${step}">+</button></div>
       <div class="stepper"><span class="lbl">Reps</span><button class="btn" data-a="d-reps" data-d="-1">−</button>
         <b>${draft.reps}</b><button class="btn" data-a="d-reps" data-d="1">+</button></div>
     </div>
@@ -139,7 +141,8 @@ Object.assign(A, {
     if (!S.active || S.active.key !== r.key) S.active = L.startSession(r);
     save(); S.view = "session"; render(); T.keepAwake(true); T.unlockAudio();
   },
-  leave() { S.view = null; render(); },
+  leave() { S.view = null; render(); window.scrollTo(0, 0); },
+  resume() { if (S.active) { S.view = "session"; render(); T.keepAwake(true); } },
   warm(d) {
     const s = S.active.blocks[+d.i];
     s.warm[+d.j] = !s.warm[+d.j];
@@ -155,6 +158,7 @@ Object.assign(A, {
   "d-reps"(d) { draft.reps = Math.max(0, draft.reps + Number(d.d)); showSet(); },
   "d-rpe"(d) { draft.rpe = Number(d.v); showSet(); },
   "d-slow"(d, el) { draft.slowed = el.checked; },
+  "in:set-load"(v) { const n = Number(v); if (draft && v !== "" && Number.isFinite(n) && n >= 0) draft.load = n; },
   "save-set"() {
     const r = run(), i = draft.i, b = r.blocks[i];
     const res = L.logWork(r, S.active, i, { load: draft.load, reps: draft.reps, rpe: draft.rpe, slowed: draft.slowed }, runner());
@@ -186,15 +190,15 @@ Object.assign(A, {
     const r = run();
     const log = L.buildLog(r, S.active);
     if (!log.lifts.length && !log.holds.length && !log.sets_items.length && !confirm("Nothing logged. Close it without saving?")) return;
-    if (log.lifts.length || log.holds.length || log.sets_items.length) sendLog(log);
+    if (log.lifts.length || log.holds.length || log.sets_items.length) { sendLog(log); markFinished(S.active.key); }
     T.stop(false); T.keepAwake(false);
-    S.active = null; save(); S.view = null;
-    flash(log.lifts.length || log.holds.length || log.sets_items.length ? "Saved. The coach reads it on its next run." : "Closed.");
+    S.active = null; save(); S.view = null; window.scrollTo(0, 0);
+    flash(log.lifts.length || log.holds.length || log.sets_items.length ? "Saved. The coach reads it within a few minutes." : "Closed.");
   },
   abandon() {
     if (S.active && !confirm("Discard this session? Nothing from it is saved.")) return;
     T.stop(false); T.keepAwake(false);
-    S.active = null; save(); S.view = null; render();
+    S.active = null; save(); S.view = null; render(); window.scrollTo(0, 0);
   },
   "t-stop"() { T.stop(true); },
   "t-skip"() { T.skip(); },

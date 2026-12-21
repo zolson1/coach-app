@@ -191,6 +191,8 @@ body.holding .t-btns .btn { flex: 1; min-height: 64px; }
 .stepper { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; align-items: center; gap: 4px 8px; text-align: center; }
 .stepper .lbl { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
 .stepper b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.stepper .stepnum { font-size: 1.5rem; font-variant-numeric: tabular-nums; min-width: 0; padding: 6px 4px; }
+.unit { color: var(--muted); font-weight: 600; }
 .stepper .btn { min-width: 48px; min-height: 48px; }
 .rpes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .rpe { min-height: 54px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); font-weight: 800; font-size: 1.1rem; }

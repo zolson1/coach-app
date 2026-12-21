@@ -89,12 +89,19 @@ function tabs() {
 let userAction = false, deferred = false;
 const typing = (el) => { const a = document.activeElement; return !!a && el.contains(a) && ["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName); };
 
+// The sheet is drawn once per openSheet(): a render for any other reason (coming back to the app, a send finishing,
+// the plan refreshing) leaves it alone, so a half-filled check-in keeps what you've picked and typed.
+let drawnSheet = null;
+
 function paint() {
-  if (!userAction && (typing(root) || typing(overlay))) { deferred = true; return; }
+  if (!userAction && typing(root)) { deferred = true; return; }
   deferred = false;
   root.innerHTML = shell();
   tabbar.innerHTML = tabs();
-  overlay.innerHTML = S.sheet ? S.sheet.html : "";
+  if (S.sheet !== drawnSheet) {
+    drawnSheet = S.sheet;
+    overlay.innerHTML = S.sheet ? S.sheet.html : "";
+  }
   overlay.classList.toggle("show", !!S.sheet);
   renderTimer();
 }
@@ -111,6 +118,13 @@ function onClick(e) {
   try { fn(el.dataset, el); } finally { userAction = false; }
 }
 for (const target of [root, overlay, tabbar, document.getElementById("timerbar")]) target.addEventListener("click", onClick);
+// Typed values the state keeps, not just the page: <input data-in="name"> calls A["in:name"](value, el) as you type.
+for (const target of [root, overlay]) {
+  target.addEventListener("input", (e) => {
+    const fn = e.target.dataset?.in && A[`in:${e.target.dataset.in}`];
+    if (fn) fn(e.target.value, e.target);
+  });
+}
 overlay.addEventListener("click", (e) => { if (e.target === overlay) closeSheet(); });
 
 Object.assign(A, {

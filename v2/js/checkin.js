@@ -31,8 +31,8 @@ function fieldHTML(f, value, ctx = {}, name = f.key) {
       ${f.choices.map((c, i) => `<option value="${esc(c)}" ${c === v ? "selected" : ""}>${esc(f.choice_labels[i] || c)}</option>`).join("")}</select></label>`;
   }
   const step = f.kind === "hours" ? "0.25" : "1";
-  const unit = f.kind === "minutes" ? " (min)" : f.kind === "hours" ? " (h)" : "";
-  return `<label class="fld">${esc(f.label)}${unit}<input class="num" type="number" inputmode="decimal" min="0" step="${step}" name="${esc(name)}" value="${esc(v)}"></label>`;
+  const unit = { minutes: "min", hours: "h" }[f.kind];
+  return `<label class="fld">${esc(f.label)}<span class="inl"><input class="num" type="number" inputmode="decimal" min="0" step="${step}" name="${esc(name)}" value="${esc(v)}">${unit ? `<span class="unit">${unit}</span>` : ""}</span></label>`;
 }
 
 // INJ-001's sore spots. Three states, kept in the hidden input named for the field: "" not answered (the last
@@ -130,18 +130,19 @@ function standingSpots(date) {
 export function viewCheckin() {
   const t = today();
   const day = L.dayOf(S.plan, t);
-  const prompts = day?.record.prompts || [];
+  // Only what the plan still asks and you haven't sent is highlighted.
+  const prompts = (day?.record.prompts || []).filter((p) => !L.promptAnswered(p, t, sent()));
   const shiftPrompt = prompts.find((p) => p.kind === "shift_checkin");
-  const lastShift = shiftPrompt?.shift_date || L.addDays(t, -1);
+  const lastShift = L.lastShift(t, store.get("duty", []), shiftPrompt);
   const reqs = [...requests()].reverse();
   return `<section class="card"><h2>Check in</h2>
       <button class="btn big ${prompts.some((p) => p.kind === "morning_checkin") ? "primary" : ""}" data-a="checkin" data-op="morning_checkin" data-date="${esc(t)}">How I slept and feel this morning</button>
-      <button class="btn big ${shiftPrompt ? "primary" : ""}" data-a="checkin" data-op="shift_checkin" data-date="${esc(lastShift)}">Log the last shift</button>
-      ${sent().length ? `<p class="small muted">${sent().length} sent; the coach reads them on its next run.</p>` : ""}
+      <button class="btn big ${shiftPrompt ? "primary" : ""}" data-a="checkin" data-op="shift_checkin" data-date="${esc(lastShift)}">Log the shift on ${esc(L.fmtDate(lastShift))}</button>
+      ${sent().length ? `<p class="small muted">${sent().length} sent; your plan updates once the coach reads ${sent().length > 1 ? "them" : "it"}, usually within a few minutes.</p>` : ""}
     </section>
     <section class="card"><h2>Tell the coach</h2>
       <p class="small muted">Write it the way you'd say it ("8 calls, 20 min CPR, slept maybe 3 h"). The coach turns it into check-ins for you to confirm; nothing changes until you do.</p>
-      <textarea class="note" id="free-text" rows="3" placeholder="What happened?"></textarea>
+      <textarea class="note" id="free-text" data-in="free-text" rows="3" placeholder="What happened?">${esc(S.freeText)}</textarea>
       <button class="btn primary" data-a="send-text">Send</button>
     </section>
     ${reqs.map(requestCard).join("")}`;
@@ -161,7 +162,7 @@ function requestCard(r) {
   const res = r.response;
   const head = `<p class="small muted">${esc(L.fmtDate(r.date))}: "${esc(r.text)}"</p>`;
   if (!res) {
-    return `<section class="card">${head}<p>Waiting for the coach's next run to read it.</p>
+    return `<section class="card">${head}<p>Waiting for the coach to read it, usually a few minutes.</p>
       <div class="toolrow"><button class="btn sm" data-a="poll">Check again</button><button class="btn sm ghost" data-a="drop-req" data-id="${esc(r.id)}">Remove</button></div></section>`;
   }
   if (r.done) {
@@ -208,10 +209,12 @@ function markHandled(id, ops) {
 
 Object.assign(A, {
   checkin(d) { openForm(d.op, d.date); },
-  pick(d, el) {
+  pick(d, el) {   // a second tap on the same number takes the answer back
     const form = el.closest("form");
-    form.querySelector(`input[name="${d.k}"]`).value = d.v;
-    el.parentElement.querySelectorAll(".dot").forEach((b) => b.classList.toggle("on", b === el));
+    const input = form.querySelector(`input[name="${d.k}"]`);
+    const off = el.classList.contains("on");
+    input.value = off ? "" : d.v;
+    el.parentElement.querySelectorAll(".dot").forEach((b) => b.classList.toggle("on", !off && b === el));
   },
   "submit-checkin"(d, el) {
     const formEl = el.closest("form");
@@ -225,14 +228,16 @@ Object.assign(A, {
     sendOps([built]);
     if (formEl.dataset.req) markHandled(formEl.dataset.req, [op]);
     closeSheet();
-    flash("Sent. The coach reads it on its next run.");
+    flash("Sent. Your plan updates once the coach reads it, usually within a few minutes.");
   },
   "send-text"() {
     const box = document.getElementById("free-text");
     const text = box?.value.trim();
     if (!text) return;
     ask(text);
-    flash("Sent to the coach. Its answer shows here after the next run.");
+    S.freeText = "";
+    store.set("freeText", null);
+    flash("Sent to the coach. Its answer shows here in a few minutes.");
   },
   poll() { pollRequests(); },
   "drop-req"(d) { dropRequest(d.id); render(); },
@@ -243,7 +248,7 @@ Object.assign(A, {
     if (!ready.length) return;
     sendOps(ready);
     markHandled(d.id, ready.map((o) => o.op));
-    flash("Confirmed. The coach reads it on its next run.");
+    flash("Confirmed. Your plan updates once the coach reads it, usually within a few minutes.");
   },
   finish(d) {
     const r = requests().find((x) => x.id === d.id);
@@ -252,6 +257,7 @@ Object.assign(A, {
     openForm(p.op.op, p.op.shift_date || p.op.date, p.op, d.id);
   },
   close() { closeSheet(); },
+  "in:free-text"(v) { S.freeText = v; store.set("freeText", v); },
   "spot-add"(d, el) { addSpot(el); },
   "spot-same"(d, el) {
     const box = el.closest(".spots");

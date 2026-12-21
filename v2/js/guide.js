@@ -127,7 +127,7 @@ function stepCard(st, i, steps) {
 export function viewGuide() {
   const s = session(), g = S.guide;
   if (!s) {
-    return `<main class="wrap"><p class="banner warn">That session isn't in the plan any more.</p>
+    return `<main class="wrap"><p class="banner warn">That session isn't in the plan any more, so it can't be saved.</p>
       <button class="btn big" data-a="guide-abandon">Close it</button></main>`;
   }
   const doneSteps = s.steps.filter((st) => L.setsDone(st, g.done[st.key]) >= st.sets).length;
@@ -173,7 +173,8 @@ Object.assign(A, {
     if (!S.guide || S.guide.key !== key) S.guide = L.guideStart(day, s);
     saveGuide(); S.view = "guide"; render(); T.keepAwake(true); T.unlockAudio(); scrollToStep();
   },
-  "guide-leave"() { S.view = null; render(); },
+  "guide-leave"() { S.view = null; render(); window.scrollTo(0, 0); },
+  "guide-resume"() { if (S.guide) { S.view = "guide"; render(); T.keepAwake(true); scrollToStep(); } },
   "guide-go"() { runPiece(); },
   "guide-done"() { after(true); },
   "guide-skip"() {
@@ -197,8 +198,8 @@ Object.assign(A, {
     }
     if (mine()) T.stop(false);
     T.keepAwake(false);
-    S.guide = null; saveGuide(); S.view = null;
-    flash(any ? "Saved. The coach reads it on its next run." : "Closed.");
+    S.guide = null; saveGuide(); S.view = null; window.scrollTo(0, 0);
+    flash(any ? "Saved. The coach reads it within a few minutes." : "Closed.");
   },
   "guide-abandon"() {
     if (S.guide && !confirm("Discard this session? Nothing from it is saved.")) return;

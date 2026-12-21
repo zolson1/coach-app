@@ -1637,8 +1637,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -1646,7 +1646,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -1810,8 +1813,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -1819,7 +1822,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -2721,8 +2727,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -2730,7 +2736,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -2897,8 +2906,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -2906,7 +2915,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -3628,8 +3640,8 @@
        "tm_lb": null,
        "bodyweight_lb": null,
        "rpe": null,
-       "rpe_cap": null,
-       "rir": 2,
+       "rpe_cap": 6.0,
+       "rir": null,
        "must_do_sets": null,
        "cluster_reps_max": null,
        "power": false,
@@ -3642,7 +3654,10 @@
        "rest_s": null,
        "notes": [],
        "rules": [
-        "STR-001"
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
        ]
       },
       {
@@ -3809,8 +3824,8 @@
        "tm_lb": 200,
        "bodyweight_lb": null,
        "rpe": null,
-       "rpe_cap": null,
-       "rir": 2,
+       "rpe_cap": 6.0,
+       "rir": null,
        "must_do_sets": null,
        "cluster_reps_max": null,
        "power": false,
@@ -3823,7 +3838,10 @@
        "rest_s": null,
        "notes": [],
        "rules": [
-        "STR-001"
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
        ]
       },
       {
@@ -6182,8 +6200,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -6191,7 +6209,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -6356,8 +6377,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -6365,7 +6386,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -7186,8 +7210,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -7195,7 +7219,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -7363,8 +7390,8 @@
          "pct_tm": null,
          "load_lb": null,
          "rpe": null,
-         "rpe_cap": null,
-         "rir": 2,
+         "rpe_cap": 6.0,
+         "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
@@ -7372,7 +7399,10 @@
          "power": false,
          "notes": [],
          "rules": [
-          "STR-001"
+          "STR-001",
+          "STR-003",
+          "OCC-001",
+          "TEST-001"
          ]
         },
         {
@@ -8099,8 +8129,8 @@
        "tm_lb": null,
        "bodyweight_lb": null,
        "rpe": null,
-       "rpe_cap": null,
-       "rir": 2,
+       "rpe_cap": 6.0,
+       "rir": null,
        "must_do_sets": null,
        "cluster_reps_max": null,
        "power": false,
@@ -8109,7 +8139,10 @@
        "rest_s": null,
        "notes": [],
        "rules": [
-        "STR-001"
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
        ]
       },
       {
@@ -8297,8 +8330,8 @@
        "tm_lb": 200,
        "bodyweight_lb": null,
        "rpe": null,
-       "rpe_cap": null,
-       "rir": 2,
+       "rpe_cap": 6.0,
+       "rir": null,
        "must_do_sets": null,
        "cluster_reps_max": null,
        "power": false,
@@ -8311,7 +8344,10 @@
        "rest_s": null,
        "notes": [],
        "rules": [
-        "STR-001"
+        "STR-001",
+        "STR-003",
+        "OCC-001",
+        "TEST-001"
        ]
       },
       {
@@ -8371,7 +8407,7 @@
    "fields": [
     {
      "key": "calls",
-     "label": "calls run",
+     "label": "Calls run",
      "kind": "count",
      "scale": null,
      "choices": [],
@@ -8385,7 +8421,7 @@
     },
     {
      "key": "cpr_min",
-     "label": "CPR minutes",
+     "label": "Minutes of CPR",
      "kind": "minutes",
      "scale": null,
      "choices": [],
@@ -8399,7 +8435,7 @@
     },
     {
      "key": "heavy_lifts",
-     "label": "heavy patient lifts/carries",
+     "label": "Heavy patient lifts or carries",
      "kind": "count",
      "scale": null,
      "choices": [],
@@ -8413,7 +8449,7 @@
     },
     {
      "key": "fire_min_on_air",
-     "label": "working fire, minutes on air (0 = no working fire)",
+     "label": "Minutes on air at a working fire (0 if none)",
      "kind": "minutes",
      "scale": null,
      "choices": [],
@@ -8427,7 +8463,7 @@
     },
     {
      "key": "strain",
-     "label": "strain 1-10",
+     "label": "Strain on your body (1 = an easy shift, 10 = the hardest you've had; extrications and heavy carries count, OCC-003)",
      "kind": "scale",
      "scale": {
       "low": 1,
@@ -8468,7 +8504,7 @@
     },
     {
      "key": "soreness",
-     "label": "Soreness",
+     "label": "Soreness (1 = none, 10 = very sore)",
      "kind": "scale",
      "scale": {
       "low": 1,
@@ -8485,7 +8521,7 @@
     },
     {
      "key": "mood",
-     "label": "Mood",
+     "label": "Mood (1 = very low, 5 = great)",
      "kind": "scale",
      "scale": {
       "low": 1,
@@ -8502,7 +8538,7 @@
     },
     {
      "key": "libido",
-     "label": "Libido",
+     "label": "Libido (1 = very low, 5 = high)",
      "kind": "scale",
      "scale": {
       "low": 1,

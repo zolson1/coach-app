@@ -1874,7 +1874,7 @@
      {
       "key": "M7_M9",
       "kind": "skill",
-      "name": "M8 solo grappling, then M9 imagery",
+      "name": "M8 standing grappling, then M9 imagery",
       "start": "14:00",
       "end": "14:20",
       "minutes": [
@@ -1890,7 +1890,7 @@
       "coach": null,
       "caps": [],
       "notes": [
-       "Steady and technical, not a conditioning circuit (OCC-001, no intervals on shift)"
+       "Standing, in a small space, nothing on the floor. Steady and technical, not a conditioning circuit (OCC-001, no intervals on shift)"
       ],
       "lifting": null,
       "modules": [
@@ -1899,11 +1899,11 @@
       ],
       "steps": [
        {
-        "key": "M8.shrimp",
+        "key": "M8.stance_motion",
         "module": "M8",
-        "name": "shrimps (hip escapes)",
-        "how": "On your back, feet planted, hands framing. Turn onto one shoulder and drive the hips back away from your feet; switch sides as you travel down the floor and back.",
-        "exercise": "shrimp",
+        "name": "stance and motion in a small box",
+        "how": "Wrestling stance, hands up, head over the knees. Step, slide and circle inside a two-step square, changing direction on your own call; never cross the feet or stand up tall.",
+        "exercise": "stance_motion",
         "sets": 2,
         "reps": null,
         "seconds": [
@@ -1927,14 +1927,17 @@
         ]
        },
        {
-        "key": "M8.sit_out",
+        "key": "M8.solo_pummel",
         "module": "M8",
-        "name": "sit-outs",
-        "how": "From hands and toes, thread one leg under the other and turn to face the other way, then back and thread the other leg; light on the hands.",
-        "exercise": "sit_out",
+        "name": "pummeling (swimming for underhooks)",
+        "how": "In your stance, chest to chest with an imaginary partner. Swim one arm in under theirs to an underhook, then the other, elbows tight and hips in, feet busy in the same spot.",
+        "exercise": "solo_pummel",
         "sets": 2,
-        "reps": 10,
-        "seconds": null,
+        "reps": null,
+        "seconds": [
+         60,
+         60
+        ],
         "sides": [],
         "switch_s": null,
         "rest_s": null,
@@ -1952,19 +1955,16 @@
         ]
        },
        {
-        "key": "M8.technical_stand_up",
+        "key": "M8.level_change",
         "module": "M8",
-        "name": "technical stand-ups",
-        "how": "Sitting, post one hand behind you and the opposite foot in front. Lift the hips, swing the free leg through behind you and stand up in your stance, hands up.",
-        "exercise": "technical_stand_up",
+        "name": "level changes",
+        "how": "From your stance, drop your level by bending the knees, not the waist, head up and hands up, then come back up to your stance. Small and quick, in place.",
+        "exercise": "level_change",
         "sets": 2,
-        "reps": 5,
+        "reps": 10,
         "seconds": null,
-        "sides": [
-         "left",
-         "right"
-        ],
-        "switch_s": 5,
+        "sides": [],
+        "switch_s": null,
         "rest_s": null,
         "effort_pct": null,
         "rpe_max": null,
@@ -1972,10 +1972,11 @@
         "tool": null,
         "hr_bpm": null,
         "pace": null,
-        "about_s": 120,
+        "about_s": 90,
         "notes": [],
         "rules": [
          "SKL-009",
+         "SKL-003",
          "OCC-006"
         ]
        },
@@ -1993,32 +1994,6 @@
          "right"
         ],
         "switch_s": 5,
-        "rest_s": null,
-        "effort_pct": null,
-        "rpe_max": null,
-        "prompts": [],
-        "tool": null,
-        "hr_bpm": null,
-        "pace": null,
-        "about_s": 90,
-        "notes": [],
-        "rules": [
-         "SKL-009",
-         "SKL-003",
-         "OCC-006"
-        ]
-       },
-       {
-        "key": "M8.sprawl",
-        "module": "M8",
-        "name": "sprawls",
-        "how": "From your stance, shoot the legs back and drop the hips to the floor with the chest heavy, then snap back up to your stance, hands up.",
-        "exercise": "sprawl",
-        "sets": 2,
-        "reps": 8,
-        "seconds": null,
-        "sides": [],
-        "switch_s": null,
         "rest_s": null,
         "effort_pct": null,
         "rpe_max": null,
@@ -6487,7 +6462,7 @@
         "prompts": [
          "Footwork and the jab: step in and out, pivot off the lead foot, cut angles, double up the jab",
          "Combinations with kicks: finish each combination with a slow roundhouse, turning the hip all the way over",
-         "Level changes and sprawls: change levels behind your punches, sprawl, get back to your stance and fire back"
+         "Level changes and half sprawls: change levels behind your punches, kick the hips back into a half sprawl (hips stay off the floor), back to your stance and fire back"
         ],
         "tool": null,
         "hr_bpm": null,

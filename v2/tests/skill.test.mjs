@@ -116,3 +116,20 @@ test("trend text and leak suggestions use the record's own numbers and words", (
   assert.deepEqual(L.leakSuggestions(k, [{ op: "class_log", leak: "Late on the sprawl" }]),
     ["Flat-footed when he pummels in", "Late on the sprawl"]);
 });
+
+test("SKL-011: with nothing set, the path's suggestions fill the block and keep their ids and words", () => {
+  const step = (id, name) => ({ id, name, track: "Grappling", why: "next on the path", win: "you get out", watch: "a course" });
+  const suggested = [step("path-pin-escapes", "Escape side control and mount"), step("path-jab", "Jab and get out in balance")];
+  const empty = structuredClone(plan);
+  Object.assign(L.dayOf(empty, plan.date).record.skill, { problems: [], focus: null, focus_name: null, suggested });
+  const seed = L.focusSeed(L.skillView(empty, plan.date));
+  assert.deepEqual(seed, suggested);
+  const { op, problems } = L.focusOp(form, plan.date, seed.map((p) => ({ name: p.name, id: p.id, from: p.name })), rand);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(op.problems.map((p) => p.id), suggested.map((p) => p.id), "the engine knows a path problem by its id");
+  const sent = L.skillView(empty, plan.date, [op]);
+  assert.ok(sent.pendingFocus && sent.problems.every((p) => p.win === "you get out" && p.watch === "a course"));
+  assert.deepEqual(L.focusSeed(k), k.problems, "a block with problems starts from its own");
+  assert.deepEqual(L.focusSeed({ problems: [], previous: k.problems }), k.problems, "an older plan file has no suggestions");
+  assert.ok(form.path.length === form.problems_per_block && form.path.every((t) => t.steps.length));
+});

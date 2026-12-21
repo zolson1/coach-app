@@ -197,7 +197,7 @@ Object.assign(A, {
     S.active = null; save(); S.view = null; render();
   },
   "t-stop"() { T.stop(true); },
-  "t-skip"() { T.stop(false); },
+  "t-skip"() { T.skip(); },
   "t-adj"(d) { T.adjust(Number(d.d)); },
 });
 
@@ -219,7 +219,8 @@ export function renderTimer(st) {
       : s.mode === "up" ? `<button class="btn sm" data-a="t-skip">Close</button>`
         : `<button class="btn sm" data-a="t-adj" data-d="-30">−30</button><button class="btn sm" data-a="t-adj" data-d="30">+30</button>
            <button class="btn sm" data-a="t-skip">Skip</button>`;
-    const nxt = s.next ? `Next: ${esc(s.next)}` : s.kind === "hold" ? `Target ${s.secs} s${s.max ? `; it stops at ${s.max}` : ""}` : "";
+    const nxt = s.note ? esc(s.note) : s.next ? `Next: ${esc(s.next)}`
+      : s.kind === "hold" ? `Target ${s.secs} s${s.max ? `; it stops at ${s.max}` : ""}` : "";
     bar.innerHTML = `<div class="t-main"><span class="t-label">${esc(s.label)}</span><span class="t-clock"></span>
       <div class="t-prog"><i></i></div>${nxt ? `<span class="t-next">${nxt}</span>` : ""}</div><div class="t-btns">${btns}</div>`;
   }

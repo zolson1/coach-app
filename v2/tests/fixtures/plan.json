@@ -83,6 +83,197 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "MOB-001"
+      ],
+      "steps": [
+       {
+        "key": "MOB-001.hip_cars",
+        "module": "MOB-001",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.shoulder_cars",
+        "module": "MOB-001",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.ninety_ninety_switch",
+        "module": "MOB-001",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.deep_squat_hold",
+        "module": "MOB-001",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.couch_stretch",
+        "module": "MOB-001",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.thoracic_open_book",
+        "module": "MOB-001",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.neck_cars",
+        "module": "MOB-001",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001"
       ]
@@ -311,6 +502,8 @@
         "RDY-002"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "CYC-005",
@@ -343,6 +536,8 @@
        "once this cycle: after a class or at an open mat, with a partner"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-003",
        "HEAD-004",
@@ -891,6 +1086,197 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "MOB-001"
+      ],
+      "steps": [
+       {
+        "key": "MOB-001.hip_cars",
+        "module": "MOB-001",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.shoulder_cars",
+        "module": "MOB-001",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.ninety_ninety_switch",
+        "module": "MOB-001",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.deep_squat_hold",
+        "module": "MOB-001",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.couch_stretch",
+        "module": "MOB-001",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.thoracic_open_book",
+        "module": "MOB-001",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.neck_cars",
+        "module": "MOB-001",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001"
       ]
@@ -917,6 +1303,8 @@
        "0 min of dedicated Zone 2 in the last 7 days; 90-90 min closes the gap to 150-180 (COND-002)"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "COND-002",
        "COND-006",
@@ -943,6 +1331,8 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "MOB-002",
        "MOB-003",
@@ -1329,6 +1719,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -1469,6 +1861,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -1480,7 +1874,7 @@
      {
       "key": "M7_M9",
       "kind": "skill",
-      "name": "M7 shadowboxing or M8 solo grappling (sprawls, shot entries, technical stand-ups), then M9 imagery",
+      "name": "M8 standing grappling, then M9 imagery",
       "start": "14:00",
       "end": "14:20",
       "minutes": [
@@ -1495,12 +1889,164 @@
       "sparring": false,
       "coach": null,
       "caps": [],
-      "notes": [],
+      "notes": [
+       "Standing, in a small space, nothing on the floor. Steady and technical, not a conditioning circuit (OCC-001, no intervals on shift)"
+      ],
       "lifting": null,
+      "modules": [
+       "M8",
+       "M9"
+      ],
+      "steps": [
+       {
+        "key": "M8.stance_motion",
+        "module": "M8",
+        "name": "stance and motion in a small box",
+        "how": "Wrestling stance, hands up, head over the knees. Step, slide and circle inside a two-step square, changing direction on your own call; never cross the feet or stand up tall.",
+        "exercise": "stance_motion",
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         60,
+         60
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M8.solo_pummel",
+        "module": "M8",
+        "name": "pummeling (swimming for underhooks)",
+        "how": "In your stance, chest to chest with an imaginary partner. Swim one arm in under theirs to an underhook, then the other, elbows tight and hips in, feet busy in the same spot.",
+        "exercise": "solo_pummel",
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         60,
+         60
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M8.level_change",
+        "module": "M8",
+        "name": "level changes",
+        "how": "From your stance, drop your level by bending the knees, not the waist, head up and hands up, then come back up to your stance. Small and quick, in place.",
+        "exercise": "level_change",
+        "sets": 2,
+        "reps": 10,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 90,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "SKL-003",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M8.shot_entry",
+        "module": "M8",
+        "name": "shot entries (penetration steps)",
+        "how": "From your stance, change levels by bending the knees, not the waist; step deep between their feet and drive through off the back leg. On the bay floor, hover the knee instead of dropping it.",
+        "exercise": "shot_entry",
+        "sets": 2,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 90,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "SKL-003",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M9.imagery",
+        "module": "M9",
+        "name": "Imagery",
+        "how": "In your stance or sitting, eyes closed. Run it first-person at real speed, the setup, the entry, their reaction and the finish, and feel the grips and weight shifts, not just the picture. When one goes wrong, rewind and run it clean. It adds to practice, never replaces it.",
+        "exercise": null,
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [
+         "Getting taken down from the clinch",
+         "Passing half guard"
+        ],
+        "tool": "imagery",
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 600,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "SKL-010",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "SKL-009",
        "SKL-003",
-       "OCC-006"
+       "OCC-006",
+       "SKL-010"
       ]
      },
      {
@@ -1523,10 +2069,105 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M4"
+      ],
+      "steps": [
+       {
+        "key": "M4.isometric_mid_thigh_pull",
+        "module": "M4",
+        "name": "isometric mid-thigh pull (rack)",
+        "how": "The bar under the rack's safety pins at mid-thigh, so it can't move. Set up as for the top of a hang clean (chest up, shoulders over the bar) and pull up into the pins, building the effort smoothly and holding still.",
+        "exercise": "isometric_mid_thigh_pull",
+        "sets": 4,
+        "reps": null,
+        "seconds": [
+         30,
+         45
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": 45,
+        "effort_pct": [
+         70,
+         70
+        ],
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 315,
+        "notes": [],
+        "rules": [
+         "STR-007",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.neck_isometrics_4way",
+        "module": "M4",
+        "name": "4-way neck isometrics at 60-75% effort",
+        "how": "Your hand (or a folded towel) against your head; press into it while the hand resists so nothing moves. Build the pressure up smoothly and ease off the same way; never jerk.",
+        "exercise": "neck_isometrics_4way",
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         20,
+         20
+        ],
+        "sides": [
+         "front",
+         "back",
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 190,
+        "notes": [],
+        "rules": [
+         "HEAD-005",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.finger_extension_band",
+        "module": "M4",
+        "name": "finger extensions with a band",
+        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "exercise": "finger_extension_band",
+        "sets": 2,
+        "reps": 25,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 60,
+        "notes": [],
+        "rules": [
+         "STR-008",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "STR-007",
        "HEAD-005",
-       "OCC-006"
+       "OCC-006",
+       "STR-008"
       ]
      },
      {
@@ -1549,6 +2190,225 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M6"
+      ],
+      "steps": [
+       {
+        "key": "M6.hip_cars",
+        "module": "M6",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.shoulder_cars",
+        "module": "M6",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.ninety_ninety_switch",
+        "module": "M6",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.deep_squat_hold",
+        "module": "M6",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.couch_stretch",
+        "module": "M6",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.thoracic_open_book",
+        "module": "M6",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.neck_cars",
+        "module": "M6",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.wall_roundhouse",
+        "module": "M6",
+        "name": "slow-motion roundhouse at the wall",
+        "how": "A hand on the wall, kick in slow motion: pivot on the ball of the standing foot, turn the hip all the way over so the kicking knee points down, extend, then come back the same way. Full turnover on every rep (MOB-003).",
+        "exercise": "wall_roundhouse",
+        "sets": 3,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 150,
+        "notes": [],
+        "rules": [
+         "MOB-003",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001",
        "MOB-003",
@@ -1575,9 +2435,47 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M3"
+      ],
+      "steps": [
+       {
+        "key": "M3.zone2",
+        "module": "M3",
+        "name": "Zone 2",
+        "how": "Elliptical, or a brisk walk up an incline on the treadmill. Hold the heart-rate band on the chest strap; you should be able to breathe through your nose and talk in full sentences. A tone-out ends it (OCC-002).",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         1200,
+         1200
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": "zone2",
+        "hr_bpm": [
+         125,
+         145
+        ],
+        "pace": null,
+        "about_s": 1200,
+        "notes": [],
+        "rules": [
+         "COND-010",
+         "COND-001",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "COND-010",
-       "OCC-006"
+       "OCC-006",
+       "COND-001"
       ]
      },
      {
@@ -1600,9 +2498,79 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M10"
+      ],
+      "steps": [
+       {
+        "key": "M10.watch",
+        "module": "M10",
+        "name": "Watch one sequence",
+        "how": "One sequence from your own rounds on the focus problem (or a good player doing it). Watch it at full speed, then slowed down; watch the hips, base and hands, not just the finish.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         600,
+         600
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [
+         "on Getting taken down from the clinch"
+        ],
+        "tool": "film",
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 600,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "SKL-004",
+         "OCC-006",
+         "SKL-010"
+        ]
+       },
+       {
+        "key": "M10.film_note",
+        "module": "M10",
+        "name": "The film note",
+        "how": "Tag the errors and the success you saw and set the constraint for the next class; it goes in the skill log against the problem.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [
+         "on Getting taken down from the clinch"
+        ],
+        "tool": "film",
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 300,
+        "notes": [],
+        "rules": [
+         "SKL-004",
+         "SKL-010",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "SKL-009",
-       "SKL-004"
+       "SKL-004",
+       "OCC-006",
+       "SKL-010"
       ]
      },
      {
@@ -1625,6 +2593,43 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M11"
+      ],
+      "steps": [
+       {
+        "key": "M11.cyclic_sighing",
+        "module": "M11",
+        "name": "Cyclic sighing",
+        "how": "Sit or lie down. Breathe in slowly through the nose and, when the lungs feel full, sip in a little more; then let it all out slowly through the mouth, longer than the breaths in. Follow the pacer or your own slow pace.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": "breath",
+        "hr_bpm": null,
+        "pace": {
+         "inhale_s": 3,
+         "top_up_s": 1,
+         "exhale_s": 6
+        },
+        "about_s": 300,
+        "notes": [],
+        "rules": [
+         "REC-004",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "REC-004",
        "OCC-006"
@@ -1798,6 +2803,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -1941,6 +2948,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -1970,10 +2979,105 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M4"
+      ],
+      "steps": [
+       {
+        "key": "M4.isometric_mid_thigh_pull",
+        "module": "M4",
+        "name": "isometric mid-thigh pull (rack)",
+        "how": "The bar under the rack's safety pins at mid-thigh, so it can't move. Set up as for the top of a hang clean (chest up, shoulders over the bar) and pull up into the pins, building the effort smoothly and holding still.",
+        "exercise": "isometric_mid_thigh_pull",
+        "sets": 4,
+        "reps": null,
+        "seconds": [
+         30,
+         45
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": 45,
+        "effort_pct": [
+         70,
+         70
+        ],
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 315,
+        "notes": [],
+        "rules": [
+         "STR-007",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.neck_isometrics_4way",
+        "module": "M4",
+        "name": "4-way neck isometrics at 60-75% effort",
+        "how": "Your hand (or a folded towel) against your head; press into it while the hand resists so nothing moves. Build the pressure up smoothly and ease off the same way; never jerk.",
+        "exercise": "neck_isometrics_4way",
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         20,
+         20
+        ],
+        "sides": [
+         "front",
+         "back",
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 190,
+        "notes": [],
+        "rules": [
+         "HEAD-005",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.finger_extension_band",
+        "module": "M4",
+        "name": "finger extensions with a band",
+        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "exercise": "finger_extension_band",
+        "sets": 2,
+        "reps": 25,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 60,
+        "notes": [],
+        "rules": [
+         "STR-008",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "STR-007",
        "HEAD-005",
-       "OCC-006"
+       "OCC-006",
+       "STR-008"
       ]
      },
      {
@@ -1996,6 +3100,225 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M6"
+      ],
+      "steps": [
+       {
+        "key": "M6.hip_cars",
+        "module": "M6",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.shoulder_cars",
+        "module": "M6",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.ninety_ninety_switch",
+        "module": "M6",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.deep_squat_hold",
+        "module": "M6",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.couch_stretch",
+        "module": "M6",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.thoracic_open_book",
+        "module": "M6",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.neck_cars",
+        "module": "M6",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.wall_roundhouse",
+        "module": "M6",
+        "name": "slow-motion roundhouse at the wall",
+        "how": "A hand on the wall, kick in slow motion: pivot on the ball of the standing foot, turn the hip all the way over so the kicking knee points down, extend, then come back the same way. Full turnover on every rep (MOB-003).",
+        "exercise": "wall_roundhouse",
+        "sets": 3,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 150,
+        "notes": [],
+        "rules": [
+         "MOB-003",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001",
        "MOB-003",
@@ -2022,6 +3345,43 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M11"
+      ],
+      "steps": [
+       {
+        "key": "M11.cyclic_sighing",
+        "module": "M11",
+        "name": "Cyclic sighing",
+        "how": "Sit or lie down. Breathe in slowly through the nose and, when the lungs feel full, sip in a little more; then let it all out slowly through the mouth, longer than the breaths in. Follow the pacer or your own slow pace.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": "breath",
+        "hr_bpm": null,
+        "pace": {
+         "inhale_s": 3,
+         "top_up_s": 1,
+         "exhale_s": 6
+        },
+        "about_s": 300,
+        "notes": [],
+        "rules": [
+         "REC-004",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "REC-004",
        "OCC-006"
@@ -2151,11 +3511,14 @@
      "TEST-001",
      "SKL-009",
      "SKL-003",
+     "SKL-010",
      "STR-007",
      "HEAD-005",
+     "STR-008",
      "MOB-001",
      "MOB-003",
      "COND-010",
+     "COND-001",
      "SKL-004",
      "REC-004",
      "SLP-003",
@@ -2166,8 +3529,7 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006",
-     "SKL-010"
+     "NUT-006"
     ]
    },
    "runs": [
@@ -2601,6 +3963,8 @@
       ],
       "notes": [],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-001",
        "RDY-004",
@@ -2636,6 +4000,8 @@
        "an option at amber: go if you feel good (RDY-004, LOAD-002)"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-001",
        "RDY-004",
@@ -2664,6 +4030,8 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "COND-006",
        "SLP-006"
@@ -2689,6 +4057,8 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "MOB-002",
        "MOB-003"
@@ -2934,6 +4304,197 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "MOB-001"
+      ],
+      "steps": [
+       {
+        "key": "MOB-001.hip_cars",
+        "module": "MOB-001",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.shoulder_cars",
+        "module": "MOB-001",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.ninety_ninety_switch",
+        "module": "MOB-001",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.deep_squat_hold",
+        "module": "MOB-001",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.couch_stretch",
+        "module": "MOB-001",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.thoracic_open_book",
+        "module": "MOB-001",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.neck_cars",
+        "module": "MOB-001",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001"
       ]
@@ -3097,6 +4658,8 @@
         "STR-003"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "CYC-005",
@@ -3125,6 +4688,8 @@
        "live rounds OK (SKL-001)"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-001"
       ]
@@ -3153,6 +4718,8 @@
        "you get there about 12:20"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-001",
        "HEAD-001"
@@ -3305,6 +4872,8 @@
         "STR-003"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "HEAD-005",
@@ -3333,6 +4902,8 @@
        "Before: rehydrate first (>= 500 ml with sodium)"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "REC-001"
       ]
@@ -3361,6 +4932,8 @@
        "once this cycle: after a class or at an open mat, with a partner"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-003",
        "HEAD-004"
@@ -3960,6 +5533,197 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "MOB-001"
+      ],
+      "steps": [
+       {
+        "key": "MOB-001.hip_cars",
+        "module": "MOB-001",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.shoulder_cars",
+        "module": "MOB-001",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.ninety_ninety_switch",
+        "module": "MOB-001",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.deep_squat_hold",
+        "module": "MOB-001",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.couch_stretch",
+        "module": "MOB-001",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.thoracic_open_book",
+        "module": "MOB-001",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "MOB-001.neck_cars",
+        "module": "MOB-001",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001"
       ]
@@ -3986,6 +5750,8 @@
        "No heart-rate data for the last 7 days: 45-90 min (COND-002)"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "COND-002",
        "COND-006"
@@ -4014,6 +5780,8 @@
       ],
       "notes": [],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-001",
        "LOAD-005"
@@ -4046,6 +5814,8 @@
        "you get there about 12:20"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "SKL-001",
        "LOAD-005",
@@ -4075,6 +5845,8 @@
        "Before: rehydrate first (>= 500 ml with sodium)"
       ],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "REC-001"
       ]
@@ -4099,6 +5871,8 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [],
+      "steps": [],
       "rules": [
        "MOB-002",
        "MOB-003",
@@ -4490,6 +6264,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -4631,6 +6407,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -4642,7 +6420,7 @@
      {
       "key": "M7_M9",
       "kind": "skill",
-      "name": "M7 shadowboxing or M8 solo grappling (sprawls, shot entries, technical stand-ups), then M9 imagery",
+      "name": "M7 shadowboxing and footwork, then M9 imagery",
       "start": "14:00",
       "end": "14:20",
       "minutes": [
@@ -4659,10 +6437,81 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M7",
+       "M9"
+      ],
+      "steps": [
+       {
+        "key": "M7.shadowboxing",
+        "module": "M7",
+        "name": "Shadowboxing",
+        "how": "Hands up, chin down, breathe out on every strike. Smooth and sharp, never hard; a tone-out ends it (OCC-002).",
+        "exercise": null,
+        "sets": 3,
+        "reps": null,
+        "seconds": [
+         180,
+         180
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": 30,
+        "effort_pct": null,
+        "rpe_max": 6.0,
+        "prompts": [
+         "Footwork and the jab: step in and out, pivot off the lead foot, cut angles, double up the jab",
+         "Combinations with kicks: finish each combination with a slow roundhouse, turning the hip all the way over",
+         "Level changes and half sprawls: change levels behind your punches, kick the hips back into a half sprawl (hips stay off the floor), back to your stance and fire back"
+        ],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 600,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M9.imagery",
+        "module": "M9",
+        "name": "Imagery",
+        "how": "In your stance or sitting, eyes closed. Run it first-person at real speed, the setup, the entry, their reaction and the finish, and feel the grips and weight shifts, not just the picture. When one goes wrong, rewind and run it clean. It adds to practice, never replaces it.",
+        "exercise": null,
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [
+         "Getting taken down from the clinch",
+         "Passing half guard"
+        ],
+        "tool": "imagery",
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 600,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "SKL-010",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "SKL-009",
        "SKL-003",
-       "OCC-006"
+       "OCC-006",
+       "SKL-010"
       ]
      },
      {
@@ -4685,10 +6534,105 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M4"
+      ],
+      "steps": [
+       {
+        "key": "M4.spanish_squat",
+        "module": "M4",
+        "name": "Spanish squat (band)",
+        "how": "A band looped behind both knees and anchored low on the rack in front of you. Sit back into a half squat with your shins vertical, lean into the band and hold still.",
+        "exercise": "spanish_squat",
+        "sets": 4,
+        "reps": null,
+        "seconds": [
+         30,
+         45
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": 45,
+        "effort_pct": [
+         70,
+         70
+        ],
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 315,
+        "notes": [],
+        "rules": [
+         "STR-007",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.neck_isometrics_4way",
+        "module": "M4",
+        "name": "4-way neck isometrics at 60-75% effort",
+        "how": "Your hand (or a folded towel) against your head; press into it while the hand resists so nothing moves. Build the pressure up smoothly and ease off the same way; never jerk.",
+        "exercise": "neck_isometrics_4way",
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         20,
+         20
+        ],
+        "sides": [
+         "front",
+         "back",
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 190,
+        "notes": [],
+        "rules": [
+         "HEAD-005",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.finger_extension_band",
+        "module": "M4",
+        "name": "finger extensions with a band",
+        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "exercise": "finger_extension_band",
+        "sets": 2,
+        "reps": 25,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 60,
+        "notes": [],
+        "rules": [
+         "STR-008",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "STR-007",
        "HEAD-005",
-       "OCC-006"
+       "OCC-006",
+       "STR-008"
       ]
      },
      {
@@ -4711,6 +6655,225 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M6"
+      ],
+      "steps": [
+       {
+        "key": "M6.hip_cars",
+        "module": "M6",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.shoulder_cars",
+        "module": "M6",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.ninety_ninety_switch",
+        "module": "M6",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.deep_squat_hold",
+        "module": "M6",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.couch_stretch",
+        "module": "M6",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.thoracic_open_book",
+        "module": "M6",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.neck_cars",
+        "module": "M6",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.wall_roundhouse",
+        "module": "M6",
+        "name": "slow-motion roundhouse at the wall",
+        "how": "A hand on the wall, kick in slow motion: pivot on the ball of the standing foot, turn the hip all the way over so the kicking knee points down, extend, then come back the same way. Full turnover on every rep (MOB-003).",
+        "exercise": "wall_roundhouse",
+        "sets": 3,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 150,
+        "notes": [],
+        "rules": [
+         "MOB-003",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001",
        "MOB-003",
@@ -4737,9 +6900,47 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M3"
+      ],
+      "steps": [
+       {
+        "key": "M3.zone2",
+        "module": "M3",
+        "name": "Zone 2",
+        "how": "Elliptical, or a brisk walk up an incline on the treadmill. Hold the heart-rate band on the chest strap; you should be able to breathe through your nose and talk in full sentences. A tone-out ends it (OCC-002).",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         1200,
+         1200
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": "zone2",
+        "hr_bpm": [
+         125,
+         145
+        ],
+        "pace": null,
+        "about_s": 1200,
+        "notes": [],
+        "rules": [
+         "COND-010",
+         "COND-001",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "COND-010",
-       "OCC-006"
+       "OCC-006",
+       "COND-001"
       ]
      },
      {
@@ -4762,9 +6963,79 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M10"
+      ],
+      "steps": [
+       {
+        "key": "M10.watch",
+        "module": "M10",
+        "name": "Watch one sequence",
+        "how": "One sequence from your own rounds on the focus problem (or a good player doing it). Watch it at full speed, then slowed down; watch the hips, base and hands, not just the finish.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         600,
+         600
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [
+         "on Getting taken down from the clinch"
+        ],
+        "tool": "film",
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 600,
+        "notes": [],
+        "rules": [
+         "SKL-009",
+         "SKL-004",
+         "OCC-006",
+         "SKL-010"
+        ]
+       },
+       {
+        "key": "M10.film_note",
+        "module": "M10",
+        "name": "The film note",
+        "how": "Tag the errors and the success you saw and set the constraint for the next class; it goes in the skill log against the problem.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [
+         "on Getting taken down from the clinch"
+        ],
+        "tool": "film",
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 300,
+        "notes": [],
+        "rules": [
+         "SKL-004",
+         "SKL-010",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "SKL-009",
-       "SKL-004"
+       "SKL-004",
+       "OCC-006",
+       "SKL-010"
       ]
      },
      {
@@ -4787,6 +7058,43 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M11"
+      ],
+      "steps": [
+       {
+        "key": "M11.cyclic_sighing",
+        "module": "M11",
+        "name": "Cyclic sighing",
+        "how": "Sit or lie down. Breathe in slowly through the nose and, when the lungs feel full, sip in a little more; then let it all out slowly through the mouth, longer than the breaths in. Follow the pacer or your own slow pace.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": "breath",
+        "hr_bpm": null,
+        "pace": {
+         "inhale_s": 3,
+         "top_up_s": 1,
+         "exhale_s": 6
+        },
+        "about_s": 300,
+        "notes": [],
+        "rules": [
+         "REC-004",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "REC-004",
        "OCC-006"
@@ -4960,6 +7268,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -5104,6 +7414,8 @@
         "TEST-001"
        ]
       },
+      "modules": [],
+      "steps": [],
       "rules": [
        "STR-001",
        "OCC-001",
@@ -5133,10 +7445,105 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M4"
+      ],
+      "steps": [
+       {
+        "key": "M4.spanish_squat",
+        "module": "M4",
+        "name": "Spanish squat (band)",
+        "how": "A band looped behind both knees and anchored low on the rack in front of you. Sit back into a half squat with your shins vertical, lean into the band and hold still.",
+        "exercise": "spanish_squat",
+        "sets": 4,
+        "reps": null,
+        "seconds": [
+         30,
+         45
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": 45,
+        "effort_pct": [
+         70,
+         70
+        ],
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 315,
+        "notes": [],
+        "rules": [
+         "STR-007",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.neck_isometrics_4way",
+        "module": "M4",
+        "name": "4-way neck isometrics at 60-75% effort",
+        "how": "Your hand (or a folded towel) against your head; press into it while the hand resists so nothing moves. Build the pressure up smoothly and ease off the same way; never jerk.",
+        "exercise": "neck_isometrics_4way",
+        "sets": 2,
+        "reps": null,
+        "seconds": [
+         20,
+         20
+        ],
+        "sides": [
+         "front",
+         "back",
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 190,
+        "notes": [],
+        "rules": [
+         "HEAD-005",
+         "OCC-006"
+        ]
+       },
+       {
+        "key": "M4.finger_extension_band",
+        "module": "M4",
+        "name": "finger extensions with a band",
+        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "exercise": "finger_extension_band",
+        "sets": 2,
+        "reps": 25,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 60,
+        "notes": [],
+        "rules": [
+         "STR-008",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "STR-007",
        "HEAD-005",
-       "OCC-006"
+       "OCC-006",
+       "STR-008"
       ]
      },
      {
@@ -5159,6 +7566,225 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M6"
+      ],
+      "steps": [
+       {
+        "key": "M6.hip_cars",
+        "module": "M6",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.shoulder_cars",
+        "module": "M6",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.ninety_ninety_switch",
+        "module": "M6",
+        "name": "90/90 hip switches",
+        "how": "Sit with both knees bent to a right angle, one leg in front and one to the side. Sit tall and swing both knees over to the other side; hands off the floor if you can.",
+        "exercise": "ninety_ninety_switch",
+        "sets": 1,
+        "reps": 8,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.deep_squat_hold",
+        "module": "M6",
+        "name": "deep squat hold",
+        "how": "Sit all the way down between your heels, chest up, heels flat. Hold a rack upright or a doorframe if you need to, and shift side to side to explore the bottom.",
+        "exercise": "deep_squat_hold",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         120,
+         120
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 120,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.couch_stretch",
+        "module": "M6",
+        "name": "couch stretch",
+        "how": "Back knee on a pad in the corner of the wall (or a bench) with the shin up it, front foot flat. Squeeze the back glute and tuck the pelvis; don't arch the low back.",
+        "exercise": "couch_stretch",
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 95,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.thoracic_open_book",
+        "module": "M6",
+        "name": "thoracic open books",
+        "how": "Lie on your side, knees stacked and bent, arms straight out in front. Open the top arm over to the floor behind you and follow it with your eyes; breathe out as you open.",
+        "exercise": "thoracic_open_book",
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.neck_cars",
+        "module": "M6",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-001"
+        ]
+       },
+       {
+        "key": "M6.wall_roundhouse",
+        "module": "M6",
+        "name": "slow-motion roundhouse at the wall",
+        "how": "A hand on the wall, kick in slow motion: pivot on the ball of the standing foot, turn the hip all the way over so the kicking knee points down, extend, then come back the same way. Full turnover on every rep (MOB-003).",
+        "exercise": "wall_roundhouse",
+        "sets": 3,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 150,
+        "notes": [],
+        "rules": [
+         "MOB-003",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "MOB-001",
        "MOB-003",
@@ -5185,6 +7811,43 @@
       "caps": [],
       "notes": [],
       "lifting": null,
+      "modules": [
+       "M11"
+      ],
+      "steps": [
+       {
+        "key": "M11.cyclic_sighing",
+        "module": "M11",
+        "name": "Cyclic sighing",
+        "how": "Sit or lie down. Breathe in slowly through the nose and, when the lungs feel full, sip in a little more; then let it all out slowly through the mouth, longer than the breaths in. Follow the pacer or your own slow pace.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         300,
+         300
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": "breath",
+        "hr_bpm": null,
+        "pace": {
+         "inhale_s": 3,
+         "top_up_s": 1,
+         "exhale_s": 6
+        },
+        "about_s": 300,
+        "notes": [],
+        "rules": [
+         "REC-004",
+         "OCC-006"
+        ]
+       }
+      ],
       "rules": [
        "REC-004",
        "OCC-006"
@@ -5314,11 +7977,14 @@
      "TEST-001",
      "SKL-009",
      "SKL-003",
+     "SKL-010",
      "STR-007",
      "HEAD-005",
+     "STR-008",
      "MOB-001",
      "MOB-003",
      "COND-010",
+     "COND-001",
      "SKL-004",
      "REC-004",
      "SLP-003",
@@ -5329,8 +7995,7 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006",
-     "SKL-010"
+     "NUT-006"
     ]
    },
    "runs": [
@@ -6129,7 +8794,9 @@
   "SKL-009",
   "STR-007",
   "HEAD-005",
+  "STR-008",
   "COND-010",
+  "COND-001",
   "REC-004",
   "SLP-003",
   "LOAD-004",

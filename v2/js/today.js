@@ -2,6 +2,7 @@
 // file; nothing here decides or computes a coaching number.
 import { S, A, esc, rules, today, L, render, requests, sent } from "./core.js";
 import { skillCard, logButton } from "./skill.js";
+import { isGuided } from "./guide.js";
 
 const STATE_CLASS = { green: "ok", amber: "warn", red: "bad" };
 
@@ -37,6 +38,12 @@ function when(s) {
   return s.start && s.end ? `${s.start}–${s.end}` : s.start || "any time";
 }
 
+function guideButton(s, date, isToday) {
+  const on = S.guide?.key === `${date}:${s.key}`;
+  if (!on && isGuided(date, s.key)) return `<span class="ok-text small">Done ✓</span>`;
+  return `<button class="btn ${isToday ? "primary" : ""}" data-a="guide-open" data-d="${esc(date)}" data-k="${esc(s.key)}">${on ? "Resume" : "Start"}</button>`;
+}
+
 function sessionCard(s, day, isToday) {
   const run = L.runFor(day, s.key);
   const active = S.active && run && S.active.key === run.key;
@@ -45,14 +52,17 @@ function sessionCard(s, day, isToday) {
     `<li><b>${esc(i.name)}</b> <span class="muted">${esc(dose(i))}</span></li>`).join("")}</ul>` : "";
   const dropped = s.lifting?.dropped?.length ? `<ul class="plain small muted">${s.lifting.dropped.map((d) =>
     `<li>Not today: ${esc(d.what)}: ${esc(d.why)}${rules(d.rules)}</li>`).join("")}</ul>` : "";
+  // A session that comes as steps (an on-shift module, the daily mobility): each drill and its dose, and the guided runner.
+  const steps = s.steps?.length ? `<ol class="items steps">${s.steps.map((st) =>
+    `<li><b>${esc(st.name)}</b> <span class="muted">${esc(L.stepDose(st))}</span></li>`).join("")}</ol>` : "";
   const button = run ? `<button class="btn ${isToday ? "primary" : ""}" data-a="open" data-k="${esc(run.key)}">${active ? "Resume" : "Start"}</button>`
-    : logButton(day.record, s, isToday);
+    : steps ? guideButton(s, day.record.date, isToday) : logButton(day.record, s, isToday);
   return `<div class="session">
     <div class="s-head"><span class="s-when">${esc(when(s))}</span>${button}</div>
     <span class="s-title">${esc(s.name)}</span>
     ${tags.length ? `<span class="s-sub muted">${tags.map(esc).join(" · ")}</span>` : ""}
     ${s.caps.map((c) => `<p class="adj">Cap: ${esc(c)}</p>`).join("")}
-    ${items}${dropped}
+    ${items}${dropped}${steps}
     ${s.notes.map((n) => `<p class="small muted">${esc(n)}</p>`).join("")}
   </div>`;
 }

@@ -623,7 +623,9 @@
          "Won the inside tie twice"
         ],
         "next": "Win the inside tie before going for the trip"
-       }
+       },
+       "win": null,
+       "watch": null
       },
       {
        "id": "p-half-guard-pass",
@@ -640,7 +642,9 @@
        "trend": null,
        "earlier_mean": null,
        "later_mean": null,
-       "film": null
+       "film": null,
+       "win": null,
+       "watch": null
       }
      ],
      "focus": "p-clinch-takedown",
@@ -660,6 +664,7 @@
      ],
      "film_today": false,
      "previous": [],
+     "suggested": [],
      "scale": [
       1,
       5
@@ -1428,7 +1433,9 @@
          "Won the inside tie twice"
         ],
         "next": "Win the inside tie before going for the trip"
-       }
+       },
+       "win": null,
+       "watch": null
       },
       {
        "id": "p-half-guard-pass",
@@ -1445,7 +1452,9 @@
        "trend": null,
        "earlier_mean": null,
        "later_mean": null,
-       "film": null
+       "film": null,
+       "win": null,
+       "watch": null
       }
      ],
      "focus": "p-clinch-takedown",
@@ -1460,6 +1469,7 @@
      "log_sessions": [],
      "film_today": false,
      "previous": [],
+     "suggested": [],
      "scale": [
       1,
       5
@@ -3451,7 +3461,9 @@
          "Won the inside tie twice"
         ],
         "next": "Win the inside tie before going for the trip"
-       }
+       },
+       "win": null,
+       "watch": null
       },
       {
        "id": "p-half-guard-pass",
@@ -3468,7 +3480,9 @@
        "trend": null,
        "earlier_mean": null,
        "later_mean": null,
-       "film": null
+       "film": null,
+       "win": null,
+       "watch": null
       }
      ],
      "focus": "p-clinch-takedown",
@@ -3483,6 +3497,7 @@
      "log_sessions": [],
      "film_today": true,
      "previous": [],
+     "suggested": [],
      "scale": [
       1,
       5
@@ -4152,7 +4167,9 @@
          "Won the inside tie twice"
         ],
         "next": "Win the inside tie before going for the trip"
-       }
+       },
+       "win": null,
+       "watch": null
       },
       {
        "id": "p-half-guard-pass",
@@ -4169,7 +4186,9 @@
        "trend": null,
        "earlier_mean": null,
        "later_mean": null,
-       "film": null
+       "film": null,
+       "win": null,
+       "watch": null
       }
      ],
      "focus": "p-clinch-takedown",
@@ -4193,6 +4212,7 @@
      ],
      "film_today": false,
      "previous": [],
+     "suggested": [],
      "scale": [
       1,
       5
@@ -5007,7 +5027,9 @@
          "Won the inside tie twice"
         ],
         "next": "Win the inside tie before going for the trip"
-       }
+       },
+       "win": null,
+       "watch": null
       },
       {
        "id": "p-half-guard-pass",
@@ -5024,7 +5046,9 @@
        "trend": null,
        "earlier_mean": null,
        "later_mean": null,
-       "film": null
+       "film": null,
+       "win": null,
+       "watch": null
       }
      ],
      "focus": "p-clinch-takedown",
@@ -5052,6 +5076,7 @@
      ],
      "film_today": false,
      "previous": [],
+     "suggested": [],
      "scale": [
       1,
       5
@@ -5961,7 +5986,9 @@
          "Won the inside tie twice"
         ],
         "next": "Win the inside tie before going for the trip"
-       }
+       },
+       "win": null,
+       "watch": null
       },
       {
        "id": "p-half-guard-pass",
@@ -5978,7 +6005,9 @@
        "trend": null,
        "earlier_mean": null,
        "later_mean": null,
-       "film": null
+       "film": null,
+       "win": null,
+       "watch": null
       }
      ],
      "focus": "p-clinch-takedown",
@@ -6002,6 +6031,7 @@
      ],
      "film_today": false,
      "previous": [],
+     "suggested": [],
      "scale": [
       1,
       5
@@ -7917,7 +7947,9 @@
          "Won the inside tie twice"
         ],
         "next": "Win the inside tie before going for the trip"
-       }
+       },
+       "win": null,
+       "watch": null
       },
       {
        "id": "p-half-guard-pass",
@@ -7934,7 +7966,9 @@
        "trend": null,
        "earlier_mean": null,
        "later_mean": null,
-       "film": null
+       "film": null,
+       "win": null,
+       "watch": null
       }
      ],
      "focus": "p-clinch-takedown",
@@ -7949,6 +7983,7 @@
      "log_sessions": [],
      "film_today": true,
      "previous": [],
+     "suggested": [],
      "scale": [
       1,
       5
@@ -8695,9 +8730,102 @@
   "film_errors_max": 3,
   "film_successes_max": 1,
   "text_max_chars": 120,
+  "path": [
+   {
+    "name": "Grappling",
+    "steps": [
+     {
+      "id": "path-pin-escapes",
+      "name": "Escape side control and mount"
+     },
+     {
+      "id": "path-get-up",
+      "name": "Get up from the bottom"
+     },
+     {
+      "id": "path-stop-shot",
+      "name": "Stop the takedown: stance, hand fight, sprawl"
+     },
+     {
+      "id": "path-single-leg",
+      "name": "Finish a single leg"
+     },
+     {
+      "id": "path-half-guard-pass",
+      "name": "Pass half guard into a pin"
+     },
+     {
+      "id": "path-hold-top",
+      "name": "Hold side control and mount"
+     },
+     {
+      "id": "path-back-escape",
+      "name": "Escape the back and stop the choke"
+     },
+     {
+      "id": "path-back-attack",
+      "name": "Take the back and finish the choke"
+     },
+     {
+      "id": "path-front-headlock",
+      "name": "Front headlock: control, then go behind"
+     },
+     {
+      "id": "path-wall",
+      "name": "Get off the wall, and hold them on it"
+     }
+    ]
+   },
+   {
+    "name": "Striking",
+    "steps": [
+     {
+      "id": "path-jab",
+      "name": "Jab and get out in balance"
+     },
+     {
+      "id": "path-roundhouse",
+      "name": "Roundhouse with the hip turned over"
+     },
+     {
+      "id": "path-kick-defence",
+      "name": "Check or block every kick"
+     },
+     {
+      "id": "path-teep",
+      "name": "Teep to keep them off you"
+     },
+     {
+      "id": "path-punch-defence",
+      "name": "Defend the 1-2 and answer"
+     },
+     {
+      "id": "path-punch-kick",
+      "name": "End punches with a low kick"
+     },
+     {
+      "id": "path-clinch-inside",
+      "name": "Win inside position in the clinch"
+     },
+     {
+      "id": "path-clinch-knee",
+      "name": "Knee and off-balance from the clinch"
+     },
+     {
+      "id": "path-kick-catch",
+      "name": "Catch the kick and answer"
+     },
+     {
+      "id": "path-strike-shot",
+      "name": "Strike into a level change"
+     }
+    ]
+   }
+  ],
   "rules": [
    "SKL-004",
-   "SKL-010"
+   "SKL-010",
+   "SKL-011"
   ]
  },
  "runner": {
@@ -8810,6 +8938,7 @@
   "HEAD-001",
   "REC-001",
   "HEAD-002",
-  "STR-010"
+  "STR-010",
+  "SKL-011"
  ]
 }

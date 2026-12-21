@@ -13,7 +13,21 @@ const TREND_CLASS = { up: "ok-text", down: "warn-text" };
 function problemLine(p, k, focus) {
   const film = p.film?.next ? `<br><span class="small muted">From film (${esc(L.fmtDate(p.film.date))}): ${esc(p.film.next)}</span>` : "";
   return `<li>${focus ? "<b>Today: </b>" : ""}<b>${esc(p.name)}</b><br>
-    <span class="small ${TREND_CLASS[p.trend] || "muted"}">${esc(L.trendText(p, k))}</span>${film}</li>`;
+    <span class="small ${TREND_CLASS[p.trend] || "muted"}">${esc(L.trendText(p, k))}</span>${countsAndWatch(p)}${film}</li>`;
+}
+
+// The skill path's words for a problem (SKL-011): what counts as a success, and what to watch.
+const countsAndWatch = (p) => (p.win ? `<br><span class="small">Counts when ${esc(p.win)}</span><br><span class="small muted">Watch: ${esc(p.watch)}</span>` : "");
+
+const suggestedLine = (s) => `<li><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.track)}: ${esc(s.why)}</span>${countsAndWatch(s)}</li>`;
+
+function pathCard(f, k) {
+  if (!f.path?.length) return "";
+  const now = new Set([...k.problems, ...(k.problems.length ? [] : k.suggested || [])].map((p) => p.id));
+  return `<section class="card"><h2>The path ahead${rules(["SKL-011"])}</h2>
+    <p class="small muted">One from each list per block. A problem that isn't landing about half the time gets a second block.</p>
+    ${f.path.map((t) => `<details><summary>${esc(t.name)}</summary><ol>${t.steps.map((s) => `<li>${now.has(s.id) ? `<b>${esc(s.name)}</b> (now)` : esc(s.name)}</li>`).join("")}</ol></details>`).join("")}
+  </section>`;
 }
 
 // On the Today tab: the focus problem before class, and the problem to film on shift (SKL-010).
@@ -50,9 +64,13 @@ export function viewSkill() {
   }
   const mine = pending();
   const prompts = k.pendingFocus ? [] : k.prompts;
+  const suggested = k.problems.length ? [] : k.suggested || [];
   const problems = k.problems.length
     ? `<ul class="plain">${k.problems.map((p) => problemLine(p, k, p.id === k.focus && k.log_sessions.length)).join("")}</ul>`
-    : `<p class="muted">No focus problems for this block yet.</p>`;
+    : suggested.length
+      ? `<p class="small muted">Suggested for this block:</p><ul class="plain">${suggested.map(suggestedLine).join("")}</ul>
+        <button class="btn primary" data-a="skill-suggested">Use ${suggested.length > 1 ? "these" : "this"}</button>`
+      : `<p class="muted">No focus problems for this block yet.</p>`;
   const keep = !k.problems.length && k.previous.length
     ? `<button class="btn" data-a="skill-keep">Keep last block's: ${k.previous.map((p) => esc(p.name)).join(" · ")}</button>` : "";
   const leaks = [k.leak ? `<li>Recurring: <b>${esc(k.leak.text)}</b> (${k.leak.count} classes, last ${esc(L.fmtDate(k.leak.last))})</li>` : "",
@@ -62,14 +80,15 @@ export function viewSkill() {
       ${prompts.map((p) => `<div class="banner warn">${esc(p)}</div>`).join("")}
       ${k.pendingFocus ? `<p class="small ok-text">New focus sent; the coach reads it on its next run.</p>` : ""}
       ${problems}${keep}
-      <button class="btn ${k.problems.length ? "" : "primary"}" data-a="skill-focus">${k.problems.length ? "Change the focus problems" : "Pick the focus problems"}</button>
+      <button class="btn ${k.problems.length || suggested.length ? "" : "primary"}" data-a="skill-focus">${k.problems.length ? "Change the focus problems" : suggested.length ? "Pick my own" : "Pick the focus problems"}</button>
     </section>
     <section class="card"><h2>Log</h2>
       <button class="btn big ${k.log_sessions.length ? "primary" : ""}" data-a="class-log">After class: score it</button>
       <button class="btn big ${k.film_today ? "primary" : ""}" data-a="film-note">Film note (M10)</button>
       ${waiting}
     </section>
-    ${leaks ? `<section class="card"><h2>Leaks this block</h2><ul class="plain">${leaks}</ul></section>` : ""}`;
+    ${leaks ? `<section class="card"><h2>Leaks this block</h2><ul class="plain">${leaks}</ul></section>` : ""}
+    ${pathCard(f, k)}`;
 }
 
 // ---- the sheets ----------------------------------------------------------------------------------------------
@@ -152,7 +171,13 @@ function send(op, what) {
 }
 
 Object.assign(A, {
-  "skill-focus"() { const k = skillNow(); focusSheet(k.problems.length ? k.problems : k.previous); },
+  "skill-focus"() { const k = skillNow(); focusSheet(L.focusSeed(k)); },
+  "skill-suggested"() {
+    const entries = L.focusSeed(skillNow()).map((p) => ({ name: p.name, id: p.id, from: p.name }));
+    const { op, problems } = L.focusOp(form(), today(), entries);
+    if (problems.length) { flash(problems.join(" · ")); return; }
+    send(op, "Focus problems");
+  },
   "skill-keep"() { focusSheet(skillNow().previous); },
   "class-log"(d) { classSheet(d.s); },
   "film-note"() { filmSheet(); },

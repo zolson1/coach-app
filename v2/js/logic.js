@@ -394,12 +394,18 @@ export function skillView(plan, date, pending = []) {
   if (!sent) return { ...k, date: day.record.date, pendingFocus: false };
   const problems = sent.problems.map((p) => {
     const known = k.problems.find((x) => x.id === p.id);
+    const step = (k.suggested || []).find((x) => x.id === p.id); // the path's words (SKL-011), until the coach's own
     return known ? { ...known, name: p.name } : { id: p.id, name: p.name, scores: [], mean: null, recent_mean: null,
-      trend: null, earlier_mean: null, later_mean: null, film: null };
+      trend: null, earlier_mean: null, later_mean: null, film: null, win: step?.win ?? null, watch: step?.watch ?? null };
   });
   const focus = problems.find((p) => p.id === k.focus) || null;
   return { ...k, date: day.record.date, problems, focus: focus?.id ?? null, focus_name: focus?.name ?? null,
     focus_why: focus ? k.focus_why : null, pendingFocus: true };
+}
+
+// What the focus sheet starts from: this block's problems, else the path's suggestions (SKL-011), else last block's.
+export function focusSeed(k) {
+  return [k.problems, k.suggested || [], k.previous].find((x) => x.length) || [];
 }
 
 // A problem id from its name: "p-" and a slug, plus a few random characters so two blocks' problems never clash.

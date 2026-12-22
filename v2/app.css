@@ -278,3 +278,6 @@ details.banner > summary { font-weight: 600; }
   transform: scale(0); transition: transform .2s linear; }
 .pacer-text { position: relative; font-weight: 700; text-align: center; padding: 0 16px; }
 .pacer:not(.on) .pacer-text { color: var(--muted); }
+
+/* HEAD-006: the stop after a knock to the head */
+.head-stop { border: 2px solid var(--bad); }

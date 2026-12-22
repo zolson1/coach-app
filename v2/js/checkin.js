@@ -1,5 +1,5 @@
 // Check-ins and free text. The forms are the plan's (plan.checkins: fields and scales from LOAD-004, RDY-003,
-// RDY-007, RDY-008, and INJ-001's sore spots). Free text goes to the coach as a request; its answer comes back as proposed check-ins
+// RDY-007, RDY-008, INJ-001's sore spots, and HEAD-006's knock to the head). Free text goes to the coach as a request; its answer comes back as proposed check-ins
 // on a card, and nothing is sent as a check-in until you confirm it (docs/v1-audit.md §7).
 import { S, A, esc, rules, today, L, render, flash, openSheet, closeSheet, sendOps, ask, requests, dropRequest,
   pollRequests, sent, store } from "./core.js";
@@ -29,6 +29,9 @@ function fieldHTML(f, value, ctx = {}, name = f.key) {
   if (f.kind === "choice") {
     return `<label class="fld">${esc(f.label)}<select name="${esc(name)}"><option value="">(not answered)</option>
       ${f.choices.map((c, i) => `<option value="${esc(c)}" ${c === v ? "selected" : ""}>${esc(f.choice_labels[i] || c)}</option>`).join("")}</select></label>`;
+  }
+  if (f.kind === "date") {
+    return `<label class="fld">${esc(f.label)}<input type="date" name="${esc(name)}" value="${esc(v)}" max="${esc(today())}"></label>`;
   }
   const step = f.kind === "hours" ? "0.25" : "1";
   const unit = { minutes: "min", hours: "h" }[f.kind];
@@ -106,16 +109,24 @@ function formValues(formEl, form) {
   return values;
 }
 
+const DATE_LABELS = { shift_checkin: "The shift on", morning_checkin: "The morning of", head_knock: "It happened on",
+  head_answer: "Seen by the clinician on" };
+// What sending does, said before you send it.
+const FORM_NOTES = {
+  morning_checkin: "Every question is optional: answer what you know.",
+  head_knock: "Sending this stops all training and duty until you record what a clinician said. Nothing else ends it.",
+  head_answer: "If it wasn't a concussion, the first question is all you need. If it was, answer them all.",
+};
+
 // The form as a sheet. ``values`` prefills it (a proposal to finish); ``date`` is the shift's or the morning's.
 export function openForm(op, date, values = {}, fromRequest = null) {
   const form = formFor(op);
   if (!form) { flash("The plan has no form for that yet: refresh."); return; }
-  const dateLabel = op === "shift_checkin" ? "The shift on" : "The morning of";
   openSheet(`<form class="sheet" id="checkin-form" data-op="${esc(op)}" data-req="${esc(fromRequest || "")}">
     <h3>${esc(form.title)}${rules(form.rules)}</h3>
-    <label class="fld">${dateLabel}<input type="date" name="__date" value="${esc(date)}" max="${esc(today())}"></label>
+    <label class="fld">${esc(DATE_LABELS[op] || "Date")}<input type="date" name="__date" value="${esc(date)}" max="${esc(today())}"></label>
     ${form.fields.map((f) => fieldHTML(f, values[f.key], { standing: op === "morning_checkin" ? standingSpots(date) : [] })).join("")}
-    ${op === "morning_checkin" ? `<p class="small muted">Every question is optional: answer what you know.</p>` : ""}
+    ${FORM_NOTES[op] ? `<p class="small muted">${FORM_NOTES[op]}</p>` : ""}
     <p class="small warn-text" id="form-problems"></p>
     <div class="sheet-foot"><button type="button" class="btn ghost" data-a="close">Cancel</button>
       <button type="button" class="btn primary" data-a="submit-checkin">Send</button></div>
@@ -125,6 +136,17 @@ export function openForm(op, date, values = {}, fromRequest = null) {
 // The sore spots the record carries for ``date`` (INJ-001: an earlier answer still standing, or a red flag).
 function standingSpots(date) {
   return L.dayOf(S.plan, date)?.record.pain || [];
+}
+
+// HEAD-006: report a knock at any time; while one is waiting, what the clinician said.
+function headButtons(record, t) {
+  if (!formFor("head_knock")) return "";
+  const waiting = record?.head?.status === "stop" || L.headPending(sent()).knock;
+  return `<section class="card"><h2>Hit your head?${rules(formFor("head_knock").rules)}</h2>
+    <p class="small muted">Any knock that leaves you with symptoms, or that you or a coach wonder about: report it now, even mid-class.</p>
+    <button class="btn big" data-a="checkin" data-op="head_knock" data-date="${esc(t)}">Report a knock to the head</button>
+    ${waiting ? `<button class="btn big primary" data-a="checkin" data-op="head_answer" data-date="${esc(t)}">Record what the clinician said</button>` : ""}
+  </section>`;
 }
 
 export function viewCheckin() {
@@ -140,6 +162,7 @@ export function viewCheckin() {
       <button class="btn big ${shiftPrompt ? "primary" : ""}" data-a="checkin" data-op="shift_checkin" data-date="${esc(lastShift)}">Log the shift on ${esc(L.fmtDate(lastShift))}</button>
       ${sent().length ? `<p class="small muted">${sent().length} sent; your plan updates once the coach reads ${sent().length > 1 ? "them" : "it"}, usually within a few minutes.</p>` : ""}
     </section>
+    ${headButtons(day?.record, t)}
     <section class="card"><h2>Tell the coach</h2>
       <p class="small muted">Write it the way you'd say it ("8 calls, 20 min CPR, slept maybe 3 h"). The coach turns it into check-ins for you to confirm; nothing changes until you do.</p>
       <textarea class="note" id="free-text" data-in="free-text" rows="3" placeholder="What happened?">${esc(S.freeText)}</textarea>
@@ -228,6 +251,10 @@ Object.assign(A, {
     sendOps([built]);
     if (formEl.dataset.req) markHandled(formEl.dataset.req, [op]);
     closeSheet();
+    if (op === "head_knock") {   // straight to what matters: the stop and the signs to watch for
+      S.tab = "today";
+      window.scrollTo(0, 0);
+    }
     flash("Sent. Your plan updates once the coach reads it, usually within a few minutes.");
   },
   "send-text"() {

@@ -271,6 +271,37 @@ test("LOAD-004: the shift check-in offers the shift the plan asks about, else th
   assert.equal(L.lastShift("2026-01-01", []), "2025-12-31", "nothing known: yesterday");
 });
 
+test("HEAD-006: a knock to the head sends its date and the signs ticked, none included", () => {
+  const form = plan.checkins.find((f) => f.op === "head_knock");
+  const flags = form.fields.find((f) => f.key === "red_flags");
+  assert.deepEqual(L.checkinOp(form, { red_flags: [] }, "2026-12-22"),
+    { op: { op: "head_knock", date: "2026-12-22", red_flags: [] }, problems: [] });
+  assert.deepEqual(L.checkinOp(form, { red_flags: [flags.choices[0]] }, "2026-12-22").op.red_flags, [flags.choices[0]]);
+  assert.equal(L.checkinOp(form, { red_flags: ["made_up"] }, "2026-12-22").problems.length, 1);
+});
+
+test("HEAD-006: a clinician's answer needs every date and count after a concussion, and nothing more without one", () => {
+  const form = plan.checkins.find((f) => f.op === "head_answer");
+  const answer = (v) => L.checkinOp(form, { outcome: "", symptoms_ended: "", earlier_total: "", earlier_12_months: false, ...v }, "2026-12-30");
+  assert.ok(answer({}).problems.length, "an outcome is needed");
+  assert.deepEqual(answer({ outcome: "no_concussion", earlier_total: "2" }),
+    { op: { op: "head_answer", date: "2026-12-30", outcome: "no_concussion" }, problems: [] });
+  assert.equal(answer({ outcome: "cleared" }).problems.length, 2);
+  assert.deepEqual(answer({ outcome: "cleared", symptoms_ended: "2026-12-28", earlier_total: "0" }), { problems: [],
+    op: { op: "head_answer", date: "2026-12-30", outcome: "cleared", symptoms_ended: "2026-12-28", earlier_total: 0, earlier_12_months: false } });
+  assert.equal(answer({ outcome: "cleared", symptoms_ended: "2026-12-31", earlier_total: "0" }).problems.length, 1, "ended after the visit");
+  assert.equal(answer({ outcome: "cleared", symptoms_ended: "2026-02-30", earlier_total: "0" }).problems.length, 1, "no such day");
+});
+
+test("HEAD-006: a knock you just sent stops you before the coach has read it", () => {
+  assert.deepEqual(L.headPending([]), { knock: null, answered: null });
+  const knock = { op: "head_knock", date: "2026-12-22", red_flags: [] };
+  assert.deepEqual(L.headPending([L.opBatch([knock], NOW)]).knock, knock);
+  const answer = { op: "head_answer", date: "2026-12-23", outcome: "no_concussion" };
+  assert.deepEqual(L.headPending([L.opBatch([knock], NOW), L.opBatch([answer], NOW)]), { knock, answered: answer });
+  assert.equal(L.headPending([L.opBatch([answer], NOW), L.opBatch([knock], NOW)]).answered, null, "a new knock needs its own answer");
+});
+
 test("a prompt shows as sent once a pending batch answers it", () => {
   const morning = { kind: "morning_checkin", shift_date: null };
   const shift = { kind: "shift_checkin", shift_date: "2026-12-21" };

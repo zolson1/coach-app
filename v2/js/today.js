@@ -122,9 +122,35 @@ function readiness(r, day) {
     <button class="btn sm primary" data-a="checkin" data-op="${esc(p.kind)}" data-date="${esc(p.shift_date || r.date)}">Answer</button></div>`)).join("");
   return `<section class="card">
     <div class="lift-head"><h2>${stateChip(rd.state)}${rd.sleep_h != null ? ` <span class="muted small">${rd.sleep_h} h sleep (${rd.sleep_source === "oura" ? "Oura" : "your check-in"})</span>` : ""}</h2></div>
+    ${rd.provisional ? `<p class="adj">Not final: your ring hasn't sent all of last night yet. Answer below if you know how long you slept in all.${rules(["RDY-008"])}</p>` : ""}
     ${list(rd.reasons, (x) => `<li>${esc(x.text)}${rules(x.rules)}</li>`)}
     ${rd.reactive_unload ? `<p class="adj">Reactive unload: today runs as an unload day${rules(["RDY-003", "CYC-003"])}</p>` : ""}
     ${prompts}
+  </section>`;
+}
+
+// HEAD-006: the stop after a knock to the head, or no head contact after a concussion. It comes before everything else.
+// A knock you've just sent shows its stop at once, with the signs from the plan's own form.
+function headBanner(r) {
+  const { knock, answered } = L.headPending(sent());
+  const head = r.head;
+  if (head?.status === "lockout" && !knock) return `<div class="banner warn">${esc(head.text)}${rules(head.rules)}</div>`;
+  if (head?.status !== "stop" && !knock) return "";
+  const form = S.plan.checkins.find((f) => f.op === "head_knock");
+  const flags = form?.fields.find((f) => f.key === "red_flags");
+  const sentFlags = (knock?.red_flags || []).map((k) => flags?.choice_labels[flags.choices.indexOf(k)] || k);
+  const signs = flags?.choice_labels || head?.watch_for || [];
+  const text = head?.status === "stop" ? head.text
+    : `Knock to the head on ${L.fmtDate(knock.date)}: no training until a clinician has cleared you`;
+  const alerts = head?.status === "stop" ? [...head.alerts] : ["No duty until you're cleared under department policy"];
+  const er = sentFlags.length ? `<p><b>Go to the emergency room now: ${sentFlags.map(esc).join(", ")}</b></p>` : "";
+  return `<section class="card head-stop"><h2>Stop training${rules(form?.rules || head?.rules)}</h2>
+    ${er}<p>${esc(text)}</p>
+    ${list(alerts, (a) => `<li><b>${esc(a)}</b></li>`)}
+    <p class="small">Any of these means the emergency room, now:</p>
+    ${list(signs, (w) => `<li class="small">${esc(w)}</li>`)}
+    ${answered ? `<p class="small ok-text">Clinician's answer sent ✓ This stays up until the coach has read it.</p>`
+      : `<button class="btn" data-a="checkin" data-op="head_answer" data-date="${esc(today())}">Record what the clinician said</button>`}
   </section>`;
 }
 
@@ -175,7 +201,7 @@ export function viewToday() {
     <button class="btn sm ghost" data-a="${a.discard}">Discard</button></div></div>` : "");
   const old = unfinished(S.active, { finish: "finish-session", open: "resume", discard: "abandon" })
     + unfinished(S.guide, { finish: "guide-finish", open: "guide-resume", discard: "guide-abandon" });
-  return `${old}${pending ? `<div class="banner">${pending} sent to the coach; your plan updates once it reads ${pending > 1 ? "them" : "it"}, usually within a few minutes.</div>` : ""}
+  return `${headBanner(day.record)}${old}${pending ? `<div class="banner">${pending} sent to the coach; your plan updates once it reads ${pending > 1 ? "them" : "it"}, usually within a few minutes.</div>` : ""}
     ${answers ? `<div class="banner ok">The coach read your note. <button class="btn sm primary" data-a="tab" data-t="checkin">Review</button></div>` : ""}
     ${dayView(day, { isToday: day.record.date === t })}
     <button class="btn big" data-a="tab" data-t="checkin">Check in or tell the coach</button>`;

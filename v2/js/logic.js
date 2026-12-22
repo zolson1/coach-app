@@ -275,6 +275,11 @@ export function buildLog(run, active, now = new Date()) {
 // an empty list says "none" (INJ-001: nothing hurts).
 const OPTIONAL_KINDS = new Set(["choices", "yesno"]); // inside a spot: no pick is an answer (no red flags, not cleared)
 
+const isDate = (v) => {
+  const d = new Date(`${v}T12:00:00Z`);
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+};
+
 function fieldValue(f, v) {
   if (f.kind === "choice") return f.choices.includes(v) ? { value: v } : { value: v, problem: "pick one" };
   if (f.kind === "choices") {
@@ -283,6 +288,7 @@ function fieldValue(f, v) {
   }
   if (f.kind === "yesno") return { value: v === true || v === "yes" || v === "on" };
   if (f.kind === "spots") return spotsValue(f, v);
+  if (f.kind === "date") return isDate(v) ? { value: v } : { value: v, problem: "a date" };
   const n = Number(v);
   if (!Number.isFinite(n)) return { problem: "a number" };
   if (f.kind !== "hours" && !Number.isInteger(n)) return { value: n, problem: "a whole number" };
@@ -331,6 +337,7 @@ function labelOf(f, v) {
 export function checkinOp(form, values, date) {
   const op = { op: form.op, [form.op === "shift_checkin" ? "shift_date" : "date"]: date };
   const problems = [];
+  if (form.op === "head_answer") return headAnswer(form, values, op);
   for (const f of form.fields) {
     let v = values[f.key];
     if (v === "" || v === undefined) v = null;
@@ -344,6 +351,32 @@ export function checkinOp(form, values, date) {
   }
   if (form.op === "morning_checkin" && Object.keys(op).length <= 2) problems.push("Answer at least one question");
   return { op, problems };
+}
+
+// HEAD-006's clinician's answer. "Not a concussion" needs nothing more; "cleared" needs every date and count, because
+// they decide how long contact to the head stays off. What doesn't apply isn't sent.
+function headAnswer(form, values, op) {
+  const problems = [];
+  const outcome = form.fields.find((f) => f.key === "outcome");
+  const fields = values.outcome === "cleared" ? form.fields : [outcome];
+  for (const f of fields) {
+    const v = values[f.key];
+    if (v == null || v === "") { problems.push(`${f.label}: needed`); continue; }
+    const r = fieldValue(f, v);
+    if (r.problem) problems.push(`${f.label}: ${r.problem}`);
+    else op[f.key] = r.value;
+  }
+  if (op.symptoms_ended > op.date) problems.push("Your symptoms can't have ended after the day you were cleared");
+  return { op, problems };
+}
+
+// A knock to the head sent but not yet read by the coach: the stop shows at once, not at the next plan. A clinician's
+// answer sent after it isn't acted on here: the plan's stop stays up until the coach has read the answer.
+export function headPending(batches = []) {
+  const ops = batches.flatMap((b) => b.ops || []).filter((o) => o.op === "head_knock" || o.op === "head_answer");
+  const last = ops.at(-1);
+  return { knock: ops.filter((o) => o.op === "head_knock").at(-1) || null,
+    answered: last?.op === "head_answer" ? last : null };   // a knock after the answer waits for its own
 }
 
 // A spots answer in a line ("Knee 4/10, Low back 3/10, red flag"; "none"), for the proposal card and the form.

@@ -44,6 +44,7 @@
       "top_sets": false
      },
      "unmeasured": [],
+     "provisional": false,
      "rules": [
       "RDY-008",
       "RDY-002",
@@ -51,6 +52,7 @@
       "RDY-001"
      ]
     },
+    "head": null,
     "pain": [],
     "prompts": [
      {
@@ -1052,6 +1054,7 @@
       "top_sets": false
      },
      "unmeasured": [],
+     "provisional": false,
      "rules": [
       "RDY-008",
       "RDY-002",
@@ -1059,6 +1062,7 @@
       "RDY-001"
      ]
     },
+    "head": null,
     "pain": [],
     "prompts": [
      {
@@ -1549,10 +1553,12 @@
      "sauna_not_before": null,
      "limits": {},
      "unmeasured": [],
+     "provisional": false,
      "rules": [
       "RDY-008"
      ]
     },
+    "head": null,
     "pain": [],
     "prompts": [
      {
@@ -3945,6 +3951,7 @@
       "sauna": false
      },
      "unmeasured": [],
+     "provisional": false,
      "rules": [
       "RDY-008",
       "RDY-004",
@@ -3953,6 +3960,7 @@
       "OCC-003"
      ]
     },
+    "head": null,
     "pain": [],
     "prompts": [
      {
@@ -4304,12 +4312,14 @@
      "sauna_not_before": null,
      "limits": {},
      "unmeasured": [],
+     "provisional": false,
      "rules": [
       "RDY-008",
       "RDY-001",
       "RDY-002"
      ]
     },
+    "head": null,
     "pain": [],
     "prompts": [
      {
@@ -5539,11 +5549,13 @@
      "sauna_not_before": null,
      "limits": {},
      "unmeasured": [],
+     "provisional": false,
      "rules": [
       "RDY-008",
       "RDY-001"
      ]
     },
+    "head": null,
     "pain": [],
     "prompts": [
      {
@@ -6132,10 +6144,12 @@
      "sauna_not_before": null,
      "limits": {},
      "unmeasured": [],
+     "provisional": false,
      "rules": [
       "RDY-008"
      ]
     },
+    "head": null,
     "pain": [],
     "prompts": [
      {
@@ -8525,7 +8539,7 @@
    "fields": [
     {
      "key": "slept_h",
-     "label": "Hours slept last night",
+     "label": "Hours slept in all (after a shift: station and home together)",
      "kind": "hours",
      "scale": null,
      "choices": [],
@@ -8747,6 +8761,118 @@
     "RDY-007",
     "RDY-008",
     "INJ-001"
+   ]
+  },
+  {
+   "op": "head_knock",
+   "title": "A knock to the head",
+   "fields": [
+    {
+     "key": "red_flags",
+     "label": "Any of these? One is enough: go to the emergency room now",
+     "kind": "choices",
+     "scale": null,
+     "choices": [
+      "worsening_headache",
+      "repeated_vomiting",
+      "seizure",
+      "loss_of_consciousness",
+      "weakness_or_numbness",
+      "confusion",
+      "neck_pain",
+      "vision"
+     ],
+     "choice_labels": [
+      "A headache that keeps getting worse",
+      "Vomiting more than once",
+      "A seizure",
+      "Knocked out, even briefly",
+      "Weakness, numbness or tingling in an arm or leg",
+      "Getting more confused, agitated or hard to wake",
+      "Severe neck pain",
+      "Double vision"
+     ],
+     "max_items": null,
+     "fields": [],
+     "help": null,
+     "rules": [
+      "HEAD-006"
+     ]
+    }
+   ],
+   "rules": [
+    "HEAD-006"
+   ]
+  },
+  {
+   "op": "head_answer",
+   "title": "What the clinician said",
+   "fields": [
+    {
+     "key": "outcome",
+     "label": "What did the clinician say?",
+     "kind": "choice",
+     "scale": null,
+     "choices": [
+      "no_concussion",
+      "cleared"
+     ],
+     "choice_labels": [
+      "Not a concussion",
+      "A concussion, and I'm cleared to return"
+     ],
+     "max_items": null,
+     "fields": [],
+     "help": null,
+     "rules": [
+      "HEAD-006"
+     ]
+    },
+    {
+     "key": "symptoms_ended",
+     "label": "The day your symptoms ended (after a concussion)",
+     "kind": "date",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
+     "rules": [
+      "HEAD-006"
+     ]
+    },
+    {
+     "key": "earlier_total",
+     "label": "Concussions in your life before this one",
+     "kind": "count",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
+     "rules": [
+      "HEAD-006"
+     ]
+    },
+    {
+     "key": "earlier_12_months",
+     "label": "One of them was in the 12 months before",
+     "kind": "yesno",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": null,
+     "rules": [
+      "HEAD-006"
+     ]
+    }
+   ],
+   "rules": [
+    "HEAD-006"
    ]
   }
  ],

@@ -154,6 +154,12 @@ function headBanner(r) {
   </section>`;
 }
 
+// TEST-006: a ring, scale or watch that has gone quiet, what the plan does without it, and what to try.
+function quietBanner(r) {
+  if (!r.quiet?.length) return "";   // a plan from before TEST-006 has no such list
+  return `<div class="banner warn">${r.quiet.map((q) => `<div>${esc(q.text)}${rules(q.rules)}</div>`).join("")}</div>`;
+}
+
 // INJ-001..003: each sore spot's call, worst first. Swap and block shade like a cap; a red flag like a stop.
 const PAIN_CLASS = { swap: "adj", block: "adj stop", stop: "adj stop" };
 
@@ -201,7 +207,7 @@ export function viewToday() {
     <button class="btn sm ghost" data-a="${a.discard}">Discard</button></div></div>` : "");
   const old = unfinished(S.active, { finish: "finish-session", open: "resume", discard: "abandon" })
     + unfinished(S.guide, { finish: "guide-finish", open: "guide-resume", discard: "guide-abandon" });
-  return `${headBanner(day.record)}${old}${pending ? `<div class="banner">${pending} sent to the coach; your plan updates once it reads ${pending > 1 ? "them" : "it"}, usually within a few minutes.</div>` : ""}
+  return `${headBanner(day.record)}${quietBanner(day.record)}${old}${pending ? `<div class="banner">${pending} sent to the coach; your plan updates once it reads ${pending > 1 ? "them" : "it"}, usually within a few minutes.</div>` : ""}
     ${answers ? `<div class="banner ok">The coach read your note. <button class="btn sm primary" data-a="tab" data-t="checkin">Review</button></div>` : ""}
     ${dayView(day, { isToday: day.record.date === t })}
     <button class="btn big" data-a="tab" data-t="checkin">Check in or tell the coach</button>`;

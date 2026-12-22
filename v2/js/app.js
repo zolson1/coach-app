@@ -27,7 +27,7 @@ function banners() {
     const f = L.freshness(p, today());
     if (f.stale) out.push(`<div class="banner">${esc(f.text)}</div>`);
     if (p.problems?.length) {
-      out.push(`<details class="banner warn"><summary>${p.problems.length} input${p.problems.length > 1 ? "s" : ""} didn't pass their checks (not used)</summary>
+      out.push(`<details class="banner warn"><summary>${p.problems.length === 1 ? "1 thing" : `${p.problems.length} things`} the coach couldn't read or use this time</summary>
         <ul class="plain small">${p.problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`);
     }
   }

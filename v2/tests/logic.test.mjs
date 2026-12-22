@@ -312,3 +312,11 @@ test("a prompt shows as sent once a pending batch answers it", () => {
   const sb = L.opBatch([{ op: "shift_checkin", shift_date: "2026-12-21", calls: 3 }], NOW);
   assert.equal(L.promptAnswered(shift, "2026-12-22", [batch, sb]), true);
 });
+
+test("BC-004: a DEXA scan needs both numbers, and takes tenths", () => {
+  const form = plan.checkins.find((f) => f.op === "dexa");
+  assert.deepEqual(L.checkinOp(form, { weight_lb: "180.4", body_fat_pct: "20.1" }, "2027-01-04"),
+    { op: { op: "dexa", date: "2027-01-04", weight_lb: 180.4, body_fat_pct: 20.1 }, problems: [] });
+  assert.equal(L.checkinOp(form, { weight_lb: "180.4", body_fat_pct: "" }, "2027-01-04").problems.length, 1);
+  assert.equal(L.checkinOp(form, { weight_lb: "-1", body_fat_pct: "20" }, "2027-01-04").problems.length, 1);
+});

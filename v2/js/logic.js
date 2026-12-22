@@ -291,7 +291,7 @@ function fieldValue(f, v) {
   if (f.kind === "date") return isDate(v) ? { value: v } : { value: v, problem: "a date" };
   const n = Number(v);
   if (!Number.isFinite(n)) return { problem: "a number" };
-  if (f.kind !== "hours" && !Number.isInteger(n)) return { value: n, problem: "a whole number" };
+  if (f.kind !== "hours" && f.kind !== "decimal" && !Number.isInteger(n)) return { value: n, problem: "a whole number" };
   if (f.kind === "hours" && (n < 0 || n > 24)) return { value: n, problem: "0 to 24" };
   if (f.kind !== "hours" && n < 0) return { value: n, problem: "0 or more" };
   if (f.scale && (n < f.scale.low || n > f.scale.high)) return { value: n, problem: `${f.scale.low} to ${f.scale.high}` };
@@ -334,6 +334,9 @@ function labelOf(f, v) {
   return i >= 0 ? f.choice_labels?.[i] || v : String(v);
 }
 
+// Forms the coach can't use half-filled: a shift's facts (LOAD-004) and a DEXA scan's two numbers (BC-004).
+const ALL_NEEDED = new Set(["shift_checkin", "dexa"]);
+
 export function checkinOp(form, values, date) {
   const op = { op: form.op, [form.op === "shift_checkin" ? "shift_date" : "date"]: date };
   const problems = [];
@@ -342,7 +345,7 @@ export function checkinOp(form, values, date) {
     let v = values[f.key];
     if (v === "" || v === undefined) v = null;
     if (v == null) {
-      if (form.op === "shift_checkin") problems.push(`${f.label}: needed`);
+      if (ALL_NEEDED.has(form.op)) problems.push(`${f.label}: needed`);
       continue;
     }
     const r = fieldValue(f, v);

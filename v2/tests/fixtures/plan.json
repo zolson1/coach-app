@@ -424,10 +424,16 @@
          ],
          "seconds": null,
          "metres": null,
-         "pct_tm": null,
-         "load_lb": null,
+         "pct_tm": [
+          70.0,
+          70.0
+         ],
+         "load_lb": [
+          140.0,
+          140.0
+         ],
          "rpe": null,
-         "rpe_cap": null,
+         "rpe_cap": 8.0,
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
@@ -570,9 +576,9 @@
       "07:00"
      ],
      "caffeine": {
-      "mg_max": null,
+      "mg_max": 200,
       "last": "13:00",
-      "dose_mg_max": null,
+      "dose_mg_max": 100,
       "per_24h_mg_max": null,
       "notes": []
      },
@@ -595,6 +601,7 @@
     },
     "nutrition": null,
     "health": [],
+    "quiet": [],
     "skill": {
      "block": 0,
      "set_on": "2027-01-21",
@@ -701,15 +708,13 @@
      "NUT-012",
      "NUT-002",
      "NUT-001",
+     "MED-002",
+     "TEST-002",
      "TEST-001",
      "MED-001",
      "SLP-008",
-     "TEST-002",
      "BC-004",
-     "BC-001",
-     "MED-002",
-     "MED-004",
-     "MED-005",
+     "TEST-006",
      "SKL-004",
      "SKL-010"
     ]
@@ -911,13 +916,19 @@
        "metres": null,
        "per_side": false,
        "to_max": false,
-       "load_lb": null,
+       "load_lb": [
+        140.0,
+        140.0
+       ],
        "load_mode": "total",
-       "pct_tm": null,
+       "pct_tm": [
+        70.0,
+        70.0
+       ],
        "tm_lb": 200,
        "bodyweight_lb": null,
        "rpe": null,
-       "rpe_cap": null,
+       "rpe_cap": 8.0,
        "rir": null,
        "must_do_sets": null,
        "cluster_reps_max": null,
@@ -927,7 +938,18 @@
         "lb": 45.0,
         "sleeves": 2
        },
-       "warmups": [],
+       "warmups": [
+        {
+         "reps": 5,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 3,
+         "load_lb": 95.0,
+         "bar": false
+        }
+       ],
        "rest_s": 120,
        "notes": [],
        "rules": [
@@ -1309,7 +1331,8 @@
       "coach": null,
       "caps": [],
       "notes": [
-       "0 min of dedicated Zone 2 in the last 7 days; 90-90 min closes the gap to 150-180 (COND-002)"
+       "0 min of dedicated Zone 2 in the last 7 days; 90 min closes the gap to 150-180 (COND-002)",
+       "The coach has no forecast, so look before you go. Indoors for ice, lightning, a wind chill of 15 °F or less, or an air quality index of 151 or more (COND-007)"
       ],
       "lifting": null,
       "modules": [],
@@ -1317,7 +1340,8 @@
       "rules": [
        "COND-002",
        "COND-006",
-       "CYC-005"
+       "CYC-005",
+       "COND-007"
       ]
      },
      {
@@ -1407,6 +1431,7 @@
     },
     "nutrition": null,
     "health": [],
+    "quiet": [],
     "skill": {
      "block": 0,
      "set_on": "2027-01-21",
@@ -1503,6 +1528,7 @@
      "MOB-001",
      "COND-002",
      "COND-006",
+     "COND-007",
      "MOB-002",
      "MOB-003",
      "SLP-006",
@@ -1511,13 +1537,9 @@
      "NUT-002",
      "NUT-001",
      "NUT-011",
-     "TEST-001",
      "MED-001",
-     "SLP-008",
-     "TEST-002",
-     "MED-002",
-     "MED-004",
-     "MED-005"
+     "TEST-001",
+     "TEST-002"
     ]
    },
    "runs": []
@@ -1692,7 +1714,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "between sets of the lift before it"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -1722,7 +1746,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -1836,7 +1862,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift: press, then row"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
@@ -2782,7 +2810,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "between sets of the lift before it"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -2812,7 +2842,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -2929,7 +2961,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift: press, then row"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
@@ -3449,6 +3483,7 @@
     },
     "nutrition": null,
     "health": [],
+    "quiet": [],
     "skill": {
      "block": 0,
      "set_on": "2027-01-21",
@@ -3712,7 +3747,9 @@
        "bar": null,
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "between sets of the lift before it"
+       ],
        "rules": [
         "STR-001",
         "STR-007"
@@ -3749,7 +3786,9 @@
        "bar": null,
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "in the rests of the main lift"
+       ],
        "rules": [
         "STR-001",
         "STR-007"
@@ -3857,7 +3896,9 @@
        },
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "in the rests of the main lift: press, then row"
+       ],
        "rules": [
         "STR-001",
         "STR-003",
@@ -4163,6 +4204,7 @@
     },
     "nutrition": null,
     "health": [],
+    "quiet": [],
     "skill": {
      "block": 0,
      "set_on": "2027-01-21",
@@ -5000,9 +5042,9 @@
       "07:00"
      ],
      "caffeine": {
-      "mg_max": null,
+      "mg_max": 200,
       "last": "13:00",
-      "dose_mg_max": null,
+      "dose_mg_max": 100,
       "per_24h_mg_max": null,
       "notes": []
      },
@@ -5025,6 +5067,7 @@
     },
     "nutrition": null,
     "health": [],
+    "quiet": [],
     "skill": {
      "block": 0,
      "set_on": "2027-01-21",
@@ -5142,15 +5185,12 @@
      "NUT-002",
      "NUT-001",
      "NUT-011",
+     "MED-002",
+     "TEST-002",
      "TEST-001",
      "MED-001",
      "SLP-008",
-     "TEST-002",
      "BC-004",
-     "BC-001",
-     "MED-002",
-     "MED-004",
-     "MED-005",
      "SKL-004",
      "SKL-010"
     ]
@@ -5802,14 +5842,16 @@
       "coach": null,
       "caps": [],
       "notes": [
-       "No heart-rate data for the last 7 days: 45-90 min (COND-002)"
+       "No heart-rate data for the last 7 days: 45-90 min (COND-002)",
+       "The coach has no forecast, so look before you go. Indoors for ice, lightning, a wind chill of 15 °F or less, or an air quality index of 151 or more (COND-007)"
       ],
       "lifting": null,
       "modules": [],
       "steps": [],
       "rules": [
        "COND-002",
-       "COND-006"
+       "COND-006",
+       "COND-007"
       ]
      },
      {
@@ -5986,6 +6028,7 @@
     },
     "nutrition": null,
     "health": [],
+    "quiet": [],
     "skill": {
      "block": 0,
      "set_on": "2027-01-21",
@@ -6089,6 +6132,7 @@
      "MOB-001",
      "COND-002",
      "COND-006",
+     "COND-007",
      "SKL-001",
      "HEAD-002",
      "HEAD-001",
@@ -6100,13 +6144,9 @@
      "NUT-002",
      "NUT-001",
      "NUT-011",
-     "TEST-001",
      "MED-001",
-     "SLP-008",
+     "TEST-001",
      "TEST-002",
-     "MED-002",
-     "MED-004",
-     "MED-005",
      "SKL-004",
      "SKL-010"
     ]
@@ -6283,7 +6323,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "between sets of the lift before it"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -6313,7 +6355,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -6428,7 +6472,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift: press, then row"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
@@ -7293,7 +7339,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "between sets of the lift before it"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -7323,7 +7371,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift"
+         ],
          "rules": [
           "STR-001",
           "STR-007"
@@ -7441,7 +7491,9 @@
          "per_side": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "in the rests of the main lift: press, then row"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
@@ -7961,6 +8013,7 @@
     },
     "nutrition": null,
     "health": [],
+    "quiet": [],
     "skill": {
      "block": 0,
      "set_on": "2027-01-21",
@@ -8225,7 +8278,9 @@
        "bar": null,
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "between sets of the lift before it"
+       ],
        "rules": [
         "STR-001",
         "STR-007"
@@ -8262,7 +8317,9 @@
        "bar": null,
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "in the rests of the main lift"
+       ],
        "rules": [
         "STR-001",
         "STR-007"
@@ -8391,7 +8448,9 @@
        },
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "in the rests of the main lift: press, then row"
+       ],
        "rules": [
         "STR-001",
         "STR-003",
@@ -8874,6 +8933,46 @@
    "rules": [
     "HEAD-006"
    ]
+  },
+  {
+   "op": "dexa",
+   "title": "DEXA scan",
+   "fields": [
+    {
+     "key": "weight_lb",
+     "label": "Total weight on the scan (lb)",
+     "kind": "decimal",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": "100 to 400",
+     "rules": [
+      "BC-004",
+      "NUT-010"
+     ]
+    },
+    {
+     "key": "body_fat_pct",
+     "label": "Body fat (%)",
+     "kind": "decimal",
+     "scale": null,
+     "choices": [],
+     "choice_labels": [],
+     "max_items": null,
+     "fields": [],
+     "help": "3 to 60",
+     "rules": [
+      "BC-004",
+      "NUT-010"
+     ]
+    }
+   ],
+   "rules": [
+    "BC-004",
+    "NUT-010"
+   ]
   }
  ],
  "skill": {
@@ -9060,21 +9159,20 @@
   "NUT-012",
   "NUT-002",
   "NUT-001",
+  "MED-002",
+  "TEST-002",
   "TEST-001",
   "MED-001",
   "SLP-008",
-  "TEST-002",
   "BC-004",
-  "BC-001",
-  "MED-002",
-  "MED-004",
-  "MED-005",
+  "TEST-006",
   "SKL-004",
   "SKL-010",
   "LOAD-005",
   "SLP-002",
   "COND-002",
   "COND-006",
+  "COND-007",
   "MOB-002",
   "MOB-003",
   "SLP-006",

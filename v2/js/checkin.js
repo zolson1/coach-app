@@ -1,5 +1,5 @@
 // Check-ins and free text. The forms are the plan's (plan.checkins: fields and scales from LOAD-004, RDY-003,
-// RDY-007, RDY-008, INJ-001's sore spots, and HEAD-006's knock to the head). Free text goes to the coach as a request; its answer comes back as proposed check-ins
+// RDY-007, RDY-008, INJ-001's sore spots, HEAD-006's knock to the head and BC-004's DEXA scan). Free text goes to the coach as a request; its answer comes back as proposed check-ins
 // on a card, and nothing is sent as a check-in until you confirm it (docs/v1-audit.md §7).
 import { S, A, esc, rules, today, L, render, flash, openSheet, closeSheet, sendOps, ask, requests, dropRequest,
   pollRequests, sent, store } from "./core.js";
@@ -33,9 +33,9 @@ function fieldHTML(f, value, ctx = {}, name = f.key) {
   if (f.kind === "date") {
     return `<label class="fld">${esc(f.label)}<input type="date" name="${esc(name)}" value="${esc(v)}" max="${esc(today())}"></label>`;
   }
-  const step = f.kind === "hours" ? "0.25" : "1";
+  const step = { hours: "0.25", decimal: "0.1" }[f.kind] || "1";
   const unit = { minutes: "min", hours: "h" }[f.kind];
-  return `<label class="fld">${esc(f.label)}<span class="inl"><input class="num" type="number" inputmode="decimal" min="0" step="${step}" name="${esc(name)}" value="${esc(v)}">${unit ? `<span class="unit">${unit}</span>` : ""}</span></label>`;
+  return `<label class="fld">${esc(f.label)}${f.help ? ` <span class="muted small">${esc(f.help)}</span>` : ""}<span class="inl"><input class="num" type="number" inputmode="decimal" min="0" step="${step}" name="${esc(name)}" value="${esc(v)}">${unit ? `<span class="unit">${unit}</span>` : ""}</span></label>`;
 }
 
 // INJ-001's sore spots. Three states, kept in the hidden input named for the field: "" not answered (the last
@@ -110,11 +110,12 @@ function formValues(formEl, form) {
 }
 
 const DATE_LABELS = { shift_checkin: "The shift on", morning_checkin: "The morning of", head_knock: "It happened on",
-  head_answer: "Seen by the clinician on" };
+  head_answer: "Seen by the clinician on", dexa: "Scanned on" };
 // What sending does, said before you send it.
 const FORM_NOTES = {
   morning_checkin: "Every question is optional: answer what you know.",
   head_knock: "Sending this stops all training and duty until you record what a clinician said. Nothing else ends it.",
+  dexa: "Both numbers are on the scan's report. The coach uses them for your body-fat target and calories.",
   head_answer: "If it wasn't a concussion, the first question is all you need. If it was, answer them all.",
 };
 
@@ -160,6 +161,7 @@ export function viewCheckin() {
   return `<section class="card"><h2>Check in</h2>
       <button class="btn big ${prompts.some((p) => p.kind === "morning_checkin") ? "primary" : ""}" data-a="checkin" data-op="morning_checkin" data-date="${esc(t)}">How I slept and feel this morning</button>
       <button class="btn big ${shiftPrompt ? "primary" : ""}" data-a="checkin" data-op="shift_checkin" data-date="${esc(lastShift)}">Log the shift on ${esc(L.fmtDate(lastShift))}</button>
+      ${formFor("dexa") ? `<button class="btn" data-a="checkin" data-op="dexa" data-date="${esc(t)}">Enter a DEXA scan</button>` : ""}
       ${sent().length ? `<p class="small muted">${sent().length} sent; your plan updates once the coach reads ${sent().length > 1 ? "them" : "it"}, usually within a few minutes.</p>` : ""}
     </section>
     ${headButtons(day?.record, t)}

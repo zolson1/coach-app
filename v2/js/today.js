@@ -3,6 +3,7 @@
 import { S, A, esc, rules, today, L, render, requests, sent, finished } from "./core.js";
 import { skillCard, logButton } from "./skill.js";
 import { isGuided } from "./guide.js";
+import { healthButtons } from "./health.js";
 
 const STATE_CLASS = { green: "ok", amber: "warn", red: "bad" };
 
@@ -170,6 +171,14 @@ function soreSpots(r) {
   </section>`;
 }
 
+// The day's tests and the appointments to book, each with a button to mark it booked or done.
+function health(r) {
+  const all = S.plan.health_checks?.length ? `<button class="btn sm health-all" data-a="health-all">All health checks</button>` : "";
+  if (!r.health.length && !all) return "";
+  return `<details class="card"><summary>Health checks (${r.health.length})</summary>
+    ${list(r.health, (h) => `<li>${esc(h.text)}${rules(h.rules)}${healthButtons(h)}</li>`)}${all}</details>`;
+}
+
 export function dayView(day, { isToday }) {
   const r = day.record;
   const head = `<p class="eyebrow">${esc(L.fmtDate(r.date))} · Day ${esc(r.template)}${r.block != null ? ` · block ${r.block}${r.cycle != null ? `, cycle ${r.cycle}` : ""}` : ""}${r.unload ? " · unload" : ""}${r.away ? ` · away: ${esc(r.away)}` : ""}</p>`;
@@ -193,7 +202,7 @@ export function dayView(day, { isToday }) {
     ${sleep(r)}
     <section class="card"><h2>Load${rules(r.load.rules)}</h2><p>${r.load.hours} h planned; ${r.load.rolling_hours} h in the rolling window, against ${L.rng(r.load.envelope)} h</p>
       ${list(r.load.busy_station, (t) => `<li class="small">Busy-station envelope: ${esc(t)}</li>`)}</section>
-    ${r.health.length ? `<details class="card"><summary>Health checks (${r.health.length})</summary>${list(r.health, (h) => `<li>${esc(h.text)}${rules(h.rules)}</li>`)}</details>` : ""}
+    ${health(r)}
     ${also.length ? `<details class="card"><summary>Also</summary><ul class="plain">${also.join("")}</ul></details>` : ""}`;
 }
 

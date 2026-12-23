@@ -281,3 +281,9 @@ details.banner > summary { font-weight: 600; }
 
 /* HEAD-006: the stop after a knock to the head */
 .head-stop { border: 2px solid var(--bad); }
+
+/* health checks: the appointment times, only when booked */
+[hidden] { display: none !important; }
+#health-list .session { cursor: pointer; margin-top: 8px; }
+li > .toolrow { margin: 6px 0 4px; }
+.health-all { margin-top: 10px; }

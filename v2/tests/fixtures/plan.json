@@ -600,7 +600,17 @@
      ]
     },
     "nutrition": null,
-    "health": [],
+    "health": [
+     {
+      "text": "Book as soon as they can see you: Sample visit.",
+      "rules": [
+       "TEST-002"
+      ],
+      "checks": [
+       "sample_visit"
+      ]
+     }
+    ],
     "quiet": [],
     "skill": {
      "block": 0,
@@ -708,12 +718,12 @@
      "NUT-012",
      "NUT-002",
      "NUT-001",
-     "MED-002",
-     "TEST-002",
      "TEST-001",
      "MED-001",
      "SLP-008",
+     "TEST-002",
      "BC-004",
+     "BC-001",
      "TEST-006",
      "SKL-004",
      "SKL-010"
@@ -4024,6 +4034,164 @@
     ],
     "sessions": [
      {
+      "key": "before_class_1030",
+      "kind": "mobility",
+      "name": "Warm-up before class",
+      "start": "10:25",
+      "end": "10:30",
+      "minutes": [
+       5,
+       5
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "modules": [
+       "warm_up"
+      ],
+      "steps": [
+       {
+        "key": "warm_up.pulse",
+        "module": "warm_up",
+        "name": "Easy footwork",
+        "how": "Bounce, shuffle and circle in your stance, both ways, building up until you're breathing deeper but can still talk.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         90,
+         90
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 90,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.hip_cars",
+        "module": "warm_up",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.shoulder_cars",
+        "module": "warm_up",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.neck_cars",
+        "module": "warm_up",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.level_change",
+        "module": "warm_up",
+        "name": "level changes",
+        "how": "From your stance, drop your level by bending the knees, not the waist, head up and hands up, then come back up to your stance. Small and quick, in place.",
+        "exercise": "level_change",
+        "sets": 1,
+        "reps": 10,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       }
+      ],
+      "rules": [
+       "MOB-006"
+      ]
+     },
+     {
       "key": "class_1030",
       "kind": "classes",
       "name": "Nogi Jiu-Jitsu - All Levels (Daniel Saunders)",
@@ -4052,6 +4220,120 @@
        "RDY-004",
        "RDY-008",
        "RDY-005"
+      ]
+     },
+     {
+      "key": "before_class_1200",
+      "kind": "mobility",
+      "name": "Transition into striking",
+      "start": "12:20",
+      "end": "12:23",
+      "minutes": [
+       3,
+       3
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": false,
+      "counts": false,
+      "optional": true,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "as you get there, before you join in; it's inside the class's time"
+      ],
+      "lifting": null,
+      "modules": [
+       "transition"
+      ],
+      "steps": [
+       {
+        "key": "transition.stance_reset",
+        "module": "transition",
+        "name": "Footwork and the jab",
+        "how": "Stand tall out of your grappling stance. Step in and out behind a loose jab and pivot off the lead foot, hands back to your chin every time.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "transition.wall_roundhouse",
+        "module": "transition",
+        "name": "slow-motion roundhouse at the wall",
+        "how": "A hand on the wall, kick in slow motion: pivot on the ball of the standing foot, turn the hip all the way over so the kicking knee points down, extend, then come back the same way. Full turnover on every rep (MOB-003).",
+        "exercise": "wall_roundhouse",
+        "sets": 1,
+        "reps": 3,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-003",
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "transition.building_kicks",
+        "module": "transition",
+        "name": "Kicks that build up",
+        "how": "Roundhouses in the air or on a bag, the first ones slow and low, each a little faster, the last at an easy class pace. Turn the hip all the way over.",
+        "exercise": null,
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": 6.0,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 60,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       }
+      ],
+      "rules": [
+       "MOB-006",
+       "MOB-003"
       ]
      },
      {
@@ -4158,7 +4440,7 @@
       "exercise": null
      },
      {
-      "what": "Sauna at the YMCA",
+      "what": "Hot bath at home",
       "why": "not today",
       "rules": [
        "RDY-008",
@@ -4306,12 +4588,13 @@
      "RDY-008",
      "LOAD-004",
      "OCC-003",
+     "MOB-006",
      "SKL-001",
+     "MOB-003",
      "HEAD-001",
      "COND-006",
      "SLP-006",
      "MOB-002",
-     "MOB-003",
      "REC-001",
      "NUT-012",
      "NUT-002",
@@ -4590,6 +4873,166 @@
       ]
      },
      {
+      "key": "before_class_1030",
+      "kind": "mobility",
+      "name": "Warm-up before class",
+      "start": "09:50",
+      "end": "09:55",
+      "minutes": [
+       5,
+       5
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "before BETA power primer, which ends right before class"
+      ],
+      "lifting": null,
+      "modules": [
+       "warm_up"
+      ],
+      "steps": [
+       {
+        "key": "warm_up.pulse",
+        "module": "warm_up",
+        "name": "Easy footwork",
+        "how": "Bounce, shuffle and circle in your stance, both ways, building up until you're breathing deeper but can still talk.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         90,
+         90
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 90,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.hip_cars",
+        "module": "warm_up",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.shoulder_cars",
+        "module": "warm_up",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.neck_cars",
+        "module": "warm_up",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.level_change",
+        "module": "warm_up",
+        "name": "level changes",
+        "how": "From your stance, drop your level by bending the knees, not the waist, head up and hands up, then come back up to your stance. Small and quick, in place.",
+        "exercise": "level_change",
+        "sets": 1,
+        "reps": 10,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       }
+      ],
+      "rules": [
+       "MOB-006"
+      ]
+     },
+     {
       "key": "A_primer",
       "kind": "strength",
       "name": "BETA power primer",
@@ -4648,8 +5091,8 @@
          ]
         },
         {
-         "exercise": "med_ball_scoop_toss",
-         "name": "med-ball scoop toss",
+         "exercise": "broad_jump",
+         "name": "broad jump",
          "role": "accessory",
          "sets": [
           3,
@@ -4712,8 +5155,8 @@
          ]
         },
         {
-         "exercise": "rotational_med_ball_throw",
-         "name": "rotational med-ball throw",
+         "exercise": "landmine_punch",
+         "name": "corner landmine punch (empty bar, turn your hips and drive it as fast as you can; pad the wall and floor)",
          "role": "accessory",
          "sets": [
           3,
@@ -4782,6 +5225,120 @@
       "steps": [],
       "rules": [
        "SKL-001"
+      ]
+     },
+     {
+      "key": "before_class_1200",
+      "kind": "mobility",
+      "name": "Transition into striking",
+      "start": "12:20",
+      "end": "12:23",
+      "minutes": [
+       3,
+       3
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "as you get there, before you join in; it's inside the class's time"
+      ],
+      "lifting": null,
+      "modules": [
+       "transition"
+      ],
+      "steps": [
+       {
+        "key": "transition.stance_reset",
+        "module": "transition",
+        "name": "Footwork and the jab",
+        "how": "Stand tall out of your grappling stance. Step in and out behind a loose jab and pivot off the lead foot, hands back to your chin every time.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "transition.wall_roundhouse",
+        "module": "transition",
+        "name": "slow-motion roundhouse at the wall",
+        "how": "A hand on the wall, kick in slow motion: pivot on the ball of the standing foot, turn the hip all the way over so the kicking knee points down, extend, then come back the same way. Full turnover on every rep (MOB-003).",
+        "exercise": "wall_roundhouse",
+        "sets": 1,
+        "reps": 3,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-003",
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "transition.building_kicks",
+        "module": "transition",
+        "name": "Kicks that build up",
+        "how": "Roundhouses in the air or on a bag, the first ones slow and low, each a little faster, the last at an easy class pace. Turn the hip all the way over.",
+        "exercise": null,
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": 6.0,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 60,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       }
+      ],
+      "rules": [
+       "MOB-006",
+       "MOB-003"
       ]
      },
      {
@@ -4971,34 +5528,6 @@
       ]
      },
      {
-      "key": "sauna",
-      "kind": "sauna",
-      "name": "Sauna at the YMCA",
-      "start": "13:30",
-      "end": "13:50",
-      "minutes": [
-       15,
-       20
-      ],
-      "where": "ymca",
-      "where_name": "ymca",
-      "core": true,
-      "counts": false,
-      "optional": false,
-      "sparring": false,
-      "coach": null,
-      "caps": [],
-      "notes": [
-       "Before: rehydrate first (>= 500 ml with sodium)"
-      ],
-      "lifting": null,
-      "modules": [],
-      "steps": [],
-      "rules": [
-       "REC-001"
-      ]
-     },
-     {
       "key": "SKL-003",
       "kind": "skill",
       "name": "MMA transitions block with a partner (wall-walk get-ups, strike-to-shot entries, clinch to body-lock trips, ground-and-pound on pads, half guard with strikes as touches)",
@@ -5027,6 +5556,38 @@
       "rules": [
        "SKL-003",
        "HEAD-004"
+      ]
+     },
+     {
+      "key": "sauna",
+      "kind": "sauna",
+      "name": "Hot bath at home",
+      "start": null,
+      "end": null,
+      "minutes": [
+       20,
+       30
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "once you're home",
+       "40 C (104 F) water to the neck/shoulders, after training",
+       "Before: rehydrate first (>= 500 ml with sodium)",
+       "get out if you feel dizzy or faint, and stand up slowly"
+      ],
+      "lifting": null,
+      "modules": [],
+      "steps": [],
+      "rules": [
+       "REC-001",
+       "REC-003"
       ]
      }
     ],
@@ -5173,24 +5734,27 @@
      "RDY-001",
      "RDY-002",
      "MOB-001",
+     "MOB-006",
      "STR-001",
      "STR-003",
      "SKL-001",
+     "MOB-003",
      "HEAD-001",
      "HEAD-005",
-     "REC-001",
      "SKL-003",
      "HEAD-004",
+     "REC-001",
+     "REC-003",
      "NUT-012",
      "NUT-002",
      "NUT-001",
      "NUT-011",
-     "MED-002",
-     "TEST-002",
      "TEST-001",
      "MED-001",
      "SLP-008",
+     "TEST-002",
      "BC-004",
+     "BC-001",
      "SKL-004",
      "SKL-010"
     ]
@@ -5247,8 +5811,8 @@
       },
       {
        "type": "sets",
-       "id": "med_ball_scoop_toss",
-       "label": "med-ball scoop toss",
+       "id": "broad_jump",
+       "label": "broad jump",
        "role": "accessory",
        "sets": [
         3,
@@ -5346,8 +5910,8 @@
       },
       {
        "type": "sets",
-       "id": "rotational_med_ball_throw",
-       "label": "rotational med-ball throw",
+       "id": "landmine_punch",
+       "label": "corner landmine punch (empty bar, turn your hips and drive it as fast as you can; pad the wall and floor)",
        "role": "accessory",
        "sets": [
         3,
@@ -5855,6 +6419,164 @@
       ]
      },
      {
+      "key": "before_class_1030",
+      "kind": "mobility",
+      "name": "Warm-up before class",
+      "start": "10:25",
+      "end": "10:30",
+      "minutes": [
+       5,
+       5
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [],
+      "lifting": null,
+      "modules": [
+       "warm_up"
+      ],
+      "steps": [
+       {
+        "key": "warm_up.pulse",
+        "module": "warm_up",
+        "name": "Easy footwork",
+        "how": "Bounce, shuffle and circle in your stance, both ways, building up until you're breathing deeper but can still talk.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         90,
+         90
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 90,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.hip_cars",
+        "module": "warm_up",
+        "name": "hip CARs",
+        "how": "Standing tall, one hand on the wall. Lift the knee and draw the biggest slow circle the hip allows (out, back and around), then reverse it; the rest of you stays still.",
+        "exercise": "hip_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.shoulder_cars",
+        "module": "warm_up",
+        "name": "shoulder CARs",
+        "how": "Fist clenched, arm straight. Draw the biggest slow circle the shoulder allows, forward and then back; ribs down, trunk still.",
+        "exercise": "shoulder_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 40,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.neck_cars",
+        "module": "warm_up",
+        "name": "neck CARs",
+        "how": "Slow circles through the range that's comfortable: chin to chest, ear to shoulder, eyes up, other ear. Each way in turn, never forced.",
+        "exercise": "neck_cars",
+        "sets": 1,
+        "reps": 2,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 25,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "warm_up.level_change",
+        "module": "warm_up",
+        "name": "level changes",
+        "how": "From your stance, drop your level by bending the knees, not the waist, head up and hands up, then come back up to your stance. Small and quick, in place.",
+        "exercise": "level_change",
+        "sets": 1,
+        "reps": 10,
+        "seconds": null,
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       }
+      ],
+      "rules": [
+       "MOB-006"
+      ]
+     },
+     {
       "key": "class_1030",
       "kind": "classes",
       "name": "Nogi Jiu-Jitsu - All Levels (Daniel Saunders)",
@@ -5882,6 +6604,120 @@
       "rules": [
        "SKL-001",
        "LOAD-005"
+      ]
+     },
+     {
+      "key": "before_class_1200",
+      "kind": "mobility",
+      "name": "Transition into striking",
+      "start": "12:20",
+      "end": "12:23",
+      "minutes": [
+       3,
+       3
+      ],
+      "where": "beta",
+      "where_name": "beta",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "as you get there, before you join in; it's inside the class's time"
+      ],
+      "lifting": null,
+      "modules": [
+       "transition"
+      ],
+      "steps": [
+       {
+        "key": "transition.stance_reset",
+        "module": "transition",
+        "name": "Footwork and the jab",
+        "how": "Stand tall out of your grappling stance. Step in and out behind a loose jab and pivot off the lead foot, hands back to your chin every time.",
+        "exercise": null,
+        "sets": 1,
+        "reps": null,
+        "seconds": [
+         45,
+         45
+        ],
+        "sides": [],
+        "switch_s": null,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 45,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "transition.wall_roundhouse",
+        "module": "transition",
+        "name": "slow-motion roundhouse at the wall",
+        "how": "A hand on the wall, kick in slow motion: pivot on the ball of the standing foot, turn the hip all the way over so the kicking knee points down, extend, then come back the same way. Full turnover on every rep (MOB-003).",
+        "exercise": "wall_roundhouse",
+        "sets": 1,
+        "reps": 3,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": null,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 50,
+        "notes": [],
+        "rules": [
+         "MOB-003",
+         "MOB-006"
+        ]
+       },
+       {
+        "key": "transition.building_kicks",
+        "module": "transition",
+        "name": "Kicks that build up",
+        "how": "Roundhouses in the air or on a bag, the first ones slow and low, each a little faster, the last at an easy class pace. Turn the hip all the way over.",
+        "exercise": null,
+        "sets": 1,
+        "reps": 5,
+        "seconds": null,
+        "sides": [
+         "left",
+         "right"
+        ],
+        "switch_s": 5,
+        "rest_s": null,
+        "effort_pct": null,
+        "rpe_max": 6.0,
+        "prompts": [],
+        "tool": null,
+        "hr_bpm": null,
+        "pace": null,
+        "about_s": 60,
+        "notes": [],
+        "rules": [
+         "MOB-006"
+        ]
+       }
+      ],
+      "rules": [
+       "MOB-006",
+       "MOB-003"
       ]
      },
      {
@@ -5921,34 +6757,6 @@
       ]
      },
      {
-      "key": "sauna",
-      "kind": "sauna",
-      "name": "Sauna at the YMCA",
-      "start": "13:00",
-      "end": "13:20",
-      "minutes": [
-       15,
-       20
-      ],
-      "where": "ymca",
-      "where_name": "ymca",
-      "core": true,
-      "counts": false,
-      "optional": false,
-      "sparring": false,
-      "coach": null,
-      "caps": [],
-      "notes": [
-       "Before: rehydrate first (>= 500 ml with sodium)"
-      ],
-      "lifting": null,
-      "modules": [],
-      "steps": [],
-      "rules": [
-       "REC-001"
-      ]
-     },
-     {
       "key": "MOB-002",
       "kind": "mobility",
       "name": "Dim lights, then end-range mobility with the roundhouse hip-turnover drills",
@@ -5974,6 +6782,38 @@
        "MOB-002",
        "MOB-003",
        "SLP-006"
+      ]
+     },
+     {
+      "key": "sauna",
+      "kind": "sauna",
+      "name": "Hot bath at home",
+      "start": null,
+      "end": null,
+      "minutes": [
+       20,
+       30
+      ],
+      "where": "home",
+      "where_name": "home",
+      "core": true,
+      "counts": false,
+      "optional": false,
+      "sparring": false,
+      "coach": null,
+      "caps": [],
+      "notes": [
+       "once you're home",
+       "40 C (104 F) water to the neck/shoulders, after training",
+       "Before: rehydrate first (>= 500 ml with sodium)",
+       "get out if you feel dizzy or faint, and stand up slowly"
+      ],
+      "lifting": null,
+      "modules": [],
+      "steps": [],
+      "rules": [
+       "REC-001",
+       "REC-003"
       ]
      }
     ],
@@ -6133,13 +6973,15 @@
      "COND-002",
      "COND-006",
      "COND-007",
+     "MOB-006",
      "SKL-001",
+     "MOB-003",
      "HEAD-002",
      "HEAD-001",
-     "REC-001",
      "MOB-002",
-     "MOB-003",
      "SLP-006",
+     "REC-001",
+     "REC-003",
      "NUT-012",
      "NUT-002",
      "NUT-001",
@@ -8975,6 +9817,34 @@
    ]
   }
  ],
+ "health_checks": [
+  {
+   "key": "sample_visit",
+   "name": "Sample visit",
+   "bookable": true,
+   "last": null,
+   "booked": null,
+   "times": null,
+   "next": "2027-01-27",
+   "overdue": true,
+   "rules": [
+    "TEST-002"
+   ]
+  },
+  {
+   "key": "sample_home_check",
+   "name": "Sample home check",
+   "bookable": false,
+   "last": null,
+   "booked": null,
+   "times": null,
+   "next": "2027-01-27",
+   "overdue": false,
+   "rules": [
+    "TEST-002"
+   ]
+  }
+ ],
  "skill": {
   "problems_per_block": 2,
   "scale": {
@@ -9159,12 +10029,12 @@
   "NUT-012",
   "NUT-002",
   "NUT-001",
-  "MED-002",
-  "TEST-002",
   "TEST-001",
   "MED-001",
   "SLP-008",
+  "TEST-002",
   "BC-004",
+  "BC-001",
   "TEST-006",
   "SKL-004",
   "SKL-010",
@@ -9194,9 +10064,11 @@
   "RDY-004",
   "RDY-005",
   "SLP-004",
+  "MOB-006",
   "SKL-001",
   "HEAD-001",
   "REC-001",
+  "REC-003",
   "HEAD-002",
   "STR-010",
   "SKL-011"

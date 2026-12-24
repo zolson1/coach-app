@@ -23,6 +23,11 @@ export function fmtDate(iso) {
   return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
 
+// A date that may be in another year: the year shows when it isn't today's.
+export function fmtDay(iso, today) {
+  return iso.slice(0, 4) === today.slice(0, 4) ? fmtDate(iso) : `${fmtDate(iso)}, ${iso.slice(0, 4)}`;
+}
+
 export function fmtClock(s) {
   const neg = s < 0;
   s = Math.abs(Math.round(s));
@@ -416,6 +421,65 @@ export function lastShift(today, duty = [], prompt = null) {
 export function promptAnswered(prompt, date, batches = []) {
   const want = prompt.kind === "shift_checkin" ? ["shift_date", prompt.shift_date] : ["date", date];
   return batches.some((b) => (b.ops || []).some((o) => o.op === prompt.kind && o[want[0]] === want[1]));
+}
+
+// ------------------------------------------------------------------ health checks (TEST-002)
+// plan.health_checks with what you've sent since on top (coach-v2 applies the ops in the same order). A check you've
+// changed is ``pending`` until a plan lists its batch. A plan from before the list has none.
+export function healthList(plan, batches = []) {
+  const ops = batches.flatMap((b) => b.ops || []);
+  return (plan?.health_checks || []).map((h) => {
+    const out = { ...h, today: plan.date, pending: null };
+    for (const o of ops) {
+      if (o.op === "dexa" && h.key === "dexa") {
+        Object.assign(out, { pending: "done", last: later(out.last, o.date) });
+        continue;
+      }
+      if (o.op !== "health_check" || o.check !== h.key) continue;
+      out.pending = o.status;
+      if (o.status === "booked") Object.assign(out, { booked: o.date, times: o.times || null });
+      if (o.status === "cancelled" && out.booked === o.date) Object.assign(out, { booked: null, times: null });
+      if (o.status === "done") out.last = later(out.last, o.date);
+      if (o.status === "not_done" && out.last === o.date) out.last = null;   // the coach knows the one before it
+    }
+    if (out.booked && out.last && out.last >= out.booked) Object.assign(out, { booked: null, times: null });
+    return out;
+  });
+}
+
+const later = (a, b) => (a && a > b ? a : b);
+
+// A check's name without its detail ("Blood work: the panel (…)" is "Blood work"), for a small button.
+export const healthShort = (name) => name.split(/[:(]/)[0].trim();
+
+// Where a check stands, in a line.
+export function healthStatus(h) {
+  const day = (iso) => fmtDay(iso, h.today);
+  if (h.pending === "cancelled") return "Sent ✓ Appointment cancelled";
+  if (h.pending === "not_done") return "Sent ✓ Date removed";
+  if (h.pending === "done") return `Sent ✓ Done ${day(h.last)}`;
+  const booked = h.booked ? `Booked ${day(h.booked)}${h.times ? `, ${h.times[0]}–${h.times[1]}` : ""}` : "";
+  if (h.pending === "booked" && booked) return `Sent ✓ ${booked}`;
+  if (booked) return booked;
+  const last = h.last ? `last ${day(h.last)}` : "none on record";
+  if (h.overdue) return `Overdue · ${last}`;
+  return h.next ? `Next around ${day(h.next)} · ${last}` : `Nothing due in the next year · ${last}`;
+}
+
+// The op for a check marked booked or done. Appointments are today or later, done dates today or earlier.
+export function healthOp(h, values, today) {
+  const { status, date } = values;
+  const op = { op: "health_check", check: h.key, status, date };
+  const problems = [];
+  if (!isDate(date || "")) problems.push("Pick the date");
+  else if (status === "booked" && date < today) problems.push("That day has passed: mark it done instead");
+  else if (status === "done" && date > today) problems.push("That day is still to come: mark it booked instead");
+  if (status === "booked" && (values.from || values.to)) {
+    if (!values.from || !values.to) problems.push("Give both times, or neither");
+    else if (values.from >= values.to) problems.push("It has to end after it starts");
+    else op.times = [values.from, values.to];
+  }
+  return { op, problems };
 }
 
 export function opBatch(ops, now = new Date(), rand = Math.random) {

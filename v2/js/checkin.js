@@ -3,6 +3,7 @@
 // on a card, and nothing is sent as a check-in until you confirm it (docs/v1-audit.md §7).
 import { S, A, esc, rules, today, L, render, flash, openSheet, closeSheet, sendOps, ask, requests, dropRequest,
   pollRequests, sent, store } from "./core.js";
+import { healthCard } from "./health.js";
 
 const formFor = (op) => S.plan?.checkins?.find((f) => f.op === op) || null;
 
@@ -165,6 +166,7 @@ export function viewCheckin() {
       ${sent().length ? `<p class="small muted">${sent().length} sent; your plan updates once the coach reads ${sent().length > 1 ? "them" : "it"}, usually within a few minutes.</p>` : ""}
     </section>
     ${headButtons(day?.record, t)}
+    ${healthCard()}
     <section class="card"><h2>Tell the coach</h2>
       <p class="small muted">Write it the way you'd say it ("8 calls, 20 min CPR, slept maybe 3 h"). The coach turns it into check-ins for you to confirm; nothing changes until you do.</p>
       <textarea class="note" id="free-text" data-in="free-text" rows="3" placeholder="What happened?">${esc(S.freeText)}</textarea>

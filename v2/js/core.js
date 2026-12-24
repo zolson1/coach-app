@@ -48,6 +48,7 @@ export const S = {
   sheet: null,             // the bottom sheet: { html } or null
   flash: null,
   syncMsg: null,
+  healthOpen: false,       // the Check in tab's list of health checks
   weekDate: null,          // the day the Week tab has open
   freeText: store.get("freeText") || "",   // "Tell the coach", kept while you're away from the tab or the app
 };

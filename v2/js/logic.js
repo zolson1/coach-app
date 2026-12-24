@@ -78,6 +78,14 @@ export function rng(pair, unit = "") {
   return `${n(lo)}${lo === hi ? "" : `–${n(hi)}`}${unit}`;
 }
 
+// ------------------------------------------------------------------ the Food tab
+// Tick or untick one line of a prep (its shopping, its steps), keeping only the preps the plan still shows.
+export function tick(ticks, date, key, dates) {
+  const mine = ticks[date] || [];
+  const next = { ...ticks, [date]: mine.includes(key) ? mine.filter((k) => k !== key) : [...mine, key] };
+  return Object.fromEntries(Object.entries(next).filter(([d]) => d === date || dates.includes(d)));
+}
+
 // ------------------------------------------------------------------ plates
 // Plates per side for a bar load, greedy from the heaviest plate on hand (plan.runner.plates_lb).
 export function plates(total, bar, available) {

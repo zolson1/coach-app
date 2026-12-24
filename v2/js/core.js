@@ -49,6 +49,7 @@ export const S = {
   flash: null,
   syncMsg: null,
   healthOpen: false,       // the Check in tab's list of health checks
+  foodOpen: new Set(),     // the Food tab's open sections
   weekDate: null,          // the day the Week tab has open
   freeText: store.get("freeText") || "",   // "Tell the coach", kept while you're away from the tab or the app
 };

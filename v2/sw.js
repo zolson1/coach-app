@@ -1,10 +1,10 @@
 // The v2 app's own worker (scope: v2/). App-shell cache so it opens with no signal (the station, a basement
 // gym); GitHub API calls always go to the network (the plan's offline copy lives in localStorage). It also
 // rings when a rest ends with the app in the background.
-const CACHE = "coach2-v7";
+const CACHE = "coach2-v8";
 const SHELL = ["./", "index.html", "app.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "js/app.js", "js/core.js", "js/logic.js", "js/store.js", "js/gh.js", "js/timer.js", "js/today.js", "js/checkin.js", "js/skill.js", "js/train.js",
-  "js/guide.js", "js/health.js"];
+  "js/guide.js", "js/health.js", "js/food.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

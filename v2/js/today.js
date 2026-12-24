@@ -4,6 +4,7 @@ import { S, A, esc, rules, today, L, render, requests, sent, finished } from "./
 import { skillCard, logButton } from "./skill.js";
 import { isGuided } from "./guide.js";
 import { healthButtons } from "./health.js";
+import { mealItem, prepLine, foodLink } from "./food.js";
 
 const STATE_CLASS = { green: "ok", amber: "warn", red: "bad" };
 
@@ -81,7 +82,7 @@ function list(items, fn) {
 function food(f) {
   if (!f) return "";
   const t = f.targets;
-  const meals = f.meals.map((m) => `<li><b>${esc(m.slot.replaceAll("_", " "))}</b>: ${m.items.map((i) => esc(i.name)).join(" + ")}
+  const meals = f.meals.map((m) => `<li><b>${esc(m.slot.replaceAll("_", " "))}</b>: ${m.items.map(mealItem).join(" + ")}
     <span class="muted small">${m.macros.kcal} kcal · ${m.macros.p} g P</span></li>`).join("");
   const st = f.station;
   return `<section class="card">
@@ -89,7 +90,7 @@ function food(f) {
     <p class="big-num">${t.kcal.toLocaleString("en-US")} kcal <span class="muted">· P ${t.p} · C ${t.c} · F ${t.f} g</span></p>
     ${f.kcal_range[0] !== f.kcal_range[1] ? `<p class="small muted">${L.rng(f.kcal_range)} kcal with the changes below</p>` : ""}
     ${list(f.adjustments, (a) => `<li>${esc(a.what)}: ${signed(a.kcal)} kcal${rules(a.rules)}</li>`)}
-    ${f.prep_today ? `<p class="flash">Meal prep ${L.rng(f.prep_today.window)}: prep ${esc(f.prep_today.prep)} (${f.prep_today.mains.map(esc).join(" + ")}, breakfast ${esc(f.prep_today.breakfast)})</p>` : ""}
+    ${f.prep_today ? prepLine(f.prep_today) : ""}
     ${meals ? `<ul class="plain">${meals}</ul>` : ""}
     ${f.totals ? `<p class="small muted">Adds up to ${f.totals.kcal.toLocaleString("en-US")} kcal · P ${f.totals.p} · C ${f.totals.c} · F ${f.totals.f} g${f.fit ? ` · fiber ${f.fit.fiber_g} g` : ""}</p>` : ""}
     ${st ? `<details><summary>At the station</summary><ul class="plain small">
@@ -100,6 +101,7 @@ function food(f) {
     </ul></details>` : ""}
     ${list(f.notes, (n) => `<li class="small">${esc(n)}</li>`)}
     ${list(f.alerts, (n) => `<li class="warn-text">${esc(n)}</li>`)}
+    ${foodLink()}
   </section>`;
 }
 

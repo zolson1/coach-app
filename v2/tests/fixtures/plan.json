@@ -9845,6 +9845,243 @@
    ]
   }
  ],
+ "kitchen": {
+  "preps": [
+   {
+    "prep": "A",
+    "date": "2027-01-24",
+    "window": [
+     "13:30",
+     "16:30"
+    ],
+    "feeds": [
+     "2027-01-25",
+     "2027-02-01"
+    ],
+    "mains": [
+     {
+      "recipe": "M1",
+      "name": "Sample stew",
+      "times": 1.25,
+      "servings": 10,
+      "fridge": 3,
+      "freezer": 7,
+      "storage": "Freezer 2 months."
+     }
+    ],
+    "breakfast": "B1",
+    "breakfast_name": "Sample oats",
+    "shopping": [
+     {
+      "aisle": "produce",
+      "items": [
+       {
+        "food": "sample_greens",
+        "name": "Sample greens",
+        "amount": "2 bunches",
+        "pack": null,
+        "unconfirmed": false
+       }
+      ]
+     },
+     {
+      "aisle": "dry_goods",
+      "items": [
+       {
+        "food": "sample_beans",
+        "name": "Sample beans",
+        "amount": "5 cans",
+        "pack": "1 x 8 cans",
+        "unconfirmed": true
+       }
+      ]
+     }
+    ],
+    "shopping_notes": [
+     "A sample list"
+    ],
+    "steps": [
+     {
+      "time": "13:30",
+      "by": true,
+      "title": "Soak the beans",
+      "recipe": "M1",
+      "ingredients": [
+       {
+        "text": "2 1/2 cups sample beans",
+        "grams": 250
+       }
+      ],
+      "how": [
+       "Cover with water."
+      ],
+      "note": null
+     },
+     {
+      "time": "14:00",
+      "by": false,
+      "title": "Stew",
+      "recipe": "M1",
+      "ingredients": [],
+      "how": [
+       "Simmer 30 min."
+      ],
+      "note": "A sample note"
+     }
+    ],
+    "storing": [
+     "A sample way to store it"
+    ],
+    "days": [
+     {
+      "date": "2027-01-25",
+      "meals": [
+       {
+        "slot": "lunch",
+        "recipe": "M1",
+        "carbs": null,
+        "for_two": false
+       },
+       {
+        "slot": "dinner",
+        "recipe": "M1",
+        "carbs": "1 x sample rice",
+        "for_two": true
+       }
+      ]
+     }
+    ],
+    "notes": [],
+    "rules": [
+     "NUT-012"
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "id": "B1",
+    "name": "Sample oats",
+    "kind": "breakfast",
+    "serving": "1 bowl",
+    "macros": {
+     "kcal": 500,
+     "p": 40,
+     "c": 50,
+     "f": 15
+    },
+    "sizes": [
+     {
+      "serves": 1,
+      "ingredients": [
+       {
+        "text": "1 cups sample beans",
+        "grams": 100
+       },
+       {
+        "text": "sample greens",
+        "grams": 50
+       }
+      ],
+      "method": [
+       "Warm the beans.",
+       "Stir in the greens."
+      ]
+     }
+    ],
+    "note": null,
+    "storage": null,
+    "serve_with": null
+   },
+   {
+    "id": "M1",
+    "name": "Sample stew",
+    "kind": "main",
+    "serving": "1 bowl",
+    "macros": {
+     "kcal": 500,
+     "p": 40,
+     "c": 50,
+     "f": 15
+    },
+    "sizes": [
+     {
+      "serves": 8,
+      "ingredients": [
+       {
+        "text": "8 cups sample beans",
+        "grams": 800
+       },
+       {
+        "text": "sample greens",
+        "grams": 400
+       }
+      ],
+      "method": [
+       "Warm the beans.",
+       "Stir in the greens."
+      ]
+     }
+    ],
+    "note": null,
+    "storage": "Freezer 2 months.",
+    "serve_with": null
+   },
+   {
+    "id": "O1",
+    "name": "Sample bowl",
+    "kind": "one_off",
+    "serving": "1 bowl",
+    "macros": {
+     "kcal": 500,
+     "p": 40,
+     "c": 50,
+     "f": 15
+    },
+    "sizes": [
+     {
+      "serves": 1,
+      "ingredients": [
+       {
+        "text": "1 cups sample beans",
+        "grams": 100
+       },
+       {
+        "text": "sample greens",
+        "grams": 50
+       }
+      ],
+      "method": [
+       "Warm the beans.",
+       "Stir in the greens."
+      ]
+     },
+     {
+      "serves": 2,
+      "ingredients": [
+       {
+        "text": "2 cups sample beans",
+        "grams": 200
+       },
+       {
+        "text": "sample greens",
+        "grams": 100
+       }
+      ],
+      "method": [
+       "Warm the beans.",
+       "Stir in the greens."
+      ]
+     }
+    ],
+    "note": null,
+    "storage": null,
+    "serve_with": null
+   }
+  ],
+  "rules": [
+   "NUT-012"
+  ]
+ },
  "skill": {
   "problems_per_block": 2,
   "scale": {

@@ -202,7 +202,7 @@ body.holding .t-btns .btn { flex: 1; min-height: 64px; }
 
 /* ======================= dashboard ======================= */
 body.tabs { padding-bottom: calc(var(--tabbar) + 28px + env(safe-area-inset-bottom)); }
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(4, 1fr);
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(5, 1fr);
   background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .tabbar:empty { display: none; }
 .tab { display: grid; justify-items: center; gap: 2px; min-height: var(--tabbar); padding: 6px 2px; border: 0; background: transparent;
@@ -287,3 +287,16 @@ details.banner > summary { font-weight: 600; }
 #health-list .session { cursor: pointer; margin-top: 8px; }
 li > .toolrow { margin: 6px 0 4px; }
 .health-all { margin-top: 10px; }
+
+/* ---------- the Food tab: ticks, steps, recipes ---------- */
+.check.tall { grid-template-columns: 40px 1fr; align-items: start; padding: 6px 0; }
+.check.tall > div { padding-top: 6px; min-width: 0; }
+.check.done .prep-step ul, .check.done .prep-step ol, .check.done .prep-step p { display: none; }
+.prep-step { display: grid; gap: 6px; }
+.prep-step p { margin: 0; }
+.recipe-list { display: grid; gap: 8px; margin-top: 10px; }
+.card > details > ul { margin-top: 8px; }
+.card > details { border-top: 1px solid var(--line); padding-top: 10px; }
+.recipe-size { display: grid; gap: 10px; }
+.link.meal { color: inherit; font-size: inherit; padding: 0; text-align: left; }
+[id^="prep-"], [id^="fold-"] { scroll-margin-top: 84px; }

@@ -8,6 +8,7 @@ its own service worker and cache, its own settings.
 |---|---|
 | **Today** | The engine's decision record for today: green, amber or red and why, each sore spot's call (train, swap, block, or a red flag and who to see), what it asks you this morning, a stop after a knock to the head (HEAD-006), the coach's note (when one passed the validator), the sessions with their caps and loads (and each module's steps), what was dropped (not made up), the busy-shift version, food, sleep and caffeine, the load, health checks to do or book (each with a button to mark it booked or done, TEST-002), and a warning when the ring, scale or watch has gone quiet (TEST-006) |
 | **Week** | Today and the six days after it, from the same plan file |
+| **Food** | From `plan.kitchen` (NUT-012): the next meal prep, with its shopping list by aisle and its cooking steps with start times (both tick off, on this phone only), portions, storage and what it feeds; the batch you're eating from; and every recipe, the one-offs for one or for two. In Today's Food card a meal opens its recipe, and a prep day has a button to its list and steps |
 | **Check in** | The morning check-in (with up to 3 sore spots: where, pain 0–10, compared with yesterday, red flags, cleared by a clinician; INJ-001) and the shift check-in (their fields and scales come from the plan, so the rules in coach-v2 decide them), **Report a knock to the head** and what the clinician said (HEAD-006), **Enter a DEXA scan** (BC-004), **Health checks: booked or done** (every check in the plan, with its last date, appointment and next day; mark one booked, with times if you like, or done, or take either back; TEST-002), and **Tell the coach**: free text the coach turns into proposed check-ins, shown on a card. Nothing is sent as a check-in until you confirm it, and a value it couldn't read stays blank for you to fill in |
 | **Skill** | The skill log (SKL-004, SKL-010): the block's two focus problems and each one's trend, today's focus, the leak that keeps coming back, and film notes. **After class: score it** takes a 1–5 score per problem (the words for each score come from the plan) and the one leak that kept coming back; **Film note (M10)** takes what you watched, the errors, the success and the next constraint, on one problem. The Today tab shows today's focus before class and a **Log** button on each class |
 
@@ -48,6 +49,6 @@ Dev: from the repository root, `python3 -m http.server 8765`, then
 in localStorage, and fakes the coach's answer to free text.
 
 Tests: `npm test` (v1's and v2's; `.github/workflows/ci.yml` runs them on every pull request). `tests/fixtures/plan.json` is a plan file the engine wrote, with every personal
-detail replaced (made-up health checks; no food, readings or instructors; made-up training maxes; dates moved), because
+detail replaced (made-up health checks; made-up recipes; no meals, readings or instructors; made-up training maxes; dates moved), because
 this repository is public. Regenerate it from coach-v2 when the plan file changes:
 `python3 tools/brief.py --app-sample ../coach-app/v2/tests/fixtures/plan.json`.

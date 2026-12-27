@@ -58,7 +58,7 @@ function prepCard(p, t) {
   return `<section class="card" id="prep-${esc(p.date)}"><h2>${esc(title)}${rules(p.rules)}</h2>
     <p class="small muted">${past ? "" : `${esc(p.window[0])} to ${esc(p.window[1])} · `}feeds ${esc(L.fmtDate(p.feeds[0]))} to ${esc(L.fmtDate(p.feeds[1]))}</p>
     <ul class="plain">${p.mains.map((m) => `<li><b>${esc(m.name)}</b> <span class="muted small">${m.servings} servings${m.times !== 1 ? `, ${m.times} x the recipe` : ""}</span></li>`).join("")}
-      <li><b>${esc(p.breakfast_name)}</b></li></ul>
+      ${p.breakfast_name ? `<li><b>${esc(p.breakfast_name)}</b></li>` : ""}</ul>
     ${p.notes.map((n) => `<p class="small muted">${esc(n)}</p>`).join("")}
     ${shopping(p)}${steps(p)}${portions(p)}</section>`;
 }
@@ -108,7 +108,7 @@ export function mealItem(i) {
 
 export function prepLine(prep) {
   const name = (id) => esc(card(id)?.name || id);
-  return `<div class="flash">Meal prep ${L.rng(prep.window)}: ${prep.mains.map(name).join(" + ")}, breakfast ${name(prep.breakfast)}
+  return `<div class="flash">Meal prep ${L.rng(prep.window)}: ${prep.mains.map(name).join(" + ")}${prep.breakfast ? `, breakfast ${name(prep.breakfast)}` : ""}
     ${kitchen()?.preps.some((p) => p.date === prep.date) ? `<div class="toolrow left"><button class="btn sm primary" data-a="food-prep" data-d="${esc(prep.date)}">Shopping list and steps</button></div>` : ""}</div>`;
 }
 

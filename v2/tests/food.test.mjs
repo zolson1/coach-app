@@ -52,6 +52,13 @@ test("the day's meals link to recipes the plan has, and a prep to its steps", ()
   assert.match(prepLine({ ...prep, mains: ["M1"] }), /Sample stew, breakfast Sample oats[\s\S]*data-a="food-prep"/);
 });
 
+test("a prep that makes no breakfast batch shows its mains alone", () => {
+  const bare = { ...prep, breakfast: null, breakfast_name: null };
+  S.plan = { ...plan, kitchen: { ...plan.kitchen, preps: [bare] } };
+  assert.ok(!viewFood().includes("<li><b></b></li>"));
+  assert.ok(!prepLine({ ...bare, mains: ["M1"] }).includes("breakfast"));
+});
+
 test("a plan from before the Food tab still draws", () => {
   const { kitchen, ...old } = plan;
   S.plan = old;

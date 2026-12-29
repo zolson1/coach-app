@@ -115,6 +115,7 @@ export function platesText(load, block, runner) {
 export function loadText(load, block) {
   if (load == null) return block.load_mode === "added" ? "BW" : "by feel";
   if (block.load_mode === "added") return load > 0 ? `+${load} lb` : "BW";
+  if (block.load_mode === "each_hand") return `${load} lb each hand`;
   return `${load} lb`;
 }
 
@@ -265,7 +266,7 @@ export function buildLog(run, active, now = new Date()) {
         : null)).filter(Boolean);
       lifts.push({
         lift: b.id, block_id: b.id, tm: b.tm_lb, pct: b.pct_tm ? b.pct_tm[0] / 100 : null, cap: capFor(b, run),
-        load_mode: b.load_mode === "added" ? "added" : "total", bodyweight: b.load_mode === "added" ? b.bodyweight_lb : null,
+        load_mode: b.load_mode, bodyweight: b.load_mode === "added" ? b.bodyweight_lb : null,
         ended_early: s.ended && workSets(s).length < b.sets[1],
         sets: [...warm, ...workSets(s).map((x) => ({ type: "work", load: x.load ?? 0, reps: x.reps ?? 0,
           target_reps: x.target_reps, rpe: x.rpe, slowed: x.slowed || undefined, at: x.at }))],

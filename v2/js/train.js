@@ -110,7 +110,7 @@ function setSheet() {
   const cap = L.capFor(b, r);
   return `<div class="sheet"><h3>${esc(b.label)}, set ${L.workSets(S.active.blocks[draft.i]).length + 1}</h3>
     <div class="steppers">
-      <div class="stepper"><span class="lbl">Load (lb${b.load_mode === "added" ? " added" : ""})</span><button class="btn" data-a="d-load" data-d="-${step}">−</button>
+      <div class="stepper"><span class="lbl">Load (lb${{ added: " added", each_hand: " each hand" }[b.load_mode] || ""})</span><button class="btn" data-a="d-load" data-d="-${step}">−</button>
         <input class="num stepnum" type="number" inputmode="decimal" min="0" step="any" data-in="set-load" value="${esc(draft.load ?? "")}" aria-label="Load in pounds">
         <button class="btn" data-a="d-load" data-d="${step}">+</button></div>
       <div class="stepper"><span class="lbl">Reps${b.per_side ? " a side" : ""}</span><button class="btn" data-a="d-reps" data-d="-1">−</button>

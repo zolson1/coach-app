@@ -339,3 +339,16 @@ test("a one-sided hold is one set once both sides are held, timed by the shorter
   L.logHold(r, a, 1, 60, runner, NOW);
   assert.deepEqual(L.workSets(a.blocks[1]).map((x) => x.seconds), [60]);
 });
+
+test("a dumbbell lift logs what each hand holds (STR-011)", () => {
+  const block = { id: "split_squat", type: "lift", sets: [1, 1], reps: [8, 8], per_side: true, load_mode: "each_hand", load_lb: [25, 25],
+    rpe_cap: 6, bar: null, tm_lb: null, pct_tm: null, rest_s: null, warmups: [] };
+  const r = { ...run, blocks: [block] };
+  const a = L.startSession(r, NOW);
+  assert.equal(L.loadText(a.blocks[0].load, block), "25 lb each hand");
+  assert.equal(L.loadText(null, block), "by feel");
+  L.logWork(r, a, 0, { load: 30, reps: 8, rpe: 6 }, runner, NOW);
+  const [lift] = L.buildLog(r, a, NOW).lifts;
+  assert.equal(lift.load_mode, "each_hand");
+  assert.deepEqual([lift.sets[0].load, lift.sets[0].reps, lift.sets[0].rpe, lift.tm], [30, 8, 6, null]);
+});

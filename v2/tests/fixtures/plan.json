@@ -335,6 +335,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -372,6 +373,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -403,6 +405,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -438,6 +441,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": true,
          "notes": [],
@@ -464,6 +468,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -493,6 +498,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -1664,6 +1670,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -1696,14 +1703,18 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-011"
          ]
         },
         {
@@ -1728,6 +1739,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -1760,6 +1772,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -1831,10 +1844,7 @@
          ],
          "seconds": null,
          "metres": null,
-         "pct_tm": [
-          72.0,
-          72.0
-         ],
+         "pct_tm": null,
          "load_lb": null,
          "rpe": null,
          "rpe_cap": 6.0,
@@ -1842,16 +1852,18 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": true,
          "to_max": false,
          "power": false,
          "notes": [
-          "pick a load you'd rate RPE 6 at most"
+          "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
          ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-011"
          ]
         },
         {
@@ -1876,6 +1888,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -1910,6 +1923,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -2760,6 +2774,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -2792,14 +2807,18 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-011"
          ]
         },
         {
@@ -2824,6 +2843,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -2856,6 +2876,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -2930,10 +2951,7 @@
          ],
          "seconds": null,
          "metres": null,
-         "pct_tm": [
-          72.0,
-          72.0
-         ],
+         "pct_tm": null,
          "load_lb": null,
          "rpe": null,
          "rpe_cap": 6.0,
@@ -2941,16 +2959,18 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": true,
          "to_max": false,
          "power": false,
          "notes": [
-          "pick a load you'd rate RPE 6 at most"
+          "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
          ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-011"
          ]
         },
         {
@@ -2975,6 +2995,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -3009,6 +3030,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -3726,12 +3748,15 @@
        },
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
+       ],
        "rules": [
         "STR-001",
         "STR-003",
         "OCC-001",
-        "TEST-001"
+        "TEST-001",
+        "STR-011"
        ]
       },
       {
@@ -3855,11 +3880,8 @@
        "per_side": false,
        "to_max": false,
        "load_lb": null,
-       "load_mode": "total",
-       "pct_tm": [
-        72.0,
-        72.0
-       ],
+       "load_mode": "each_hand",
+       "pct_tm": null,
        "tm_lb": null,
        "bodyweight_lb": null,
        "rpe": null,
@@ -3872,13 +3894,14 @@
        "warmups": [],
        "rest_s": 180,
        "notes": [
-        "pick a load you'd rate RPE 6 at most"
+        "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
        ],
        "rules": [
         "STR-001",
         "STR-003",
         "OCC-001",
         "TEST-001",
+        "STR-011",
         "STR-010"
        ]
       },
@@ -5094,6 +5117,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -5125,6 +5149,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -5160,6 +5185,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": true,
          "notes": [],
@@ -5189,6 +5215,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -5434,6 +5461,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -5460,6 +5488,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -5489,6 +5518,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -5516,6 +5546,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": true,
          "power": false,
          "notes": [],
@@ -7120,6 +7151,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -7152,14 +7184,18 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": true,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-011"
          ]
         },
         {
@@ -7184,6 +7220,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -7216,6 +7253,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -7301,6 +7339,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -7333,6 +7372,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -7367,6 +7407,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -8136,6 +8177,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -8168,14 +8210,18 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": true,
          "to_max": false,
          "power": false,
-         "notes": [],
+         "notes": [
+          "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
+         ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-011"
          ]
         },
         {
@@ -8200,6 +8246,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -8232,6 +8279,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -8320,6 +8368,7 @@
          "must_do_sets": 2,
          "cluster_reps_max": 3,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -8352,6 +8401,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": false,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [
@@ -8386,6 +8436,7 @@
          "must_do_sets": null,
          "cluster_reps_max": null,
          "per_side": true,
+         "each_hand": false,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -9073,7 +9124,7 @@
        ]
       },
       {
-       "type": "sets",
+       "type": "lift",
        "id": "split_squat",
        "label": "split squat or rear-foot-elevated split squat",
        "how": "Long stance, feet hip-width apart rather than on one line. Drop straight down until the back knee nearly touches, front heel down and front knee over the toes, then push through the whole front foot. Do all the reps on one leg, then switch. Dumbbells at your sides; raising the back foot on the bench is the harder version.",
@@ -9091,7 +9142,7 @@
        "per_side": true,
        "to_max": false,
        "load_lb": null,
-       "load_mode": "none",
+       "load_mode": "each_hand",
        "pct_tm": null,
        "tm_lb": null,
        "bodyweight_lb": null,
@@ -9104,12 +9155,15 @@
        "bar": null,
        "warmups": [],
        "rest_s": null,
-       "notes": [],
+       "notes": [
+        "no weight logged yet: pick one you'd rate RPE 6 at most and log it"
+       ],
        "rules": [
         "STR-001",
         "STR-003",
         "OCC-001",
-        "TEST-001"
+        "TEST-001",
+        "STR-011"
        ]
       },
       {

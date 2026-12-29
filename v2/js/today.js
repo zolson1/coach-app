@@ -19,7 +19,7 @@ function dose(i) {
   else if (i.metres) t += ` × ${i.metres} m`;
   if (i.to_max) t += i.reps || i.seconds || i.metres ? " to max" : " × max";
   if (i.per_side) t += " a side";
-  if (i.load_lb) t += ` @ ${L.rng(i.load_lb)} lb`;
+  if (i.load_lb) t += ` @ ${L.rng(i.load_lb)} lb${i.each_hand ? " each hand" : ""}`;
   if (i.pct_tm) t += ` (${L.rng(i.pct_tm)}% TM)`;
   const bits = [];
   if (i.rpe != null) bits.push(`RPE ${i.rpe}`);

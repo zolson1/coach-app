@@ -545,7 +545,7 @@ export function pendingBatches(sent, plan) {
 // scores and trend, today's focus). These build the three ops coach.ingest.skill reads, and fold in what you've
 // sent that the coach hasn't read yet, so a class can be logged against problems you set an hour ago.
 
-export const SKILL_OPS = ["skill_focus", "class_log", "film_note"];
+export const SKILL_OPS = ["skill_focus", "class_log", "film_note", "video_log"];
 const ID_MAX = 40; // coach.schema.skill's problem id: lower-case letters, digits and dashes, up to 40 characters
 
 // The skill ops in batches sent but not yet read (pendingBatches), oldest first.
@@ -610,7 +610,8 @@ export function focusOp(form, date, entries, rand = Math.random) {
 }
 
 // After a class (class_log): a score per focus problem on the plan's scale, and the one leak that kept coming back.
-export function classLogOp(form, date, cls, scores, leak) {
+// With the video curriculum in the plan (form.curriculum, SKL-012), also what the class was about: topics and your words.
+export function classLogOp(form, date, cls, scores, leak, about = {}) {
   const out = [];
   const name = clean(cls.name);
   if (!name) out.push("Which class?");
@@ -625,7 +626,12 @@ export function classLogOp(form, date, cls, scores, leak) {
   const l = clean(leak);
   if (l) op.leak = l;
   out.push(...tooLong(form, "The leak", l));
-  if (!Object.keys(op.scores).length && !l) out.push("Score a problem or name a leak");
+  const topics = about.topics || [], worked = clean(about.worked), most = form.curriculum?.topics_max;
+  if (topics.length) op.topics = topics;
+  if (topics.length > most) out.push(`Pick ${most} topics at most`);
+  if (worked) op.worked = worked;
+  out.push(...tooLong(form, "What you worked on", worked));
+  if (!Object.keys(op.scores).length && !l && !topics.length && !worked) out.push("Score a problem, pick a topic or name a leak");
   return { op, problems: out };
 }
 
@@ -645,6 +651,34 @@ export function filmNoteOp(form, date, problem, values) {
   for (const [label, text] of [["What you watched", watched], ["The next constraint", next], ...errors.map((e) => ["An error", e]),
     ...successes.map((s) => ["A success", s])]) out.push(...tooLong(form, label, text));
   return { op, problems: out };
+}
+
+// ------------------------------------------------------------------ the video curriculum (SKL-012)
+// The day's clips come in the record (record.skill.watch), the lessons and topics in plan.skill.curriculum. `did` is
+// watched, skipped, undone (takes the day's log back) or how a recall went: lost, partly, got.
+export const RECALLS = ["lost", "partly", "got"];
+
+export function videoOp(date, clip, did) {
+  return RECALLS.includes(did) ? { op: "video_log", date, clip, did: "recalled", recall: did } : { op: "video_log", date, clip, did };
+}
+
+// What you've logged for each clip on `date`: what the coach has read, then what this phone has sent since.
+export function videosDone(watch, date, pending = []) {
+  const done = Object.fromEntries(watch?.done || []);
+  for (const o of pending) {
+    if (o.op !== "video_log" || o.date !== date) continue;
+    if (o.did === "undone") delete done[o.clip];
+    else done[o.clip] = o.recall || o.did;
+  }
+  return done;
+}
+
+// How far along one lesson is: "2 of 5 watched, 1 learned".
+export function lessonText(lesson, done = {}) {
+  const state = (c) => (done[c.id] === "skipped" ? "skipped" : done[c.id] && c.state === "new" ? "learning" : c.state);
+  const count = (s) => lesson.clips.filter((c) => state(c) === s).length;
+  const learned = count("learned"), seen = count("learning") + learned, skipped = count("skipped");
+  return [`${seen} of ${lesson.clips.length} watched`, learned ? `${learned} learned` : "", skipped ? `${skipped} skipped` : ""].filter(Boolean).join(", ");
 }
 
 // A focus problem's block in words: "average 2.8 (4 logged) · up, 2 → 3.5". Every number is the record's.

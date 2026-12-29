@@ -1,7 +1,7 @@
 // Today and the week: the decision record laid out. Every number shown is a field of the record in the plan
 // file; nothing here decides or computes a coaching number.
 import { S, A, esc, rules, today, L, render, requests, sent, finished } from "./core.js";
-import { skillCard, logButton } from "./skill.js";
+import { skillCard, logButton, watchCard } from "./skill.js";
 import { isGuided } from "./guide.js";
 import { healthButtons } from "./health.js";
 import { mealItem, prepLine, foodLink } from "./food.js";
@@ -204,6 +204,7 @@ export function dayView(day, { isToday }) {
       ${r.sessions.length ? r.sessions.map((s) => sessionCard(s, day, isToday)).join("") : `<p class="muted">Nothing planned.</p>`}
     </section>
     ${skillCard(r, isToday)}
+    ${watchCard(r, isToday)}
     ${busy}${dropped}
     ${food(r.nutrition)}
     ${sleep(r)}

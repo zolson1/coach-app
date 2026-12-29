@@ -115,6 +115,7 @@ export function platesText(load, block, runner) {
 export function loadText(load, block) {
   if (load == null) return block.load_mode === "added" ? "BW" : "by feel";
   if (block.load_mode === "added") return load > 0 ? `+${load} lb` : "BW";
+  if (block.load_mode === "each_hand") return `${load} lb each hand`;
   return `${load} lb`;
 }
 
@@ -238,6 +239,21 @@ export function logWork(run, active, i, entry, runner, now = new Date()) {
   return res;
 }
 
+// Log a hold. A one-sided one (per_side) is a set once both sides are held: the first side waits in `half`, and the
+// set's time is the shorter of the two.
+export function logHold(run, active, i, seconds, runner, now = new Date()) {
+  const s = active.blocks[i];
+  if (run.blocks[i].per_side && s.half == null) { s.half = seconds; return; }
+  const held = s.half == null ? seconds : Math.min(s.half, seconds);
+  s.half = null;
+  logWork(run, active, i, { seconds: held }, runner, now);
+}
+
+// An exercise's form cues (STR-002 how), from the day's run: the decision record doesn't repeat them.
+export function howOf(run, exercise) {
+  return run?.blocks.find((b) => b.id === exercise)?.how || null;
+}
+
 // The session log coach-v2 reads (coach.ingest.checkin.session_log, schema v 1), with v2's exercise keys.
 export function buildLog(run, active, now = new Date()) {
   const lifts = [], holds = [], items = [];
@@ -250,7 +266,7 @@ export function buildLog(run, active, now = new Date()) {
         : null)).filter(Boolean);
       lifts.push({
         lift: b.id, block_id: b.id, tm: b.tm_lb, pct: b.pct_tm ? b.pct_tm[0] / 100 : null, cap: capFor(b, run),
-        load_mode: b.load_mode === "added" ? "added" : "total", bodyweight: b.load_mode === "added" ? b.bodyweight_lb : null,
+        load_mode: b.load_mode, bodyweight: b.load_mode === "added" ? b.bodyweight_lb : null,
         ended_early: s.ended && workSets(s).length < b.sets[1],
         sets: [...warm, ...workSets(s).map((x) => ({ type: "work", load: x.load ?? 0, reps: x.reps ?? 0,
           target_reps: x.target_reps, rpe: x.rpe, slowed: x.slowed || undefined, at: x.at }))],

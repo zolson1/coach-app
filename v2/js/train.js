@@ -40,7 +40,7 @@ function liftRows(b, s, i) {
     const n = work.length + 1;
     const reps = b.reps ? L.rng(b.reps) : "";
     rows.push(`<button class="row current" data-a="log" data-i="${i}"><span class="k">${n}</span>
-      <span class="load">${esc(L.loadText(s.load, b))}</span><span class="reps">× ${esc(reps)}${b.must_do_sets && n <= b.must_do_sets ? " · must-do" : ""}</span>
+      <span class="load">${esc(L.loadText(s.load, b))}</span><span class="reps">× ${esc(reps)}${b.per_side ? " a side" : ""}${b.must_do_sets && n <= b.must_do_sets ? " · must-do" : ""}</span>
       <span class="plates">${esc(s.load == null ? (b.load_mode === "added" ? "" : "pick the load when you log it") : L.platesText(s.load, b, runner()))}</span><span class="chk">Log</span></button>`);
     for (let k = n + 1; k <= b.sets[1]; k++) {
       rows.push(`<div class="row ${k > b.sets[0] ? "skipped-opt" : ""}"><span class="k">${k}</span>
@@ -57,7 +57,7 @@ function simpleRows(b, s, i) {
   if (!L.blockDone(b, s)) {
     const target = b.type === "hold" ? L.rng(b.seconds, " s") : b.reps ? `× ${L.rng(b.reps)}` : b.metres ? `${b.metres} m` : "";
     rows.push(`<button class="row current" data-a="${b.type === "hold" ? "hold" : "tick"}" data-i="${i}"><span class="k">${work.length + 1}</span>
-      <span class="load">${esc(target)}</span><span class="reps">${b.per_side ? "a side" : ""}</span><span class="plates"></span>
+      <span class="load">${esc(target)}</span><span class="reps">${b.per_side ? (b.type === "hold" ? (s.half == null ? "first side" : "second side") : "a side") : ""}</span><span class="plates"></span>
       <span class="chk">${b.type === "hold" ? "Start" : "Done"}</span></button>`);
   }
   return rows.join("");
@@ -68,6 +68,7 @@ function blockCard(b, s, i) {
   const must = b.must_do_sets != null && L.workSets(s).length >= b.must_do_sets;
   return `<section class="card ${i === S.active.idx ? "on" : ""} ${done ? "done" : ""}" id="b${i}">
     <div class="lift-head"><h2>${esc(b.label)}</h2><span class="tm">${esc(prescription(b))}</span></div>
+    ${b.how && !done ? `<p class="how">${esc(b.how)}</p>` : ""}
     ${b.notes.map((n) => `<p class="small muted">${esc(n)}</p>`).join("")}
     ${s.note ? `<p class="adj ${s.ended ? "stop" : ""}">${esc(s.note)}</p>` : ""}
     <div class="rows">
@@ -109,10 +110,10 @@ function setSheet() {
   const cap = L.capFor(b, r);
   return `<div class="sheet"><h3>${esc(b.label)}, set ${L.workSets(S.active.blocks[draft.i]).length + 1}</h3>
     <div class="steppers">
-      <div class="stepper"><span class="lbl">Load (lb${b.load_mode === "added" ? " added" : ""})</span><button class="btn" data-a="d-load" data-d="-${step}">−</button>
+      <div class="stepper"><span class="lbl">Load (lb${{ added: " added", each_hand: " each hand" }[b.load_mode] || ""})</span><button class="btn" data-a="d-load" data-d="-${step}">−</button>
         <input class="num stepnum" type="number" inputmode="decimal" min="0" step="any" data-in="set-load" value="${esc(draft.load ?? "")}" aria-label="Load in pounds">
         <button class="btn" data-a="d-load" data-d="${step}">+</button></div>
-      <div class="stepper"><span class="lbl">Reps</span><button class="btn" data-a="d-reps" data-d="-1">−</button>
+      <div class="stepper"><span class="lbl">Reps${b.per_side ? " a side" : ""}</span><button class="btn" data-a="d-reps" data-d="-1">−</button>
         <b>${draft.reps}</b><button class="btn" data-a="d-reps" data-d="1">+</button></div>
     </div>
     <h4>How hard? (RPE${cap != null ? `, today's cap ${cap}` : ""})</h4>
@@ -178,9 +179,10 @@ Object.assign(A, {
     const i = +d.i, b = run().blocks[i];
     const [target, max] = b.seconds || [0, 0];
     T.unlockAudio();
-    T.start({ kind: "hold", label: b.label, mode: "up", secs: target, max: max > target ? max : null, autoStop: true,
+    const side = b.per_side ? (S.active.blocks[i].half == null ? ", first side" : ", second side") : "";
+    T.start({ kind: "hold", label: `${b.label}${side}`, mode: "up", secs: target, max: max > target ? max : null, autoStop: true,
       calls: (e) => L.holdCall(e, target, max > target ? max : null),
-      onStop: (secs) => { L.logWork(run(), S.active, i, { seconds: Math.round(secs) }, runner()); save(); render(); } });
+      onStop: (secs) => { L.logHold(run(), S.active, i, Math.round(secs), runner()); save(); render(); } });
   },
   "end-lift"(d) {
     const s = S.active.blocks[+d.i];

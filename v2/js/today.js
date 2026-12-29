@@ -19,7 +19,7 @@ function dose(i) {
   else if (i.metres) t += ` × ${i.metres} m`;
   if (i.to_max) t += i.reps || i.seconds || i.metres ? " to max" : " × max";
   if (i.per_side) t += " a side";
-  if (i.load_lb) t += ` @ ${L.rng(i.load_lb)} lb`;
+  if (i.load_lb) t += ` @ ${L.rng(i.load_lb)} lb${i.each_hand ? " each hand" : ""}`;
   if (i.pct_tm) t += ` (${L.rng(i.pct_tm)}% TM)`;
   const bits = [];
   if (i.rpe != null) bits.push(`RPE ${i.rpe}`);
@@ -52,17 +52,22 @@ function runButton(run, active, isToday) {
   return `<button class="btn ${isToday ? "primary" : ""}" data-a="open" data-k="${esc(run.key)}">${active ? "Resume" : "Start"}</button>`;
 }
 
+// The form cues (STR-002 how), folded away until tapped. A plan from before the cues has none.
+function howTo(text) {
+  return text ? `<details class="howto"><summary>How to do it</summary><p>${esc(text)}</p></details>` : "";
+}
+
 function sessionCard(s, day, isToday) {
   const run = L.runFor(day, s.key);
   const active = S.active && run && S.active.key === run.key;
   const tags = [s.where_name, s.coach, s.core ? null : "flex", s.optional ? "optional" : null].filter(Boolean);
   const items = s.lifting ? `<ul class="items">${s.lifting.items.map((i) =>
-    `<li><b>${esc(i.name)}</b> <span class="muted">${esc(dose(i))}</span></li>`).join("")}</ul>` : "";
+    `<li><b>${esc(i.name)}</b> <span class="muted">${esc(dose(i))}</span>${howTo(L.howOf(run, i.exercise))}</li>`).join("")}</ul>` : "";
   const dropped = s.lifting?.dropped?.length ? `<ul class="plain small muted">${s.lifting.dropped.map((d) =>
     `<li>Not today: ${esc(d.what)}: ${esc(d.why)}${rules(d.rules)}</li>`).join("")}</ul>` : "";
   // A session that comes as steps (an on-shift module, the daily mobility): each drill and its dose, and the guided runner.
   const steps = s.steps?.length ? `<ol class="items steps">${s.steps.map((st) =>
-    `<li><b>${esc(st.name)}</b> <span class="muted">${esc(L.stepDose(st))}</span></li>`).join("")}</ol>` : "";
+    `<li><b>${esc(st.name)}</b> <span class="muted">${esc(L.stepDose(st))}</span>${howTo(st.how)}</li>`).join("")}</ol>` : "";
   const button = run ? runButton(run, active, isToday)
     : steps ? guideButton(s, day.record.date, isToday) : logButton(day.record, s, isToday);
   return `<div class="session">

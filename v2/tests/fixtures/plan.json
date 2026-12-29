@@ -1881,7 +1881,10 @@
          "seconds": null,
          "metres": null,
          "pct_tm": null,
-         "load_lb": null,
+         "load_lb": [
+          160.0,
+          160.0
+         ],
          "rpe": null,
          "rpe_cap": 6.0,
          "rir": null,
@@ -1892,13 +1895,15 @@
          "to_max": false,
          "power": false,
          "notes": [
-          "in the rests of the main lift: press, then row"
+          "in the rests of the main lift: press, then row",
+          "about RPE 6, worked out from your training max"
          ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-005"
          ]
         },
         {
@@ -2988,7 +2993,10 @@
          "seconds": null,
          "metres": null,
          "pct_tm": null,
-         "load_lb": null,
+         "load_lb": [
+          160.0,
+          160.0
+         ],
          "rpe": null,
          "rpe_cap": 6.0,
          "rir": null,
@@ -2999,13 +3007,15 @@
          "to_max": false,
          "power": false,
          "notes": [
-          "in the rests of the main lift: press, then row"
+          "in the rests of the main lift: press, then row",
+          "about RPE 6, worked out from your training max"
          ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-005"
          ]
         },
         {
@@ -3923,7 +3933,10 @@
        "metres": null,
        "per_side": false,
        "to_max": false,
-       "load_lb": null,
+       "load_lb": [
+        160.0,
+        160.0
+       ],
        "load_mode": "total",
        "pct_tm": null,
        "tm_lb": 200,
@@ -3939,16 +3952,35 @@
         "lb": 45.0,
         "sleeves": 2
        },
-       "warmups": [],
+       "warmups": [
+        {
+         "reps": 8,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 5,
+         "load_lb": 95.0,
+         "bar": false
+        },
+        {
+         "reps": 1,
+         "load_lb": 135.0,
+         "bar": false
+        }
+       ],
        "rest_s": null,
        "notes": [
-        "in the rests of the main lift: press, then row"
+        "in the rests of the main lift: press, then row",
+        "about RPE 6, worked out from your training max"
        ],
        "rules": [
         "STR-001",
         "STR-003",
         "OCC-001",
-        "TEST-001"
+        "TEST-001",
+        "STR-005",
+        "STR-010"
        ]
       },
       {
@@ -7365,7 +7397,10 @@
          "seconds": null,
          "metres": null,
          "pct_tm": null,
-         "load_lb": null,
+         "load_lb": [
+          170.0,
+          170.0
+         ],
          "rpe": null,
          "rpe_cap": 6.0,
          "rir": null,
@@ -7376,13 +7411,15 @@
          "to_max": false,
          "power": false,
          "notes": [
-          "in the rests of the main lift: press, then row"
+          "in the rests of the main lift: press, then row",
+          "about RPE 6, worked out from your training max"
          ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-005"
          ]
         },
         {
@@ -8394,7 +8431,10 @@
          "seconds": null,
          "metres": null,
          "pct_tm": null,
-         "load_lb": null,
+         "load_lb": [
+          170.0,
+          170.0
+         ],
          "rpe": null,
          "rpe_cap": 6.0,
          "rir": null,
@@ -8405,13 +8445,15 @@
          "to_max": false,
          "power": false,
          "notes": [
-          "in the rests of the main lift: press, then row"
+          "in the rests of the main lift: press, then row",
+          "about RPE 6, worked out from your training max"
          ],
          "rules": [
           "STR-001",
           "STR-003",
           "OCC-001",
-          "TEST-001"
+          "TEST-001",
+          "STR-005"
          ]
         },
         {
@@ -9353,7 +9395,10 @@
        "metres": null,
        "per_side": false,
        "to_max": false,
-       "load_lb": null,
+       "load_lb": [
+        170.0,
+        170.0
+       ],
        "load_mode": "total",
        "pct_tm": null,
        "tm_lb": 200,
@@ -9369,16 +9414,35 @@
         "lb": 45.0,
         "sleeves": 2
        },
-       "warmups": [],
+       "warmups": [
+        {
+         "reps": 5,
+         "load_lb": null,
+         "bar": true
+        },
+        {
+         "reps": 3,
+         "load_lb": 95.0,
+         "bar": false
+        },
+        {
+         "reps": 1,
+         "load_lb": 135.0,
+         "bar": false
+        }
+       ],
        "rest_s": null,
        "notes": [
-        "in the rests of the main lift: press, then row"
+        "in the rests of the main lift: press, then row",
+        "about RPE 6, worked out from your training max"
        ],
        "rules": [
         "STR-001",
         "STR-003",
         "OCC-001",
-        "TEST-001"
+        "TEST-001",
+        "STR-005",
+        "STR-010"
        ]
       },
       {

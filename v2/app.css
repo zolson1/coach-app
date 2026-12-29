@@ -172,7 +172,8 @@ textarea.note { resize: vertical; min-height: 44px; font-size: .9rem; }
 .t-prog b { position: absolute; top: -3px; width: 2px; height: 10px; background: var(--ok); }
 .timerbar.hold.target .t-prog i { background: var(--ok); }
 body.holding .t-prog { width: min(420px, 90vw); height: 8px; }
-.t-btns { display: flex; gap: 6px; }
+.t-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.t-btns .wide { grid-column: 1 / -1; }
 .timerbar.hold.target { border-top-color: var(--ok); }
 .timerbar.hold.target .t-clock { color: var(--ok); }
 .timerbar.hold.max .t-clock { color: var(--warn); }
@@ -181,7 +182,9 @@ body.holding .t-clock { font-size: 6rem; }
 body.holding .t-label { font-size: 1.2rem; color: var(--text); white-space: normal; }
 body.holding .t-next { white-space: normal; }
 body.holding .t-btns { width: min(420px, 100%); }
-body.holding .t-btns .btn { flex: 1; min-height: 64px; }
+body.holding .t-btns { gap: 12px; }
+body.holding .t-btns .btn { min-height: 64px; }
+body.holding .t-btns .big { grid-column: 1 / -1; }
 
 /* ---------- RPE sheet ---------- */
 .overlay { position: fixed; inset: 0; z-index: 30; display: none; background: rgba(0,0,0,.55); align-items: flex-end; }

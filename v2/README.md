@@ -14,7 +14,8 @@ its own service worker and cache, its own settings.
 
 **The session runner** (Start on a lifting session): warm-up ramps, plate math, RPE logging, rests and holds,
 and the in-session rules (STR-010: a set over the RPE cap or a grind lowers the remaining sets; the second
-grind ends the lift; a power lift ends on its first grind; load never goes up in the session). Every number
+grind ends the lift; a power lift ends on its first grind; load never goes up in the session). A timer started too
+early can **Start over**; a hold can also be cancelled, and the last hold or ticked set undone. Every number
 it uses comes from the plan file: the loads and warm-ups in each block, the cuts and rests in `plan.runner`,
 the plates and bar weights from coach-v2's `profile/athlete.yaml`. The app holds no coaching number of its own.
 

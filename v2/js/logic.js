@@ -206,6 +206,19 @@ export function blockDone(block, s) {
   return s.ended || workSets(s).length >= block.sets[1];
 }
 
+// Take back the last set of a hold or a ticked exercise (a timer started too early, a Done tapped by mistake), so
+// it can be done again. A one-sided hold waiting for its second side (`half`) takes back the first side. Not for
+// lifts: their sets have already changed the load (STR-010).
+export function canUndo(block, s) {
+  return block.type !== "lift" && (s.half != null || workSets(s).length > 0);
+}
+export function undoSet(run, active, i) {
+  const s = active.blocks[i];
+  if (!canUndo(run.blocks[i], s)) return;
+  if (s.half != null) s.half = null; else s.sets.pop();
+  s.ended = false;
+}
+
 export function sessionStatus(run, active) {
   const done = run.blocks.every((b, i) => blockDone(b, active.blocks[i]));
   const any = active.blocks.some((s) => s.sets.length);

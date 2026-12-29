@@ -238,6 +238,21 @@ export function logWork(run, active, i, entry, runner, now = new Date()) {
   return res;
 }
 
+// Log a hold. A one-sided one (per_side) is a set once both sides are held: the first side waits in `half`, and the
+// set's time is the shorter of the two.
+export function logHold(run, active, i, seconds, runner, now = new Date()) {
+  const s = active.blocks[i];
+  if (run.blocks[i].per_side && s.half == null) { s.half = seconds; return; }
+  const held = s.half == null ? seconds : Math.min(s.half, seconds);
+  s.half = null;
+  logWork(run, active, i, { seconds: held }, runner, now);
+}
+
+// An exercise's form cues (STR-002 how), from the day's run: the decision record doesn't repeat them.
+export function howOf(run, exercise) {
+  return run?.blocks.find((b) => b.id === exercise)?.how || null;
+}
+
 // The session log coach-v2 reads (coach.ingest.checkin.session_log, schema v 1), with v2's exercise keys.
 export function buildLog(run, active, now = new Date()) {
   const lifts = [], holds = [], items = [];

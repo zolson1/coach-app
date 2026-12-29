@@ -745,6 +745,7 @@
        "type": "lift",
        "id": "safety_squat_bar_squat",
        "label": "safety squat bar squat",
+       "how": "Pad snug on your neck and traps, handles held lightly. The bar tips you forward, so keep your upper back tight and push up into the pad out of the bottom. Brace, sit down between your heels, knees over the toes; don't pull the handles down.",
        "role": "main",
        "sets": [
         2,
@@ -805,6 +806,7 @@
        "type": "lift",
        "id": "overhead_press",
        "label": "standing barbell press",
+       "how": "Grip just outside the shoulders, bar on the front of them, forearms vertical. Squeeze your glutes, brace, and press the bar past your face, moving your head back and then through under it. Finish with the bar over your mid-foot. No leg drive and no leaning back.",
        "role": "main",
        "sets": [
         2,
@@ -870,6 +872,7 @@
        "type": "lift",
        "id": "weighted_pull_up",
        "label": "weighted pull-up",
+       "how": "Weight on the belt, hands just outside the shoulders, start from a full hang. Pull your shoulder blades down first, then drive your elbows to your ribs until your chin clears the bar. Lower all the way, under control. Legs still, no kick.",
        "role": "accessory",
        "sets": [
         3,
@@ -913,6 +916,7 @@
        "type": "lift",
        "id": "hang_power_clean",
        "label": "hang power clean (bumpers)",
+       "how": "Start standing, push your hips back until the bar is just above your knees, shoulders over the bar. Jump: hips, knees and ankles straighten hard with the bar close, then shrug and pull yourself under. Catch it on your shoulders with fast, high elbows in a quarter squat. The arms stay long until you've jumped.",
        "role": "accessory",
        "sets": [
         2,
@@ -971,6 +975,7 @@
        "type": "sets",
        "id": "farmer_carry",
        "label": "farmer carry (heaviest DBs)",
+       "how": "Pick the dumbbells up with a flat back, as in a deadlift. Stand tall with your shoulders down and back, crush the handles, and take short quick steps with your ribs over your hips. Breathe behind the brace. Put them down before your grip opens.",
        "role": "accessory",
        "sets": [
         2,
@@ -1004,6 +1009,7 @@
        "type": "hold",
        "id": "neck_isometrics_4way",
        "label": "4-way neck isometrics at 60-75% effort",
+       "how": "Your hand (or a folded towel) against your head; press into it while the hand resists so nothing moves. Build the pressure up smoothly and ease off the same way; never jerk.",
        "role": "accessory",
        "sets": [
         1,
@@ -1721,7 +1727,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [
@@ -1903,7 +1909,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -2817,7 +2823,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [
@@ -3002,7 +3008,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -3626,6 +3632,7 @@
        "type": "lift",
        "id": "trap_bar_deadlift",
        "label": "hex bar deadlift",
+       "how": "Stand in the middle with the handles in line with your mid-foot. Hips down, chest up, arms long; pull the slack out of the bar until it clicks, brace, then push the floor away. Stand tall without leaning back, and lower it under control.",
        "role": "main",
        "sets": [
         3,
@@ -3687,6 +3694,7 @@
        "type": "lift",
        "id": "romanian_deadlift",
        "label": "Romanian deadlift (RDL)",
+       "how": "Start standing with soft knees that stay at the same bend. Push your hips straight back, the bar sliding down your thighs, back flat. Stop when your hamstrings are tight or your back would start to round (about mid-shin), then drive the hips forward. It's a hip hinge, not a squat.",
        "role": "accessory",
        "sets": [
         3,
@@ -3730,6 +3738,7 @@
        "type": "hold",
        "id": "copenhagen_plank",
        "label": "Copenhagen plank",
+       "how": "Lie on your side, elbow under your shoulder, the inside of your top leg on the bench. Press that leg down into the bench to lift your hips, and hold one straight line from head to feet; the bottom leg hangs or tucks up under the bench. Knee on the bench is the easier version, ankle the harder one: start with the knee. The usual mistake is letting the hips sag. Hold the full time on one side, then switch.",
        "role": "accessory",
        "sets": [
         2,
@@ -3741,7 +3750,7 @@
         25
        ],
        "metres": null,
-       "per_side": false,
+       "per_side": true,
        "to_max": false,
        "load_lb": null,
        "load_mode": "none",
@@ -3769,6 +3778,7 @@
        "type": "sets",
        "id": "tibialis_raise",
        "label": "tibialis raise",
+       "how": "Lean your back and hips on a wall, heels about a foot out from it, legs straight. Pull your toes up towards your shins as high as they go, pause, then lower slowly. You should feel the front of your shins. Feet further out makes it harder.",
        "role": "accessory",
        "sets": [
         2,
@@ -3830,6 +3840,7 @@
        "type": "lift",
        "id": "seated_db_press",
        "label": "seated DB press",
+       "how": "Bench nearly upright, back against it, ribs down. Start with the dumbbells at your ears, elbows a little in front of your body and forearms vertical. Press up until your arms are straight, and lower to ear height. If your low back arches off the bench, it's too heavy.",
        "role": "main",
        "sets": [
         3,
@@ -3875,6 +3886,7 @@
        "type": "lift",
        "id": "pendlay_row",
        "label": "Pendlay row",
+       "how": "Every rep starts from a dead stop on the floor. Torso parallel to the floor, back flat; brace, then pull fast to your lower chest without your torso rising. Let the bar back down to the floor, reset and go again.",
        "role": "accessory",
        "sets": [
         3,
@@ -3920,6 +3932,7 @@
        "type": "sets",
        "id": "cuff_external_rotation",
        "label": "cuff external rotation and YTW (bands)",
+       "how": "Band at elbow height, elbow bent to a right angle and pinned to your side (a folded towel under it helps). Turn your hand outwards slowly, pause, and come back slowly; the elbow doesn't move. Light band: you should feel the back of the shoulder, not the neck. For the YTW version both arms work at once: hinge over and lift your straight arms to a Y, then a T, then bent elbows to a W, thumbs up, no shrugging.",
        "role": "accessory",
        "sets": [
         2,
@@ -3931,7 +3944,7 @@
        ],
        "seconds": null,
        "metres": null,
-       "per_side": false,
+       "per_side": true,
        "to_max": false,
        "load_lb": null,
        "load_mode": "none",
@@ -5775,6 +5788,7 @@
        "type": "sets",
        "id": "countermovement_jump",
        "label": "countermovement jump",
+       "how": "Hands on your hips on every rep so the test compares day to day. Dip quickly to about a quarter squat and jump as high as you can straight up. Land on both feet with soft knees, where you took off. Reset fully; every rep is a best effort.",
        "role": "accessory",
        "sets": [
         1,
@@ -5813,6 +5827,7 @@
        "type": "sets",
        "id": "broad_jump",
        "label": "broad jump",
+       "how": "Feet hip-width. Swing your arms back as you load your hips, then throw them forward and jump as far as you can. Land on both feet with your hips back and your knees in line with your toes, and hold the landing. Step back and reset; if you can't stick it, jump shorter.",
        "role": "accessory",
        "sets": [
         3,
@@ -5849,6 +5864,7 @@
        "type": "lift",
        "id": "hang_power_clean",
        "label": "hang power clean (bumpers)",
+       "how": "Start standing, push your hips back until the bar is just above your knees, shoulders over the bar. Jump: hips, knees and ankles straighten hard with the bar close, then shrug and pull yourself under. Catch it on your shoulders with fast, high elbows in a quarter squat. The arms stay long until you've jumped.",
        "role": "accessory",
        "sets": [
         4,
@@ -5912,6 +5928,7 @@
        "type": "sets",
        "id": "landmine_punch",
        "label": "corner landmine punch (empty bar, turn your hips and drive it as fast as you can; pad the wall and floor)",
+       "how": "Fighting stance, the bar end in your rear hand at the shoulder. Push off the back foot, turn that hip and shoulder through and drive the bar up and out to a straight arm, like a cross. Exhale sharply on each one, and bring it back slowly. It's about speed; stop when it slows. All the reps on one side, then switch.",
        "role": "accessory",
        "sets": [
         3,
@@ -5968,6 +5985,7 @@
        "type": "lift",
        "id": "weighted_pull_up",
        "label": "weighted pull-up",
+       "how": "Weight on the belt, hands just outside the shoulders, start from a full hang. Pull your shoulder blades down first, then drive your elbows to your ribs until your chin clears the bar. Lower all the way, under control. Legs still, no kick.",
        "role": "accessory",
        "sets": [
         3,
@@ -6011,6 +6029,7 @@
        "type": "sets",
        "id": "farmer_carry",
        "label": "farmer carry (heaviest DBs)",
+       "how": "Pick the dumbbells up with a flat back, as in a deadlift. Stand tall with your shoulders down and back, crush the handles, and take short quick steps with your ribs over your hips. Breathe behind the brace. Put them down before your grip opens.",
        "role": "accessory",
        "sets": [
         3,
@@ -6044,6 +6063,7 @@
        "type": "hold",
        "id": "neck_isometrics_4way",
        "label": "4-way neck isometrics at 60-75% effort",
+       "how": "Your hand (or a folded towel) against your head; press into it while the hand resists so nothing moves. Build the pressure up smoothly and ease off the same way; never jerk.",
        "role": "accessory",
        "sets": [
         2,
@@ -6081,6 +6101,7 @@
        "type": "hold",
        "id": "dead_hang",
        "label": "dead hang",
+       "how": "Full grip with your thumbs around the bar, arms straight. Pull your shoulders slightly down from your ears, ribs down, and breathe slowly. No straps: this is the grip work. Step off the bar rather than dropping when your fingers start to open.",
        "role": "accessory",
        "sets": [
         1,
@@ -7130,7 +7151,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -7162,7 +7183,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [
@@ -7345,7 +7366,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -8146,7 +8167,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -8178,7 +8199,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [
@@ -8364,7 +8385,7 @@
          "rir": null,
          "must_do_sets": null,
          "cluster_reps_max": null,
-         "per_side": false,
+         "per_side": true,
          "to_max": false,
          "power": false,
          "notes": [],
@@ -8988,6 +9009,7 @@
        "type": "lift",
        "id": "high_bar_back_squat",
        "label": "back squat (high bar)",
+       "how": "Bar on the top of your traps, whole foot planted. Big breath and brace before each rep, then send knees and hips down together with the knees tracking over the toes. Drive up with the chest and hips rising at the same speed.",
        "role": "main",
        "sets": [
         3,
@@ -9054,6 +9076,7 @@
        "type": "sets",
        "id": "split_squat",
        "label": "split squat or rear-foot-elevated split squat",
+       "how": "Long stance, feet hip-width apart rather than on one line. Drop straight down until the back knee nearly touches, front heel down and front knee over the toes, then push through the whole front foot. Do all the reps on one leg, then switch. Dumbbells at your sides; raising the back foot on the bench is the harder version.",
        "role": "accessory",
        "sets": [
         3,
@@ -9065,7 +9088,7 @@
        ],
        "seconds": null,
        "metres": null,
-       "per_side": false,
+       "per_side": true,
        "to_max": false,
        "load_lb": null,
        "load_mode": "none",
@@ -9093,6 +9116,7 @@
        "type": "hold",
        "id": "copenhagen_plank",
        "label": "Copenhagen plank",
+       "how": "Lie on your side, elbow under your shoulder, the inside of your top leg on the bench. Press that leg down into the bench to lift your hips, and hold one straight line from head to feet; the bottom leg hangs or tucks up under the bench. Knee on the bench is the easier version, ankle the harder one: start with the knee. The usual mistake is letting the hips sag. Hold the full time on one side, then switch.",
        "role": "accessory",
        "sets": [
         2,
@@ -9104,7 +9128,7 @@
         25
        ],
        "metres": null,
-       "per_side": false,
+       "per_side": true,
        "to_max": false,
        "load_lb": null,
        "load_mode": "none",
@@ -9132,6 +9156,7 @@
        "type": "sets",
        "id": "tibialis_raise",
        "label": "tibialis raise",
+       "how": "Lean your back and hips on a wall, heels about a foot out from it, legs straight. Pull your toes up towards your shins as high as they go, pause, then lower slowly. You should feel the front of your shins. Feet further out makes it harder.",
        "role": "accessory",
        "sets": [
         2,
@@ -9193,6 +9218,7 @@
        "type": "lift",
        "id": "bench_press",
        "label": "bench press",
+       "how": "Shoulder blades pulled back and down, feet planted, wrists over the elbows. Lower to the middle of your chest with your elbows about 45 degrees from your sides, touch lightly, then press up and slightly back towards the rack. Your backside stays on the bench.",
        "role": "main",
        "sets": [
         3,
@@ -9259,6 +9285,7 @@
        "type": "lift",
        "id": "barbell_row",
        "label": "barbell row",
+       "how": "Hinge until your torso is close to parallel with the floor, back flat, knees soft. Pull the bar to your lower ribs, leading with the elbows, then lower it under control. Your torso stays still; if you have to swing it, it's too heavy.",
        "role": "accessory",
        "sets": [
         3,
@@ -9304,6 +9331,7 @@
        "type": "sets",
        "id": "cuff_external_rotation",
        "label": "cuff external rotation and YTW (bands)",
+       "how": "Band at elbow height, elbow bent to a right angle and pinned to your side (a folded towel under it helps). Turn your hand outwards slowly, pause, and come back slowly; the elbow doesn't move. Light band: you should feel the back of the shoulder, not the neck. For the YTW version both arms work at once: hinge over and lift your straight arms to a Y, then a T, then bent elbows to a W, thumbs up, no shrugging.",
        "role": "accessory",
        "sets": [
         2,
@@ -9315,7 +9343,7 @@
        ],
        "seconds": null,
        "metres": null,
-       "per_side": false,
+       "per_side": true,
        "to_max": false,
        "load_lb": null,
        "load_mode": "none",

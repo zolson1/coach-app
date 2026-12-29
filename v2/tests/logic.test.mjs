@@ -320,3 +320,22 @@ test("BC-004: a DEXA scan needs both numbers, and takes tenths", () => {
   assert.equal(L.checkinOp(form, { weight_lb: "180.4", body_fat_pct: "" }, "2027-01-04").problems.length, 1);
   assert.equal(L.checkinOp(form, { weight_lb: "-1", body_fat_pct: "20" }, "2027-01-04").problems.length, 1);
 });
+
+test("form cues: every exercise in a run has them, and an older plan without them is fine (STR-002)", () => {
+  for (const d of plan.days) for (const r of d.runs) for (const b of r.blocks) assert.ok(b.how, b.id);
+  assert.equal(L.howOf(run, run.blocks[0].id), run.blocks[0].how);
+  assert.equal(L.howOf({ blocks: [{ id: "x" }] }, "x"), null);
+  assert.equal(L.howOf(null, "x"), null);
+});
+
+test("a one-sided hold is one set once both sides are held, timed by the shorter side (STR-002 per_side)", () => {
+  const block = { id: "copenhagen_plank", type: "hold", sets: [1, 1], reps: null, seconds: [25, 25], per_side: true, load_lb: null, warmups: [] };
+  const r = { ...run, blocks: [block, { ...block, id: "dead_hang", per_side: false }] };
+  const a = L.startSession(r, NOW);
+  L.logHold(r, a, 0, 25, runner, NOW);
+  assert.equal(L.workSets(a.blocks[0]).length, 0);
+  L.logHold(r, a, 0, 21, runner, NOW);
+  assert.deepEqual(L.workSets(a.blocks[0]).map((x) => x.seconds), [21]);
+  L.logHold(r, a, 1, 60, runner, NOW);
+  assert.deepEqual(L.workSets(a.blocks[1]).map((x) => x.seconds), [60]);
+});

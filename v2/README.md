@@ -17,6 +17,8 @@ and the in-session rules (STR-010: a set over the RPE cap or a grind lowers the 
 grind ends the lift; a power lift ends on its first grind; load never goes up in the session). Every number
 it uses comes from the plan file: the loads and warm-ups in each block, the cuts and rests in `plan.runner`,
 the plates and bar weights from coach-v2's `profile/athlete.yaml`. The app holds no coaching number of its own.
+Each exercise shows its form cues (`how`, coach-v2's STR-002) until it's done; on Today they open under **How to do it**.
+A one-sided exercise reads "a side", and a one-sided hold is timed once per side before it counts as a set.
 
 **The guided runner** (Start on an on-shift module, M3–M11 of OCC-006, or the daily mobility, MOB-001): each step's
 drill, how to do it and its dose, from coach-v2's rules (`coach.modules`). It times the timed pieces: a count-up for a

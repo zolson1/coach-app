@@ -306,3 +306,9 @@ li > .toolrow { margin: 6px 0 4px; }
 .recipe-size { display: grid; gap: 10px; }
 .link.meal { color: inherit; font-size: inherit; padding: 0; text-align: left; }
 [id^="prep-"], [id^="fold-"] { scroll-margin-top: 84px; }
+
+/* the video curriculum (SKL-012) */
+.clip { border-top: 1px solid var(--line); padding: 10px 0; }
+.clip:first-child { border-top: 0; padding-top: 0; }
+.clip p { margin: 4px 0; }
+.clip-span { font-size: 1.15rem; font-weight: 700; }

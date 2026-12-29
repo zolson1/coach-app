@@ -690,6 +690,81 @@
      "film_today": false,
      "previous": [],
      "suggested": [],
+     "watch": {
+      "minutes": 15,
+      "on_shift": false,
+      "items": [
+       {
+        "id": "pin-frames-1",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "19:10 to 25:28",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "more": [
+       {
+        "id": "pin-frames-2",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "25:28 to 31:47",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-stance-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Footwork and Stance Fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-punches-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Upper body strikes fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "done": [],
+      "learned": 0,
+      "learning": 0,
+      "total": 240,
+      "rules": [
+       "SKL-012"
+      ]
+     },
      "scale": [
       1,
       5
@@ -732,7 +807,8 @@
      "BC-001",
      "TEST-006",
      "SKL-004",
-     "SKL-010"
+     "SKL-010",
+     "SKL-012"
     ]
    },
    "runs": [
@@ -1521,6 +1597,81 @@
      "film_today": false,
      "previous": [],
      "suggested": [],
+     "watch": {
+      "minutes": 15,
+      "on_shift": false,
+      "items": [
+       {
+        "id": "pin-frames-1",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "19:10 to 25:28",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "more": [
+       {
+        "id": "pin-frames-2",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "25:28 to 31:47",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-stance-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Footwork and Stance Fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-punches-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Upper body strikes fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "done": [],
+      "learned": 0,
+      "learning": 0,
+      "total": 240,
+      "rules": [
+       "SKL-012"
+      ]
+     },
      "scale": [
       1,
       5
@@ -1561,7 +1712,8 @@
      "NUT-011",
      "MED-001",
      "TEST-001",
-     "TEST-002"
+     "TEST-002",
+     "SKL-012"
     ]
    },
    "runs": []
@@ -2605,7 +2757,7 @@
         "effort_pct": null,
         "rpe_max": null,
         "prompts": [
-         "on Getting taken down from the clinch"
+         "on Frames under side control (1 of 3), Danaher, Go Further Faster: Pin Escapes & Turtle Escapes, volume 5, 19:10 to 25:28"
         ],
         "tool": "film",
         "hr_bpm": null,
@@ -2616,7 +2768,7 @@
          "SKL-009",
          "SKL-004",
          "OCC-006",
-         "SKL-010"
+         "SKL-012"
         ]
        },
        {
@@ -2655,7 +2807,8 @@
        "SKL-009",
        "SKL-004",
        "OCC-006",
-       "SKL-010"
+       "SKL-010",
+       "SKL-012"
       ]
      },
      {
@@ -3599,6 +3752,81 @@
      "film_today": true,
      "previous": [],
      "suggested": [],
+     "watch": {
+      "minutes": 10,
+      "on_shift": true,
+      "items": [
+       {
+        "id": "pin-frames-1",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "19:10 to 25:28",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "more": [
+       {
+        "id": "pin-frames-2",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "25:28 to 31:47",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-stance-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Footwork and Stance Fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-punches-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Upper body strikes fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "done": [],
+      "learned": 0,
+      "learning": 0,
+      "total": 240,
+      "rules": [
+       "SKL-012"
+      ]
+     },
      "scale": [
       1,
       5
@@ -3638,6 +3866,7 @@
      "SKL-004",
      "REC-004",
      "SLP-003",
+     "SKL-012",
      "NUT-012",
      "NUT-002",
      "NUT-001",
@@ -3987,7 +4216,7 @@
        "type": "sets",
        "id": "cuff_external_rotation",
        "label": "cuff external rotation and YTW (bands)",
-       "how": "Band at elbow height, elbow bent to a right angle and pinned to your side (a folded towel under it helps). Turn your hand outwards slowly, pause, and come back slowly; the elbow doesn't move. Light band: you should feel the back of the shoulder, not the neck. For the YTW version both arms work at once: hinge over and lift your straight arms to a Y, then a T, then bent elbows to a W, thumbs up, no shrugging.",
+       "how": "Band anchored at elbow height, stand side-on with the working arm farther from it. Elbow bent to a right angle and pinned to your side (a folded towel under it helps). Turn your hand outwards slowly, pause, and come back slowly; the elbow doesn't move. Light band: you should feel the back of the shoulder, not the neck. YTW is an optional swap for it, not extra work, and both arms move at once: hinge over with a flat back, lift straight arms to a Y by your ears (thumbs up), then a T out to the sides, then bend your elbows and pull back to a W. 5 of each letter makes the 15; no shrugging.",
        "role": "accessory",
        "sets": [
         2,
@@ -4631,6 +4860,81 @@
      "film_today": false,
      "previous": [],
      "suggested": [],
+     "watch": {
+      "minutes": 15,
+      "on_shift": false,
+      "items": [
+       {
+        "id": "pin-frames-1",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "19:10 to 25:28",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "more": [
+       {
+        "id": "pin-frames-2",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "25:28 to 31:47",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-stance-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Footwork and Stance Fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-punches-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Upper body strikes fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "done": [],
+      "learned": 0,
+      "learning": 0,
+      "total": 240,
+      "rules": [
+       "SKL-012"
+      ]
+     },
      "scale": [
       1,
       5
@@ -4669,7 +4973,8 @@
      "NUT-001",
      "NUT-011",
      "SKL-004",
-     "SKL-010"
+     "SKL-010",
+     "SKL-012"
     ]
    },
    "runs": []
@@ -5785,6 +6090,81 @@
      "film_today": false,
      "previous": [],
      "suggested": [],
+     "watch": {
+      "minutes": 15,
+      "on_shift": false,
+      "items": [
+       {
+        "id": "pin-frames-1",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "19:10 to 25:28",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "more": [
+       {
+        "id": "pin-frames-2",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "25:28 to 31:47",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-stance-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Footwork and Stance Fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-punches-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Upper body strikes fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "done": [],
+      "learned": 0,
+      "learning": 0,
+      "total": 240,
+      "rules": [
+       "SKL-012"
+      ]
+     },
      "scale": [
       1,
       5
@@ -5832,7 +6212,8 @@
      "BC-004",
      "BC-001",
      "SKL-004",
-     "SKL-010"
+     "SKL-010",
+     "SKL-012"
     ]
    },
    "runs": [
@@ -7029,6 +7410,81 @@
      "film_today": false,
      "previous": [],
      "suggested": [],
+     "watch": {
+      "minutes": 15,
+      "on_shift": false,
+      "items": [
+       {
+        "id": "pin-frames-1",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "19:10 to 25:28",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "more": [
+       {
+        "id": "pin-frames-2",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "25:28 to 31:47",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-stance-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Footwork and Stance Fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-punches-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Upper body strikes fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "done": [],
+      "learned": 0,
+      "learning": 0,
+      "total": 240,
+      "rules": [
+       "SKL-012"
+      ]
+     },
      "scale": [
       1,
       5
@@ -7074,7 +7530,8 @@
      "TEST-001",
      "TEST-002",
      "SKL-004",
-     "SKL-010"
+     "SKL-010",
+     "SKL-012"
     ]
    },
    "runs": []
@@ -8040,7 +8497,7 @@
         "effort_pct": null,
         "rpe_max": null,
         "prompts": [
-         "on Getting taken down from the clinch"
+         "on Frames under side control (1 of 3), Danaher, Go Further Faster: Pin Escapes & Turtle Escapes, volume 5, 19:10 to 25:28"
         ],
         "tool": "film",
         "hr_bpm": null,
@@ -8051,7 +8508,7 @@
          "SKL-009",
          "SKL-004",
          "OCC-006",
-         "SKL-010"
+         "SKL-012"
         ]
        },
        {
@@ -8090,7 +8547,8 @@
        "SKL-009",
        "SKL-004",
        "OCC-006",
-       "SKL-010"
+       "SKL-010",
+       "SKL-012"
       ]
      },
      {
@@ -9037,6 +9495,81 @@
      "film_today": true,
      "previous": [],
      "suggested": [],
+     "watch": {
+      "minutes": 10,
+      "on_shift": true,
+      "items": [
+       {
+        "id": "pin-frames-1",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "19:10 to 25:28",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "more": [
+       {
+        "id": "pin-frames-2",
+        "name": "Sample lesson",
+        "track": "grappling",
+        "where": "Sample course, volume 1",
+        "span": "25:28 to 31:47",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 7,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-stance-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Footwork and Stance Fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       },
+       {
+        "id": "mt-punches-1",
+        "name": "Sample lesson",
+        "track": "striking",
+        "where": "Sample course, volume 1",
+        "span": "chapter: Upper body strikes fundamentals",
+        "chapters": [
+         "Sample chapter"
+        ],
+        "minutes": 9,
+        "kind": "new",
+        "why": "a sample reason",
+        "recall": "A sample question?",
+        "try_in_class": "A sample thing to try."
+       }
+      ],
+      "done": [],
+      "learned": 0,
+      "learning": 0,
+      "total": 240,
+      "rules": [
+       "SKL-012"
+      ]
+     },
      "scale": [
       1,
       5
@@ -9076,6 +9609,7 @@
      "SKL-004",
      "REC-004",
      "SLP-003",
+     "SKL-012",
      "NUT-012",
      "NUT-002",
      "NUT-001",
@@ -9449,7 +9983,7 @@
        "type": "sets",
        "id": "cuff_external_rotation",
        "label": "cuff external rotation and YTW (bands)",
-       "how": "Band at elbow height, elbow bent to a right angle and pinned to your side (a folded towel under it helps). Turn your hand outwards slowly, pause, and come back slowly; the elbow doesn't move. Light band: you should feel the back of the shoulder, not the neck. For the YTW version both arms work at once: hinge over and lift your straight arms to a Y, then a T, then bent elbows to a W, thumbs up, no shrugging.",
+       "how": "Band anchored at elbow height, stand side-on with the working arm farther from it. Elbow bent to a right angle and pinned to your side (a folded towel under it helps). Turn your hand outwards slowly, pause, and come back slowly; the elbow doesn't move. Light band: you should feel the back of the shoulder, not the neck. YTW is an optional swap for it, not extra work, and both arms move at once: hinge over with a flat back, lift straight arms to a Y by your ears (thumbs up), then a T out to the sides, then bend your elbows and pull back to a W. 5 of each letter makes the 15; no shrugging.",
        "role": "accessory",
        "sets": [
         2,
@@ -10257,6 +10791,10 @@
       "name": "Get up from the bottom"
      },
      {
+      "id": "path-hold-top",
+      "name": "Hold side control and mount"
+     },
+     {
       "id": "path-stop-shot",
       "name": "Stop the takedown: stance, hand fight, sprawl"
      },
@@ -10267,10 +10805,6 @@
      {
       "id": "path-half-guard-pass",
       "name": "Pass half guard into a pin"
-     },
-     {
-      "id": "path-hold-top",
-      "name": "Hold side control and mount"
      },
      {
       "id": "path-back-escape",
@@ -10336,10 +10870,217 @@
     ]
    }
   ],
+  "curriculum": {
+   "topics": [
+    {
+     "key": "mount_escape",
+     "name": "Escaping mount",
+     "track": "grappling"
+    },
+    {
+     "key": "side_escape",
+     "name": "Escaping side control",
+     "track": "grappling"
+    },
+    {
+     "key": "other_pin_escape",
+     "name": "Escaping knee on belly or north-south",
+     "track": "grappling"
+    },
+    {
+     "key": "back_escape",
+     "name": "Escaping the back",
+     "track": "grappling"
+    },
+    {
+     "key": "turtle_bottom",
+     "name": "Turtle (bottom)",
+     "track": "grappling"
+    },
+    {
+     "key": "half_guard_bottom",
+     "name": "Half guard (bottom)",
+     "track": "grappling"
+    },
+    {
+     "key": "closed_guard_bottom",
+     "name": "Closed guard (bottom)",
+     "track": "grappling"
+    },
+    {
+     "key": "open_guard_bottom",
+     "name": "Open or butterfly guard (bottom)",
+     "track": "grappling"
+    },
+    {
+     "key": "guard_retention",
+     "name": "Keeping your guard",
+     "track": "grappling"
+    },
+    {
+     "key": "open_closed_guard",
+     "name": "Opening closed guard (top)",
+     "track": "grappling"
+    },
+    {
+     "key": "guard_passing",
+     "name": "Passing open guard",
+     "track": "grappling"
+    },
+    {
+     "key": "half_guard_top",
+     "name": "Passing half guard",
+     "track": "grappling"
+    },
+    {
+     "key": "pins_top",
+     "name": "Side control and mount (top)",
+     "track": "grappling"
+    },
+    {
+     "key": "back_control",
+     "name": "Back control and chokes",
+     "track": "grappling"
+    },
+    {
+     "key": "turtle_top",
+     "name": "Attacking turtle",
+     "track": "grappling"
+    },
+    {
+     "key": "front_headlock",
+     "name": "Front headlock and guillotine",
+     "track": "grappling"
+    },
+    {
+     "key": "takedowns",
+     "name": "Takedowns and stand-up",
+     "track": "grappling"
+    },
+    {
+     "key": "arm_attacks",
+     "name": "Armbars, triangles, kimuras",
+     "track": "grappling"
+    },
+    {
+     "key": "leg_locks",
+     "name": "Leg locks",
+     "track": "grappling"
+    },
+    {
+     "key": "stance_footwork",
+     "name": "Stance and footwork",
+     "track": "striking"
+    },
+    {
+     "key": "punches",
+     "name": "Punches",
+     "track": "striking"
+    },
+    {
+     "key": "punch_defence",
+     "name": "Punch defence",
+     "track": "striking"
+    },
+    {
+     "key": "roundhouse",
+     "name": "Roundhouse and low kick",
+     "track": "striking"
+    },
+    {
+     "key": "teep",
+     "name": "Teep",
+     "track": "striking"
+    },
+    {
+     "key": "kick_defence",
+     "name": "Checking and blocking kicks",
+     "track": "striking"
+    },
+    {
+     "key": "kick_catch",
+     "name": "Catching kicks and sweeps",
+     "track": "striking"
+    },
+    {
+     "key": "knees",
+     "name": "Knees",
+     "track": "striking"
+    },
+    {
+     "key": "elbows",
+     "name": "Elbows",
+     "track": "striking"
+    },
+    {
+     "key": "clinch",
+     "name": "Clinch",
+     "track": "striking"
+    },
+    {
+     "key": "combinations",
+     "name": "Combinations and fakes",
+     "track": "striking"
+    }
+   ],
+   "topics_max": 3,
+   "recall_labels": [
+    "Lost it",
+    "Partly",
+    "Got it"
+   ],
+   "game": [
+    [
+     "On top",
+     "A sample plan"
+    ]
+   ],
+   "chain": [
+    "A sample chain"
+   ],
+   "leave_for_now": [
+    [
+     "Sample title",
+     "a sample reason"
+    ]
+   ],
+   "buy": [
+    {
+     "title": "Sample course",
+     "step": "Finish a single leg",
+     "why": "a sample reason"
+    }
+   ],
+   "lessons": [
+    {
+     "name": "Sample lesson",
+     "track": "grappling",
+     "where": "Sample course, volume 1",
+     "clips": [
+      {
+       "id": "sample-1",
+       "span": "0:00 to 8:00",
+       "state": "learning",
+       "due": "2027-01-23"
+      },
+      {
+       "id": "sample-2",
+       "span": "8:00 to 15:00",
+       "state": "new",
+       "due": null
+      }
+     ]
+    }
+   ],
+   "rules": [
+    "SKL-012"
+   ]
+  },
   "rules": [
    "SKL-004",
    "SKL-010",
-   "SKL-011"
+   "SKL-011",
+   "SKL-012"
   ]
  },
  "runner": {
@@ -10421,6 +11162,7 @@
   "TEST-006",
   "SKL-004",
   "SKL-010",
+  "SKL-012",
   "LOAD-005",
   "SLP-002",
   "COND-002",

@@ -30,6 +30,68 @@ function pathCard(f, k) {
   </section>`;
 }
 
+// ---- the video curriculum (SKL-012) -----------------------------------------------------------------------------
+
+const KIND = { new: "Watch", recall: "Recall", again: "Watch again" };
+const DONE = { watched: "Watched ✓", skipped: "Skipped", lost: 0, partly: 1, got: 2 };
+
+const videoButton = (clip, did, label, cls = "") => `<button class="btn sm ${cls}" data-a="video" data-c="${esc(clip)}" data-v="${did}">${esc(label)}</button>`;
+
+function clipLine(c, done, live) {
+  const labels = form()?.curriculum?.recall_labels || [];
+  const did = done[c.id];
+  const said = typeof DONE[did] === "number" ? `${labels[DONE[did]]} ✓` : DONE[did];
+  const buttons = !live ? "" : did
+    ? `<span class="ok-text">${esc(said)}</span> ${videoButton(c.id, "undone", "Undo", "ghost")}`
+    : c.kind === "recall"
+      ? L.RECALLS.map((r, i) => videoButton(c.id, r, labels[i])).join("")
+      : `${videoButton(c.id, "watched", "Watched it", "primary")}${videoButton(c.id, "skipped", "Skip for good", "ghost")}`;
+  const body = c.kind === "recall"
+    ? `<p><b>From memory first:</b> ${esc(c.recall)}</p><p class="small muted">Say it out loud, then watch only what you missed.</p>`
+    : `<p class="small"><b>Answer after:</b> ${esc(c.recall)}</p><p class="small"><b>Try in class:</b> ${esc(c.try_in_class)}</p>`;
+  return `<li class="clip"><b>${esc(KIND[c.kind])}: ${esc(c.name)}</b> <span class="small muted">${c.minutes} min</span>
+    <p class="small muted">${esc(c.where)}</p><p class="clip-span">${esc(c.span)}</p>
+    ${c.span.startsWith("chapter:") ? "" : `<p class="small muted">${esc(c.chapters.join(" · "))}</p>`}
+    ${body}<p class="small muted">Why: ${esc(c.why)}</p>${buttons ? `<div class="toolrow">${buttons}</div>` : ""}</li>`;
+}
+
+// Today's videos, on the Today and Skill tabs.
+export function watchCard(r, isToday) {
+  const w = r.skill?.watch;
+  if (!w || !(w.items.length || w.more.length)) return "";
+  const done = videosDoneNow(r);
+  const list = (items) => `<ul class="plain">${items.map((c) => clipLine(c, done, isToday)).join("")}</ul>`;
+  const mins = w.items.reduce((sum, c) => sum + c.minutes, 0);
+  return `<section class="card"><h2>${isToday ? "Today's videos" : "Videos"} · ${mins} min${rules(w.rules)}</h2>
+    ${w.on_shift ? `<p class="small muted">In tonight's film module.</p>` : ""}${list(w.items)}
+    ${w.more.length ? `<details><summary>More time? Next in line</summary>${list(w.more)}</details>` : ""}</section>`;
+}
+
+const videosDoneNow = (r) => L.videosDone(r.skill?.watch, r.date, pending());
+
+function curriculumCard(f, r) {
+  const c = f.curriculum;
+  if (!c) return "";
+  const done = videosDoneNow(r), w = r.skill?.watch;
+  const clip = (x) => {
+    const did = done[x.id], fresh = !did && (x.state === "new" || x.state === "skipped");
+    const note = did ? "logged today" : x.due ? `recall ${L.fmtDate(x.due)}` : x.state;
+    return `<li>${esc(x.span)} <span class="small muted">${esc(note)}</span> ${did ? videoButton(x.id, "undone", "Undo", "ghost") : fresh ? videoButton(x.id, "watched", "Watched") : ""}</li>`;
+  };
+  const lesson = (x) => `<details><summary>${esc(x.name)} <span class="small muted">${esc(L.lessonText(x, done))}</span></summary>
+    <p class="small muted">${esc(x.where)}</p><ul class="plain">${x.clips.map(clip).join("")}</ul></details>`;
+  const pairs = (rows) => `<ul class="plain">${rows.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>`;
+  const tracks = [...new Set(c.lessons.map((x) => x.track))];
+  return `<section class="card"><h2>Your game${rules(c.rules)}</h2>${pairs(c.game)}
+      <p><b>The chain to run</b></p><ol>${c.chain.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>
+    <section class="card"><h2>The curriculum</h2>
+      ${w ? `<p class="small muted">${w.learning} clips on recall checks, ${w.learned} learned, ${w.total} in all. Watched something already? Mark it here.</p>` : ""}
+      ${tracks.map((t) => `<details><summary>${esc(t[0].toUpperCase() + t.slice(1))} lessons</summary>${c.lessons.filter((x) => x.track === t).map(lesson).join("")}</details>`).join("")}
+      <details><summary>Leave for now</summary>${pairs(c.leave_for_now)}</details>
+      <details><summary>Worth buying when you get there</summary><ul class="plain">${c.buy.map((b) => `<li><b>${esc(b.title)}</b><br><span class="small muted">At "${esc(b.step)}": ${esc(b.why)}</span></li>`).join("")}</ul></details>
+    </section>`;
+}
+
 // On the Today tab: the focus problem before class, and the problem to film on shift (SKL-010).
 export function skillCard(r, isToday) {
   const k = isToday ? skillNow(r.date) : r.skill;
@@ -63,6 +125,7 @@ export function viewSkill() {
     return `<section class="card"><h2>Skill log</h2><p class="muted">${S.plan?.skill ? "The skill log starts with block 0." : "This plan has no skill log yet: refresh, or wait for the coach's next run."}</p></section>`;
   }
   const mine = pending();
+  const record = (L.dayOf(S.plan, today()) || S.plan.days[0]).record;
   const prompts = k.pendingFocus ? [] : k.prompts;
   const suggested = k.problems.length ? [] : k.suggested || [];
   const problems = k.problems.length
@@ -76,7 +139,7 @@ export function viewSkill() {
   const leaks = [k.leak ? `<li>Recurring: <b>${esc(k.leak.text)}</b> (${k.leak.count} classes, last ${esc(L.fmtDate(k.leak.last))})</li>` : "",
     k.last_leak && k.last_leak.text !== k.leak?.text ? `<li>Last: ${esc(k.last_leak.text)} (${esc(L.fmtDate(k.last_leak.last))})</li>` : ""].join("");
   const waiting = mine.length ? `<p class="small muted">${mine.length} sent; the coach reads ${mine.length > 1 ? "them" : "it"} within a few minutes.</p>` : "";
-  return `<section class="card"><h2>Block ${k.block} focus${rules(f.rules)}</h2>
+  return `${watchCard(record, record.date === today())}<section class="card"><h2>Block ${k.block} focus${rules(f.rules)}</h2>
       ${prompts.map((p) => `<div class="banner warn">${esc(p)}</div>`).join("")}
       ${k.pendingFocus ? `<p class="small ok-text">New focus sent; the coach reads it within a few minutes.</p>` : ""}
       ${problems}${keep}
@@ -88,6 +151,7 @@ export function viewSkill() {
       ${waiting}
     </section>
     ${leaks ? `<section class="card"><h2>Leaks this block</h2><ul class="plain">${leaks}</ul></section>` : ""}
+    ${curriculumCard(f, record)}
     ${pathCard(f, k)}`;
 }
 
@@ -123,6 +187,15 @@ function scaleField(p) {
     <input type="hidden" name="score:${esc(p.id)}" value=""></fieldset>`;
 }
 
+// What the class was about (SKL-012): the next videos follow it.
+function topicFields(c) {
+  if (!c) return "";
+  const group = (t) => `<details><summary>${esc(t[0].toUpperCase() + t.slice(1))}</summary>${c.topics.filter((x) => x.track === t)
+    .map((x) => `<label class="chip"><input type="checkbox" name="topic" value="${esc(x.key)}">${esc(x.name)}</label>`).join("")}</details>`;
+  return `<fieldset class="fld"><legend>What was class about? Up to ${c.topics_max}; your next videos follow it.</legend>
+    ${[...new Set(c.topics.map((x) => x.track))].map(group).join("")}</fieldset>${textField("worked", "In your words (optional)", "")}`;
+}
+
 function classSheet(sessionKey) {
   const f = form(), k = skillNow();
   if (!k.problems.length) { flash("Pick this block's focus problems first."); A["skill-focus"](); return; }
@@ -136,6 +209,7 @@ function classSheet(sessionKey) {
     ${textField("other", "Another class (name it)", "")}
     <p class="small muted">How often did each go your way in live rounds? ${esc(f.scale_labels[0])} … ${esc(f.scale_labels.at(-1))}. Skip one you didn't work.</p>
     ${k.problems.map(scaleField).join("")}
+    ${topicFields(f.curriculum)}
     ${textField("leak", "The one leak that kept coming back", "", 'list="skill-leaks"')}
     <datalist id="skill-leaks">${leaks.map((x) => `<option value="${esc(x)}">`).join("")}</datalist>
     <p class="small warn-text" id="form-problems"></p>
@@ -181,6 +255,10 @@ Object.assign(A, {
   "skill-keep"() { focusSheet(skillNow().previous); },
   "class-log"(d) { classSheet(d.s); },
   "film-note"() { filmSheet(); },
+  "video"(d) {
+    sendOps([L.videoOp(today(), d.c, d.v)]);
+    flash(d.v === "undone" ? "Taken back." : "Logged. The coach plans the next ones from it.");
+  },
   "skill-pick"(d, el) {
     const formEl = el.closest("form");
     formEl.querySelector(`input[name="score:${d.k}"]`).value = d.v;
@@ -202,7 +280,8 @@ Object.assign(A, {
     const session = k.log_sessions.find((s) => s.key === v.session);
     const cls = session && !String(v.other || "").trim() ? { session: session.key, name: session.name } : { session: null, name: v.other };
     const scores = Object.fromEntries(Object.entries(v).filter(([key]) => key.startsWith("score:")).map(([key, val]) => [key.slice(6), val]));
-    const { op, problems } = L.classLogOp(form(), v.__date, cls, scores, v.leak);
+    const { op, problems } = L.classLogOp(form(), v.__date, cls, scores, v.leak,
+      { topics: new FormData(formEl).getAll("topic"), worked: v.worked });
     if (!v.__date) problems.unshift("Pick the date");
     if (problems.length) { fail(formEl, problems); return; }
     send(op, "Class log");

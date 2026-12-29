@@ -69,7 +69,7 @@ test("a class log: a score per problem on the plan's scale, one leak; the shape 
   assert.deepEqual(Object.keys(op), ENGINE_KEYS.class_log);
   assert.ok(!("leak" in L.classLogOp(form, plan.date, cls, { [clinch.id]: 3 }, "").op), "no leak: the key is left out");
   assert.match(L.classLogOp(form, plan.date, cls, { [clinch.id]: form.scale.high + 1 }, "").problems.join(), /Scores are 1 to 5/);
-  assert.match(L.classLogOp(form, plan.date, cls, {}, "").problems.join(), /Score a problem or name a leak/);
+  assert.match(L.classLogOp(form, plan.date, cls, {}, "").problems.join(), /Score a problem, pick a topic or name a leak/);
   assert.match(L.classLogOp(form, plan.date, { name: "" }, { [clinch.id]: 3 }, "").problems.join(), /Which class/);
   assert.equal(L.classLogOp(form, plan.date, { name: "Open mat" }, {}, "Late on the sprawl").op.session, null);
   const planned = { session: "SKL-003", name: k.log_sessions[0].name };
@@ -132,4 +132,30 @@ test("SKL-011: with nothing set, the path's suggestions fill the block and keep 
   assert.deepEqual(L.focusSeed(k), k.problems, "a block with problems starts from its own");
   assert.deepEqual(L.focusSeed({ problems: [], previous: k.problems }), k.problems, "an older plan file has no suggestions");
   assert.ok(form.path.length === form.problems_per_block && form.path.every((t) => t.steps.length));
+});
+
+test("SKL-012: today's clips carry what to press play on; a log is the shape coach.ingest.skill reads", () => {
+  const withClips = plan.days.map((d) => d.record.skill.watch).find((w) => w?.items.length);
+  for (const c of withClips.items) assert.ok(c.where && c.span && c.recall && c.minutes > 0 && ["new", "recall", "again"].includes(c.kind));
+  assert.deepEqual(L.videoOp("2027-01-05", "a-1", "watched"), { op: "video_log", date: "2027-01-05", clip: "a-1", did: "watched" });
+  assert.deepEqual(L.videoOp("2027-01-05", "a-1", "got"), { op: "video_log", date: "2027-01-05", clip: "a-1", did: "recalled", recall: "got" });
+  assert.equal(form.curriculum.recall_labels.length, L.RECALLS.length);
+});
+
+test("SKL-012: what's logged today is what the coach read, then what this phone sent; undo takes it back", () => {
+  const w = { done: [["a-1", "watched"], ["b-1", "got"]] }, d = "2027-01-05";
+  const sent = [L.videoOp(d, "a-1", "undone"), L.videoOp(d, "c-1", "lost"), L.videoOp("2027-01-04", "d-1", "watched")];
+  assert.deepEqual(L.videosDone(w, d, sent), { "b-1": "got", "c-1": "lost" });
+  assert.deepEqual(L.videosDone(null, d), {}, "an older plan file has none");
+  assert.equal(L.pendingSkillOps([{ ops: sent }]).length, sent.length);
+  const lesson = { clips: [{ id: "a-1", state: "learned" }, { id: "b-1", state: "new" }, { id: "c-1", state: "new" }] };
+  assert.equal(L.lessonText(lesson, { "b-1": "watched" }), "2 of 3 watched, 1 learned");
+});
+
+test("SKL-012: a class log can say what class was about, alone, up to the plan's count", () => {
+  const c = form.curriculum, keys = c.topics.map((t) => t.key), cls = { name: "Nogi" };
+  const { op, problems } = L.classLogOp(form, plan.date, cls, {}, "", { topics: keys.slice(0, 2), worked: " knee cut " });
+  assert.deepEqual(problems, []);
+  assert.deepEqual([op.topics, op.worked], [keys.slice(0, 2), "knee cut"]);
+  assert.match(L.classLogOp(form, plan.date, cls, {}, "", { topics: keys.slice(0, c.topics_max + 1) }).problems.join(), /topics at most/);
 });

@@ -109,11 +109,16 @@ export function state() {
 export function start(t) {
   stop(false);
   const now = Date.now();
-  current = { ...t, startAt: now, endAt: t.mode === "down" ? now + t.secs * 1000 : null, beeped: new Set() };
+  current = { ...t, spec: t, startAt: now, endAt: t.mode === "down" ? now + t.secs * 1000 : null, beeped: new Set() };
   handOff(current);
   tick = setInterval(step, 200);
   emit();
   step();
+}
+
+// Start the same timer again from its full time. The run it replaces doesn't count: no onStop, onSkip or onDone.
+export function restart() {
+  if (current) start(current.spec);
 }
 
 export function adjust(deltaS) {

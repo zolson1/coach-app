@@ -123,6 +123,27 @@ test("the session log is the schema coach-v2 reads (v 1) with v2's exercise keys
   assert.ok(log.started && log.finished > log.started);
 });
 
+test("a hold or a ticked set can be taken back and done again; a lift's set can't (STR-010)", () => {
+  for (const type of ["hold", "sets"]) {
+    const p = plan.days.flatMap((d) => d.runs).map((r) => ({ r, i: r.blocks.findIndex((b) => b.type === type) })).find((x) => x.i >= 0);
+    const b = p.r.blocks[p.i], a = L.startSession(p.r, NOW), s = a.blocks[p.i];
+    assert.equal(L.canUndo(b, s), false);
+    L.logWork(p.r, a, p.i, { seconds: 14 }, runner, NOW);
+    s.ended = true;
+    assert.equal(L.canUndo(b, s), true);
+    L.undoSet(p.r, a, p.i);
+    assert.equal(s.sets.length, 0);
+    assert.equal(L.blockDone(b, s), false);
+    s.half = 14;                                        // the first side of a one-sided hold
+    L.undoSet(p.r, a, p.i);
+    assert.equal(s.half, null);
+  }
+  const i = mainLift(), a = L.startSession(run, NOW);
+  L.logWork(run, a, i, { reps: run.blocks[i].reps[0], rpe: 6 }, runner, NOW);
+  L.undoSet(run, a, i);
+  assert.equal(L.workSets(a.blocks[i]).length, 1);
+});
+
 test("a hold and a ticked set log their own shapes; a finished session is done", () => {
   const a = L.startSession(run, NOW);
   run.blocks.forEach((b, i) => {

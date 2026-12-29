@@ -76,6 +76,7 @@ function blockCard(b, s, i) {
       ${b.type === "lift" ? liftRows(b, s, i) : simpleRows(b, s, i)}
     </div>
     ${!done ? `<button class="link" data-a="end-lift" data-i="${i}">${must || b.must_do_sets == null ? "Done with this one" : "End it here"}</button>` : ""}
+    ${L.canUndo(b, s) ? `<button class="link" data-a="undo-set" data-i="${i}">Undo the last one</button>` : ""}
     <p class="rules small">${b.rules.map(esc).join(" · ")}</p>
   </section>`;
 }
@@ -184,6 +185,10 @@ Object.assign(A, {
       calls: (e) => L.holdCall(e, target, max > target ? max : null),
       onStop: (secs) => { L.logHold(run(), S.active, i, Math.round(secs), runner()); save(); render(); } });
   },
+  "undo-set"(d) {
+    L.undoSet(run(), S.active, +d.i);
+    S.active.idx = +d.i; save(); render();
+  },
   "end-lift"(d) {
     const s = S.active.blocks[+d.i];
     s.ended = true; save(); render();
@@ -204,6 +209,8 @@ Object.assign(A, {
   },
   "t-stop"() { T.stop(true); },
   "t-skip"() { T.skip(); },
+  "t-restart"() { T.restart(); },
+  "t-cancel"() { T.stop(false); render(); },   // nothing logged; the set (or the guided piece) waits for its Start
   "t-adj"(d) { T.adjust(Number(d.d)); },
 });
 
@@ -221,10 +228,12 @@ export function renderTimer(st) {
   const id = `${s.startAt}:${s.secs}`;
   if (barFor !== id) {
     barFor = id;
-    const btns = s.kind === "hold" ? `<button class="btn primary big" data-a="t-stop">Done</button>`
-      : s.mode === "up" ? `<button class="btn sm" data-a="t-skip">Close</button>`
+    const again = (cls) => `<button class="btn ${cls}" data-a="t-restart">Start over</button>`;
+    const cancel = (cls) => `<button class="btn ${cls}" data-a="t-cancel">Cancel</button>`;
+    const btns = s.kind === "hold" ? `<button class="btn primary big" data-a="t-stop">Done</button>${again("")}${cancel("")}`
+      : s.mode === "up" ? `${again("sm")}<button class="btn sm" data-a="t-skip">Close</button>`
         : `<button class="btn sm" data-a="t-adj" data-d="-30">−30</button><button class="btn sm" data-a="t-adj" data-d="30">+30</button>
-           <button class="btn sm" data-a="t-skip">Skip</button>`;
+           ${again("sm")}<button class="btn sm" data-a="t-skip">Skip</button>${s.kind === "work" ? cancel("sm wide") : ""}`;
     const nxt = s.note ? esc(s.note) : s.next ? `Next: ${esc(s.next)}`
       : s.kind === "hold" ? `Target ${s.secs} s${s.max ? `; it stops at ${s.max}` : ""}` : "";
     bar.innerHTML = `<div class="t-main"><span class="t-label">${esc(s.label)}</span><span class="t-clock"></span>

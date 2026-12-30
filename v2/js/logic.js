@@ -635,7 +635,7 @@ export function classLogOp(form, date, cls, scores, leak, about = {}) {
   return { op, problems: out };
 }
 
-// A film note (film_note, M10): what you watched, up to the plan's errors and successes, the next constraint.
+// A film note (film_note): what you watched, up to the plan's errors and successes, the next constraint.
 export function filmNoteOp(form, date, problem, values) {
   const out = [];
   const errors = (values.errors || []).map(clean).filter(Boolean);

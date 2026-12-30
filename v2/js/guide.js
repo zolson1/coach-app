@@ -2,9 +2,11 @@
 // M3–M11) and the daily mobility (MOB-001). Each step shows how to do it and its dose. The timer runs the timed
 // pieces: a count-up for a hold with a range (STR-007's isometrics), a countdown otherwise, a switch between sides
 // and the rest between sets; a reps set is ticked off. Zone 2 shows its heart-rate band (COND-001), the downshift
-// a breathing pacer (REC-004), imagery and film the block's focus problems (SKL-010), and M10 the film note.
+// a breathing pacer (REC-004), imagery the block's focus problems (SKL-010), and M10 the day's
+// instructional clips with their buttons (SKL-012).
 // Every dose is the plan's; the app adds none. A step skipped is just skipped: nothing is made up (LOAD-002).
 import { S, A, esc, rules, render, flash, sendLog, store, L, T } from "./core.js";
+import { stepClips } from "./skill.js";
 
 const session = () => (S.guide && S.plan ? L.guideSession(S.plan, S.guide) : null);
 const saveGuide = () => store.set("guide", S.guide);
@@ -85,7 +87,7 @@ function toolHtml(st, steps, i) {
   if (st.pace) {
     return `<div class="pacer" id="pacer"><i></i><span class="pacer-text">${esc(L.breathPhase(st.pace, 0).text)}</span></div>`;
   }
-  if (st.tool === "film" && steps[i + 1]?.tool !== "film") return `<button class="btn sm" data-a="film-note">Film note</button>`;
+  if (st.tool === "film" && steps[i + 1]?.tool !== "film") return `<button class="btn sm" data-a="film-note">I have film: add a film note</button>`;
   return "";
 }
 
@@ -116,7 +118,7 @@ function stepCard(st, i, steps) {
     <div class="lift-head"><h2>${done ? "✓ " : ""}${esc(st.name)}</h2><span class="tm">${esc(L.stepDose(st))}</span></div>
     ${st.how ? `<p class="how">${esc(st.how)}</p>` : ""}
     ${st.notes.map((x) => `<p class="adj">${esc(x)}</p>`).join("")}
-    ${promptsHtml(st, seg)}${toolHtml(st, steps, i)}${progress}
+    ${(st.tool === "video" && stepClips(g.date)) || promptsHtml(st, seg)}${toolHtml(st, steps, i)}${progress}
     ${cur ? controls(st, seg) : ""}
     <div class="toolrow left">${cur ? `<button class="link" data-a="guide-skip">Skip this one</button>`
       : `<button class="link" data-a="guide-jump" data-i="${i}">${done ? "Do it again" : "Do this one now"}</button>`}

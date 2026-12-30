@@ -1,5 +1,5 @@
 // The Skill tab (SKL-004, SKL-010; coach-v2 build-plan T14): the block's two focus problems, a log after each class
-// (a score per problem and the one leak that kept coming back) and film notes (M10) on a problem. The scale, its
+// (a score per problem and the one leak that kept coming back) and film notes on a problem, for when you have film of a round. The scale, its
 // words and the counts are the plan's (plan.skill); the block's state is the day's record (record.skill). Every op
 // goes out in an op batch like a check-in, and the coach reads it on its next run.
 import { S, A, esc, rules, today, L, flash, openSheet, closeSheet, sendOps, sent } from "./core.js";
@@ -55,6 +55,15 @@ function clipLine(c, done, live) {
     ${body}<p class="small muted">Why: ${esc(c.why)}</p>${buttons ? `<div class="toolrow">${buttons}</div>` : ""}</li>`;
 }
 
+// The clips to watch in M10's guided step (guide.js), with their buttons; "" on a day without any.
+export function stepClips(date) {
+  const r = L.dayOf(S.plan, date)?.record;
+  const items = r?.skill?.watch?.items || [];
+  if (!items.length) return "";
+  const done = videosDoneNow(r);
+  return `<ul class="plain">${items.map((c) => clipLine(c, done, date === today())).join("")}</ul>`;
+}
+
 // Today's videos, on the Today and Skill tabs.
 export function watchCard(r, isToday) {
   const w = r.skill?.watch;
@@ -63,7 +72,7 @@ export function watchCard(r, isToday) {
   const list = (items) => `<ul class="plain">${items.map((c) => clipLine(c, done, isToday)).join("")}</ul>`;
   const mins = w.items.reduce((sum, c) => sum + c.minutes, 0);
   return `<section class="card"><h2>${isToday ? "Today's videos" : "Videos"} · ${mins} min${rules(w.rules)}</h2>
-    ${w.on_shift ? `<p class="small muted">In tonight's film module.</p>` : ""}${list(w.items)}
+    ${w.on_shift ? `<p class="small muted">For tonight's video time on shift (M10).</p>` : ""}${list(w.items)}
     ${w.more.length ? `<details><summary>More time? Next in line</summary>${list(w.more)}</details>` : ""}</section>`;
 }
 
@@ -92,7 +101,7 @@ function curriculumCard(f, r) {
     </section>`;
 }
 
-// On the Today tab: the focus problem before class, and the problem to film on shift (SKL-010).
+// On the Today tab: the focus problem before class, and the optional film note on shift (SKL-010).
 export function skillCard(r, isToday) {
   const k = isToday ? skillNow(r.date) : r.skill;
   if (!k || (!k.log_sessions.length && !k.film_today)) return "";
@@ -103,12 +112,12 @@ export function skillCard(r, isToday) {
   const focus = k.problems.find((p) => p.id === k.focus);
   const lines = [];
   if (k.log_sessions.length && focus) lines.push(`<p class="big-num">${esc(focus.name)}</p><p class="small muted">Today's focus: ${esc(k.focus_why || "")}</p>`);
-  if (k.film_today && focus) lines.push(`<p>Film tonight (M10): one sequence on <b>${esc(focus.name)}</b>; tag up to ${k.film_errors_max} errors and ${k.film_successes_max} success, then set the next constraint.</p>`);
+  if (k.film_today && focus) lines.push(`<p class="small muted">Only if you have film of a round: add a film note on <b>${esc(focus.name)}</b>.</p>`);
   const film = focus?.film?.next ? `<p class="adj">From film: ${esc(focus.film.next)}</p>` : "";
   const leak = k.leak ? `<p class="small">Recurring leak: ${esc(k.leak.text)} (${k.leak.count} classes)</p>` : "";
   return `<section class="card"><h2>Skill · block ${k.block}${rules(k.rules)}</h2>${lines.join("")}${film}${leak}
     ${isToday ? `<div class="toolrow">${k.log_sessions.length ? `<button class="btn sm primary" data-a="class-log">Log a class</button>` : ""}
-      ${k.film_today ? `<button class="btn sm" data-a="film-note">Film note</button>` : ""}<button class="btn sm ghost" data-a="tab" data-t="skill">Skill log</button></div>` : ""}
+      ${k.film_today ? `<button class="btn sm ghost" data-a="film-note">Film note</button>` : ""}<button class="btn sm ghost" data-a="tab" data-t="skill">Skill log</button></div>` : ""}
   </section>`;
 }
 
@@ -147,7 +156,7 @@ export function viewSkill() {
     </section>
     <section class="card"><h2>Log</h2>
       <button class="btn big ${k.log_sessions.length ? "primary" : ""}" data-a="class-log">After class: score it</button>
-      <button class="btn big ${k.film_today ? "primary" : ""}" data-a="film-note">Film note (M10)</button>
+      <button class="btn big" data-a="film-note">Film note, if you have film of a round</button>
       ${waiting}
     </section>
     ${leaks ? `<section class="card"><h2>Leaks this block</h2><ul class="plain">${leaks}</ul></section>` : ""}
@@ -222,7 +231,7 @@ function filmSheet() {
   if (!k.problems.length) { flash("Pick this block's focus problems first."); A["skill-focus"](); return; }
   const many = (name, label, n) => Array.from({ length: n }, (_, i) => textField(`${name}${i}`, n > 1 ? `${label} ${i + 1}` : label)).join("");
   openSheet(`<form class="sheet" id="skill-form">
-    <h3>Film note (M10)${rules(["SKL-004", "SKL-009", "SKL-010"])}</h3>
+    <h3>Film note${rules(["SKL-004", "SKL-009", "SKL-010"])}</h3>
     <label class="fld">Date<input type="date" name="__date" value="${esc(today())}" max="${esc(today())}"></label>
     <label class="fld">Problem<select name="problem">${k.problems.map((p) => `<option value="${esc(p.id)}" ${p.id === k.focus ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
     ${textField("watched", "What you watched", "")}

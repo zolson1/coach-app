@@ -2377,8 +2377,8 @@
        {
         "key": "M4.finger_extension_band",
         "module": "M4",
-        "name": "finger extensions with a band",
-        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "name": "finger extensions (rubber band)",
+        "how": "A thick rubber band (the kind on broccoli, not a pull-up band) around all five fingertips, just below the nails, one on each hand. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008). No rubber band yet: bring the fingertips and thumb together like a closed beak, wrap your other hand around them near the tips, and spread the fingers slowly against that light resistance; do one set on each hand. A light burn in the back of the forearm is right, pain in the finger joints isn't.",
         "exercise": "finger_extension_band",
         "sets": 2,
         "reps": 25,
@@ -2718,7 +2718,7 @@
      {
       "key": "M10",
       "kind": "skill",
-      "name": "M10 film: one sequence, notes for the next class",
+      "name": "M10 instructional videos: today's clips",
       "start": "21:00",
       "end": "21:15",
       "minutes": [
@@ -2742,8 +2742,8 @@
        {
         "key": "M10.watch",
         "module": "M10",
-        "name": "Watch one sequence",
-        "how": "One sequence from your own rounds on the focus problem (or a good player doing it). Watch it at full speed, then slowed down; watch the hips, base and hands, not just the finish.",
+        "name": "Today's clips",
+        "how": "Your instructional clips for today. A recall clip starts from memory, then you watch only what you missed. Watch a new one at full speed, then slow down the detail you'd get wrong; watch the hips, base and hands, not just the finish.",
         "exercise": null,
         "sets": 1,
         "reps": null,
@@ -2757,25 +2757,24 @@
         "effort_pct": null,
         "rpe_max": null,
         "prompts": [
-         "on Frames under side control (1 of 3), Danaher, Go Further Faster: Pin Escapes & Turtle Escapes, volume 5, 19:10 to 25:28"
+         "Frames under side control (1 of 3), Danaher, Go Further Faster: Pin Escapes & Turtle Escapes, volume 5, 19:10 to 25:28"
         ],
-        "tool": "film",
+        "tool": "video",
         "hr_bpm": null,
         "pace": null,
         "about_s": 600,
         "notes": [],
         "rules": [
          "SKL-009",
-         "SKL-004",
-         "OCC-006",
-         "SKL-012"
+         "SKL-012",
+         "OCC-006"
         ]
        },
        {
-        "key": "M10.film_note",
+        "key": "M10.recall",
         "module": "M10",
-        "name": "The film note",
-        "how": "Tag the errors and the success you saw and set the constraint for the next class; it goes in the skill log against the problem.",
+        "name": "Make it stick",
+        "how": "Close the video and answer the clip's question out loud, then picture the one thing you'll try in the next class. Mark the clip in the app. If you have film of a round, you can use this time for a film note instead.",
         "exercise": null,
         "sets": 1,
         "reps": null,
@@ -2788,27 +2787,24 @@
         "rest_s": null,
         "effort_pct": null,
         "rpe_max": null,
-        "prompts": [
-         "on Getting taken down from the clinch"
-        ],
+        "prompts": [],
         "tool": "film",
         "hr_bpm": null,
         "pace": null,
         "about_s": 300,
         "notes": [],
         "rules": [
+         "SKL-012",
          "SKL-004",
-         "SKL-010",
          "OCC-006"
         ]
        }
       ],
       "rules": [
        "SKL-009",
-       "SKL-004",
+       "SKL-012",
        "OCC-006",
-       "SKL-010",
-       "SKL-012"
+       "SKL-004"
       ]
      },
      {
@@ -3313,8 +3309,8 @@
        {
         "key": "M4.finger_extension_band",
         "module": "M4",
-        "name": "finger extensions with a band",
-        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "name": "finger extensions (rubber band)",
+        "how": "A thick rubber band (the kind on broccoli, not a pull-up band) around all five fingertips, just below the nails, one on each hand. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008). No rubber band yet: bring the fingertips and thumb together like a closed beak, wrap your other hand around them near the tips, and spread the fingers slowly against that light resistance; do one set on each hand. A light burn in the back of the forearm is right, pain in the finger joints isn't.",
         "exercise": "finger_extension_band",
         "sets": 2,
         "reps": 25,
@@ -3863,10 +3859,10 @@
      "MOB-003",
      "COND-010",
      "COND-001",
+     "SKL-012",
      "SKL-004",
      "REC-004",
      "SLP-003",
-     "SKL-012",
      "NUT-012",
      "NUT-002",
      "NUT-001",
@@ -8117,8 +8113,8 @@
        {
         "key": "M4.finger_extension_band",
         "module": "M4",
-        "name": "finger extensions with a band",
-        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "name": "finger extensions (rubber band)",
+        "how": "A thick rubber band (the kind on broccoli, not a pull-up band) around all five fingertips, just below the nails, one on each hand. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008). No rubber band yet: bring the fingertips and thumb together like a closed beak, wrap your other hand around them near the tips, and spread the fingers slowly against that light resistance; do one set on each hand. A light burn in the back of the forearm is right, pain in the finger joints isn't.",
         "exercise": "finger_extension_band",
         "sets": 2,
         "reps": 25,
@@ -8458,7 +8454,7 @@
      {
       "key": "M10",
       "kind": "skill",
-      "name": "M10 film: one sequence, notes for the next class",
+      "name": "M10 instructional videos: today's clips",
       "start": "21:00",
       "end": "21:15",
       "minutes": [
@@ -8482,8 +8478,8 @@
        {
         "key": "M10.watch",
         "module": "M10",
-        "name": "Watch one sequence",
-        "how": "One sequence from your own rounds on the focus problem (or a good player doing it). Watch it at full speed, then slowed down; watch the hips, base and hands, not just the finish.",
+        "name": "Today's clips",
+        "how": "Your instructional clips for today. A recall clip starts from memory, then you watch only what you missed. Watch a new one at full speed, then slow down the detail you'd get wrong; watch the hips, base and hands, not just the finish.",
         "exercise": null,
         "sets": 1,
         "reps": null,
@@ -8497,25 +8493,24 @@
         "effort_pct": null,
         "rpe_max": null,
         "prompts": [
-         "on Frames under side control (1 of 3), Danaher, Go Further Faster: Pin Escapes & Turtle Escapes, volume 5, 19:10 to 25:28"
+         "Frames under side control (1 of 3), Danaher, Go Further Faster: Pin Escapes & Turtle Escapes, volume 5, 19:10 to 25:28"
         ],
-        "tool": "film",
+        "tool": "video",
         "hr_bpm": null,
         "pace": null,
         "about_s": 600,
         "notes": [],
         "rules": [
          "SKL-009",
-         "SKL-004",
-         "OCC-006",
-         "SKL-012"
+         "SKL-012",
+         "OCC-006"
         ]
        },
        {
-        "key": "M10.film_note",
+        "key": "M10.recall",
         "module": "M10",
-        "name": "The film note",
-        "how": "Tag the errors and the success you saw and set the constraint for the next class; it goes in the skill log against the problem.",
+        "name": "Make it stick",
+        "how": "Close the video and answer the clip's question out loud, then picture the one thing you'll try in the next class. Mark the clip in the app. If you have film of a round, you can use this time for a film note instead.",
         "exercise": null,
         "sets": 1,
         "reps": null,
@@ -8528,27 +8523,24 @@
         "rest_s": null,
         "effort_pct": null,
         "rpe_max": null,
-        "prompts": [
-         "on Getting taken down from the clinch"
-        ],
+        "prompts": [],
         "tool": "film",
         "hr_bpm": null,
         "pace": null,
         "about_s": 300,
         "notes": [],
         "rules": [
+         "SKL-012",
          "SKL-004",
-         "SKL-010",
          "OCC-006"
         ]
        }
       ],
       "rules": [
        "SKL-009",
-       "SKL-004",
+       "SKL-012",
        "OCC-006",
-       "SKL-010",
-       "SKL-012"
+       "SKL-004"
       ]
      },
      {
@@ -9056,8 +9048,8 @@
        {
         "key": "M4.finger_extension_band",
         "module": "M4",
-        "name": "finger extensions with a band",
-        "how": "A band looped around the fingertips and thumb. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008).",
+        "name": "finger extensions (rubber band)",
+        "how": "A thick rubber band (the kind on broccoli, not a pull-up band) around all five fingertips, just below the nails, one on each hand. Open the hand as wide as it goes, then close it slowly; it balances the gi grips (STR-008). No rubber band yet: bring the fingertips and thumb together like a closed beak, wrap your other hand around them near the tips, and spread the fingers slowly against that light resistance; do one set on each hand. A light burn in the back of the forearm is right, pain in the finger joints isn't.",
         "exercise": "finger_extension_band",
         "sets": 2,
         "reps": 25,
@@ -9606,10 +9598,10 @@
      "MOB-003",
      "COND-010",
      "COND-001",
+     "SKL-012",
      "SKL-004",
      "REC-004",
      "SLP-003",
-     "SKL-012",
      "NUT-012",
      "NUT-002",
      "NUT-001",

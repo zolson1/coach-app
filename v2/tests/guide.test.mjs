@@ -68,8 +68,9 @@ test("segments: a reps step is one piece a set, both sides; a prompt per round o
   assert.deepEqual(L.segments(shadow).filter((g) => g.kind === "work").map((g) => g.prompt), shadow.prompts);
   const imagery = find("M9.imagery");
   assert.deepEqual(L.segments(imagery).map((g) => g.prompt), imagery.prompts);
-  const film = find("M10.watch");
-  assert.equal(L.segments(film)[0].prompt, film.prompts[0]);
+  const clips = find("M10.watch");
+  assert.equal(clips.tool, "video");
+  assert.equal(L.segments(clips)[0].prompt, clips.prompts[0]);
 });
 
 test("the guided run goes piece by piece and step by step, and the log says what was done (LOAD-002: skipped is just skipped)", () => {

@@ -42,7 +42,7 @@ export const S = {
   planError: null,
   loading: false,
   tab: store.get("tab") || "today",
-  view: null,              // an overlay view on top of the tabs: session | guide | settings
+  view: null,              // an overlay view on top of the tabs: session | guide | settings | skin
   active: store.get("active"),
   guide: store.get("guide"),  // a guided session with steps, unfinished (guide.js)
   sheet: null,             // the bottom sheet: { html } or null
@@ -50,6 +50,8 @@ export const S = {
   syncMsg: null,
   healthOpen: false,       // the Check in tab's list of health checks
   foodOpen: new Set(),     // the Food tab's open sections
+  skinOpen: new Map(),     // the skincare page's sections you've opened or closed
+  skinDate: null,          // the day the skincare page shows, or today
   weekDate: null,          // the day the Week tab has open
   freeText: store.get("freeText") || "",   // "Tell the coach", kept while you're away from the tab or the app
 };

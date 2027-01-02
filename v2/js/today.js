@@ -1,6 +1,6 @@
 // Today and the week: the decision record laid out. Every number shown is a field of the record in the plan
 // file; nothing here decides or computes a coaching number.
-import { S, A, esc, rules, today, L, render, requests, sent, finished } from "./core.js";
+import { S, A, esc, rules, today, L, render, requests, sent, finished, sendOps } from "./core.js";
 import { skillCard, logButton, watchCard } from "./skill.js";
 import { isGuided } from "./guide.js";
 import { healthButtons } from "./health.js";
@@ -122,6 +122,18 @@ function sleep(r) {
   </ul></section>`;
 }
 
+// RDY-008: the coach reads Oura on its own runs, and Oura has a night only once its app has been opened. This asks
+// for a fresh read now: before the night is in, or when the hours it has look short.
+function ouraLine(r) {
+  const rd = r.readiness;
+  if (L.ouraAsked(sent(), r.date)) return `<p class="small ok-text">Asked for last night from Oura ✓ Your plan updates in a couple of minutes.</p>`;
+  const button = (label, kind) => `<button class="btn sm ${kind}" data-a="pull-oura" data-date="${esc(r.date)}">${label}</button>`;
+  if (rd.sleep_source !== "oura" || rd.provisional) {
+    return `<p class="small">Oura sends last night only once you open the Oura app. Open it, let it sync, then ${button("Get last night from Oura", "primary")}</p>`;
+  }
+  return `<p class="small muted">Hours look short? The ring can send part of the night if it syncs before you're up. ${button("Get it again from Oura", "ghost")}</p>`;
+}
+
 function readiness(r, day) {
   const rd = r.readiness;
   const prompts = r.prompts.map((p) => (L.promptAnswered(p, r.date, sent())
@@ -131,6 +143,7 @@ function readiness(r, day) {
   return `<section class="card">
     <div class="lift-head"><h2>${stateChip(rd.state)}${rd.sleep_h != null ? ` <span class="muted small">${rd.sleep_h} h sleep (${rd.sleep_source === "oura" ? "Oura" : "your check-in"})</span>` : ""}</h2></div>
     ${rd.provisional ? `<p class="adj">Not final: your ring hasn't sent all of last night yet. Answer below if you know how long you slept in all.${rules(["RDY-008"])}</p>` : ""}
+    ${ouraLine(r)}
     ${list(rd.reasons, (x) => `<li>${esc(x.text)}${rules(x.rules)}</li>`)}
     ${rd.reactive_unload ? `<p class="adj">Reactive unload: today runs as an unload day${rules(["RDY-003", "CYC-003"])}</p>` : ""}
     ${prompts}
@@ -250,5 +263,6 @@ export function viewWeek() {
 }
 
 Object.assign(A, {
+  "pull-oura"(d) { sendOps([{ op: L.PULL_OURA, date: d.date }]); render(); },
   week(d) { S.weekDate = S.weekDate === d.d ? null : d.d; render(); window.scrollTo(0, 0); },
 });

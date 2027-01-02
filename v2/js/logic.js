@@ -534,6 +534,17 @@ export function proposalOps(response) {
 }
 
 // The check-ins sent but not yet read by the coach: a batch stays pending until plan.applied_ops lists it.
+// ------------------------------------------------------------------ last night from Oura (RDY-008)
+// Oura only has a night once its phone app has been opened, and the coach reads Oura on its own runs. Today's button
+// sends this op; the run it starts fetches the ring, even when the plan already shows a night (a mid-night sync can
+// send half of one).
+export const PULL_OURA = "pull_oura";
+
+// You've asked for `date`'s night and the coach hasn't read the ask yet.
+export function ouraAsked(batches, date) {
+  return (batches || []).some((b) => (b.ops || []).some((o) => o.op === PULL_OURA && o.date === date));
+}
+
 export function pendingBatches(sent, plan) {
   const applied = new Set(plan?.applied_ops || []);
   return (sent || []).filter((b) => !applied.has(b.id));

@@ -373,3 +373,10 @@ test("a dumbbell lift logs what each hand holds (STR-011)", () => {
   assert.equal(lift.load_mode, "each_hand");
   assert.deepEqual([lift.sets[0].load, lift.sets[0].reps, lift.sets[0].rpe, lift.tm], [30, 8, 6, null]);
 });
+
+test("RDY-008: asking for last night from Oura shows as asked until the coach has read it", () => {
+  const ask = L.opBatch([{ op: L.PULL_OURA, date: "2026-12-31" }], NOW);
+  assert.equal(L.ouraAsked([ask], "2026-12-31"), true);
+  assert.equal(L.ouraAsked([ask], "2027-01-01"), false);
+  assert.equal(L.ouraAsked(L.pendingBatches([ask], { applied_ops: [ask.id] }), "2026-12-31"), false);
+});

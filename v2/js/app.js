@@ -7,6 +7,7 @@ import { viewCheckin } from "./checkin.js";
 import { viewSkill } from "./skill.js";
 import { viewSession, renderTimer } from "./train.js";
 import { viewGuide } from "./guide.js";
+import { skinBody, hasSkincare } from "./skin.js";
 
 const TABS = [["today", "Today", "☀"], ["week", "Week", "📅"], ["food", "Food", "🍲"], ["checkin", "Check in", "✍"], ["skill", "Skill", "🥋"]];
 const TAB_VIEW = { today: viewToday, week: viewWeek, food: viewFood, checkin: viewCheckin, skill: viewSkill };
@@ -15,7 +16,7 @@ function header(title, sub) {
   const n = queue().length;
   return `<header class="top"><button class="icon" data-a="reload" aria-label="Refresh">${S.loading ? "…" : "↻"}</button>
     <div class="ttl"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>
-    <div class="rgt">${n ? `<span class="syncdot" title="${n} waiting to send"></span>` : ""}<button class="icon" data-a="settings" aria-label="Settings">⚙</button></div></header>`;
+    <div class="rgt">${n ? `<span class="syncdot" title="${n} waiting to send"></span>` : ""}${hasSkincare() && S.view !== "skin" ? `<button class="icon" data-a="skin" aria-label="Skincare and showers">🧴</button>` : ""}<button class="icon" data-a="settings" aria-label="Settings">⚙</button></div></header>`;
 }
 
 function banners() {
@@ -75,6 +76,7 @@ function shell() {
   if (S.view === "guide" && S.guide && S.plan) return viewGuide();
   if (S.view === "settings") return viewSettings();
   if (!S.settings.token) return viewSetup();
+  if (S.view === "skin") return `${header("Skincare", "When to shower, what to use")}<main class="wrap">${skinBody()}<button class="btn big" data-a="back">Done</button></main>`;
   const [, title] = TABS.find(([k]) => k === S.tab) || TABS[0];
   const body = S.plan ? (TAB_VIEW[S.tab] || viewToday)() : "";
   return `${header(title, L.fmtDate(today()))}<main class="wrap">${banners()}${body}</main>`;

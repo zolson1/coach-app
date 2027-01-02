@@ -136,20 +136,18 @@ test("SKL-011: with nothing set, the path's suggestions fill the block and keep 
 
 test("SKL-012: today's clips carry what to press play on; a log is the shape coach.ingest.skill reads", () => {
   const withClips = plan.days.map((d) => d.record.skill.watch).find((w) => w?.items.length);
-  for (const c of withClips.items) assert.ok(c.where && c.span && c.recall && c.minutes > 0 && ["new", "recall", "again"].includes(c.kind));
+  for (const c of withClips.items) assert.ok(c.where && c.span && c.recall && c.minutes > 0 && ["new", "again"].includes(c.kind));
   assert.deepEqual(L.videoOp("2027-01-05", "a-1", "watched"), { op: "video_log", date: "2027-01-05", clip: "a-1", did: "watched" });
-  assert.deepEqual(L.videoOp("2027-01-05", "a-1", "got"), { op: "video_log", date: "2027-01-05", clip: "a-1", did: "recalled", recall: "got" });
-  assert.equal(form.curriculum.recall_labels.length, L.RECALLS.length);
 });
 
 test("SKL-012: what's logged today is what the coach read, then what this phone sent; undo takes it back", () => {
-  const w = { done: [["a-1", "watched"], ["b-1", "got"]] }, d = "2027-01-05";
-  const sent = [L.videoOp(d, "a-1", "undone"), L.videoOp(d, "c-1", "lost"), L.videoOp("2027-01-04", "d-1", "watched")];
-  assert.deepEqual(L.videosDone(w, d, sent), { "b-1": "got", "c-1": "lost" });
+  const w = { done: [["a-1", "watched"], ["b-1", "watched"]] }, d = "2027-01-05";
+  const sent = [L.videoOp(d, "a-1", "undone"), L.videoOp(d, "c-1", "skipped"), L.videoOp("2027-01-04", "d-1", "watched")];
+  assert.deepEqual(L.videosDone(w, d, sent), { "b-1": "watched", "c-1": "skipped" });
   assert.deepEqual(L.videosDone(null, d), {}, "an older plan file has none");
   assert.equal(L.pendingSkillOps([{ ops: sent }]).length, sent.length);
   const lesson = { clips: [{ id: "a-1", state: "learned" }, { id: "b-1", state: "new" }, { id: "c-1", state: "new" }] };
-  assert.equal(L.lessonText(lesson, { "b-1": "watched" }), "2 of 3 watched, 1 learned");
+  assert.equal(L.lessonText(lesson, { "b-1": "watched" }), "2 of 3 watched, 1 finished");
 });
 
 test("SKL-012: a class log can say what class was about, alone, up to the plan's count", () => {

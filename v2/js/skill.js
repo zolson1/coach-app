@@ -32,23 +32,18 @@ function pathCard(f, k) {
 
 // ---- the video curriculum (SKL-012) -----------------------------------------------------------------------------
 
-const KIND = { new: "Watch", recall: "Recall", again: "Watch again" };
-const DONE = { watched: "Watched ✓", skipped: "Skipped", lost: 0, partly: 1, got: 2 };
+// You only watch and mark it watched (Zach, Jan 2, 2027); an older plan's recall is a clip to watch again.
+const KIND = { new: "Watch", again: "Watch again", recall: "Watch again" };
 
 const videoButton = (clip, did, label, cls = "") => `<button class="btn sm ${cls}" data-a="video" data-c="${esc(clip)}" data-v="${did}">${esc(label)}</button>`;
 
 function clipLine(c, done, live) {
-  const labels = form()?.curriculum?.recall_labels || [];
   const did = done[c.id];
-  const said = typeof DONE[did] === "number" ? `${labels[DONE[did]]} ✓` : DONE[did];
+  const said = did === "skipped" ? "Skipped" : "Watched ✓";
   const buttons = !live ? "" : did
     ? `<span class="ok-text">${esc(said)}</span> ${videoButton(c.id, "undone", "Undo", "ghost")}`
-    : c.kind === "recall"
-      ? L.RECALLS.map((r, i) => videoButton(c.id, r, labels[i])).join("")
-      : `${videoButton(c.id, "watched", "Watched it", "primary")}${videoButton(c.id, "skipped", "Skip for good", "ghost")}`;
-  const body = c.kind === "recall"
-    ? `<p><b>From memory first:</b> ${esc(c.recall)}</p><p class="small muted">Say it out loud, then watch only what you missed.</p>`
-    : `<p class="small"><b>Answer after:</b> ${esc(c.recall)}</p><p class="small"><b>Try in class:</b> ${esc(c.try_in_class)}</p>`;
+    : `${videoButton(c.id, "watched", "Watched it", "primary")}${videoButton(c.id, "skipped", "Skip for good", "ghost")}`;
+  const body = `<p class="small"><b>Look for:</b> ${esc(c.recall)}</p><p class="small"><b>Try in class:</b> ${esc(c.try_in_class)}</p>`;
   return `<li class="clip"><b>${esc(KIND[c.kind])}: ${esc(c.name)}</b> <span class="small muted">${c.minutes} min</span>
     <p class="small muted">${esc(c.where)}</p><p class="clip-span">${esc(c.span)}</p>
     ${c.span.startsWith("chapter:") ? "" : `<p class="small muted">${esc(c.chapters.join(" · "))}</p>`}
@@ -84,7 +79,7 @@ function curriculumCard(f, r) {
   const done = videosDoneNow(r), w = r.skill?.watch;
   const clip = (x) => {
     const did = done[x.id], fresh = !did && (x.state === "new" || x.state === "skipped");
-    const note = did ? "logged today" : x.due ? `recall ${L.fmtDate(x.due)}` : x.state;
+    const note = did ? "logged today" : x.due ? `again ${L.fmtDate(x.due)}` : x.state === "learned" ? "finished" : x.state;
     return `<li>${esc(x.span)} <span class="small muted">${esc(note)}</span> ${did ? videoButton(x.id, "undone", "Undo", "ghost") : fresh ? videoButton(x.id, "watched", "Watched") : ""}</li>`;
   };
   const lesson = (x) => `<details><summary>${esc(x.name)} <span class="small muted">${esc(L.lessonText(x, done))}</span></summary>
@@ -94,7 +89,7 @@ function curriculumCard(f, r) {
   return `<section class="card"><h2>Your game${rules(c.rules)}</h2>${pairs(c.game)}
       <p><b>The chain to run</b></p><ol>${c.chain.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>
     <section class="card"><h2>The curriculum</h2>
-      ${w ? `<p class="small muted">${w.learning} clips on recall checks, ${w.learned} learned, ${w.total} in all. Watched something already? Mark it here.</p>` : ""}
+      ${w ? `<p class="small muted">${w.learning} clips coming back, ${w.learned} finished, ${w.total} in all. Watched something already? Mark it here.</p>` : ""}
       ${tracks.map((t) => `<details><summary>${esc(t[0].toUpperCase() + t.slice(1))} lessons</summary>${c.lessons.filter((x) => x.track === t).map(lesson).join("")}</details>`).join("")}
       <details><summary>Leave for now</summary>${pairs(c.leave_for_now)}</details>
       <details><summary>Worth buying when you get there</summary><ul class="plain">${c.buy.map((b) => `<li><b>${esc(b.title)}</b><br><span class="small muted">At "${esc(b.step)}": ${esc(b.why)}</span></li>`).join("")}</ul></details>

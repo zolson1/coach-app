@@ -655,12 +655,8 @@ export function filmNoteOp(form, date, problem, values) {
 
 // ------------------------------------------------------------------ the video curriculum (SKL-012)
 // The day's clips come in the record (record.skill.watch), the lessons and topics in plan.skill.curriculum. `did` is
-// watched, skipped, undone (takes the day's log back) or how a recall went: lost, partly, got.
-export const RECALLS = ["lost", "partly", "got"];
-
-export function videoOp(date, clip, did) {
-  return RECALLS.includes(did) ? { op: "video_log", date, clip, did: "recalled", recall: did } : { op: "video_log", date, clip, did };
-}
+// watched, skipped or undone (takes the day's log back).
+export const videoOp = (date, clip, did) => ({ op: "video_log", date, clip, did });
 
 // What you've logged for each clip on `date`: what the coach has read, then what this phone has sent since.
 export function videosDone(watch, date, pending = []) {
@@ -668,17 +664,17 @@ export function videosDone(watch, date, pending = []) {
   for (const o of pending) {
     if (o.op !== "video_log" || o.date !== date) continue;
     if (o.did === "undone") delete done[o.clip];
-    else done[o.clip] = o.recall || o.did;
+    else done[o.clip] = o.did;
   }
   return done;
 }
 
-// How far along one lesson is: "2 of 5 watched, 1 learned".
+// How far along one lesson is: "2 of 5 watched, 1 finished".
 export function lessonText(lesson, done = {}) {
   const state = (c) => (done[c.id] === "skipped" ? "skipped" : done[c.id] && c.state === "new" ? "learning" : c.state);
   const count = (s) => lesson.clips.filter((c) => state(c) === s).length;
   const learned = count("learned"), seen = count("learning") + learned, skipped = count("skipped");
-  return [`${seen} of ${lesson.clips.length} watched`, learned ? `${learned} learned` : "", skipped ? `${skipped} skipped` : ""].filter(Boolean).join(", ");
+  return [`${seen} of ${lesson.clips.length} watched`, learned ? `${learned} finished` : "", skipped ? `${skipped} skipped` : ""].filter(Boolean).join(", ");
 }
 
 // A focus problem's block in words: "average 2.8 (4 logged) · up, 2 → 3.5". Every number is the record's.

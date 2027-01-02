@@ -2743,13 +2743,13 @@
         "key": "M10.watch",
         "module": "M10",
         "name": "Today's clips",
-        "how": "Your instructional clips for today. A recall clip starts from memory, then you watch only what you missed. Watch a new one at full speed, then slow down the detail you'd get wrong; watch the hips, base and hands, not just the finish.",
+        "how": "Your instructional clips for today, new and ones to watch again. Just watch them and mark them watched. Watch the hips, base and hands, not just the finish.",
         "exercise": null,
         "sets": 1,
         "reps": null,
         "seconds": [
-         600,
-         600
+         900,
+         900
         ],
         "sides": [],
         "switch_s": null,
@@ -2762,40 +2762,11 @@
         "tool": "video",
         "hr_bpm": null,
         "pace": null,
-        "about_s": 600,
+        "about_s": 900,
         "notes": [],
         "rules": [
          "SKL-009",
          "SKL-012",
-         "OCC-006"
-        ]
-       },
-       {
-        "key": "M10.recall",
-        "module": "M10",
-        "name": "Make it stick",
-        "how": "Close the video and answer the clip's question out loud, then picture the one thing you'll try in the next class. Mark the clip in the app. If you have film of a round, you can use this time for a film note instead.",
-        "exercise": null,
-        "sets": 1,
-        "reps": null,
-        "seconds": [
-         300,
-         300
-        ],
-        "sides": [],
-        "switch_s": null,
-        "rest_s": null,
-        "effort_pct": null,
-        "rpe_max": null,
-        "prompts": [],
-        "tool": "film",
-        "hr_bpm": null,
-        "pace": null,
-        "about_s": 300,
-        "notes": [],
-        "rules": [
-         "SKL-012",
-         "SKL-004",
          "OCC-006"
         ]
        }
@@ -2803,8 +2774,7 @@
       "rules": [
        "SKL-009",
        "SKL-012",
-       "OCC-006",
-       "SKL-004"
+       "OCC-006"
       ]
      },
      {
@@ -3749,7 +3719,7 @@
      "previous": [],
      "suggested": [],
      "watch": {
-      "minutes": 10,
+      "minutes": 15,
       "on_shift": true,
       "items": [
        {
@@ -3860,7 +3830,6 @@
      "COND-010",
      "COND-001",
      "SKL-012",
-     "SKL-004",
      "REC-004",
      "SLP-003",
      "NUT-012",
@@ -3870,7 +3839,8 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006"
+     "NUT-006",
+     "SKL-004"
     ]
    },
    "runs": [
@@ -4330,11 +4300,11 @@
       "key": "before_class_1030",
       "kind": "mobility",
       "name": "Warm-up before class",
-      "start": "10:25",
+      "start": "10:23",
       "end": "10:30",
       "minutes": [
-       5,
-       5
+       7,
+       7
       ],
       "where": "beta",
       "where_name": "beta",
@@ -4344,36 +4314,39 @@
       "sparring": false,
       "coach": null,
       "caps": [],
-      "notes": [],
+      "notes": [
+       "jump rope, stage 1 of 4: 3 of 5 sets to 30 s without a trip, in 2 warm-ups (0 so far)"
+      ],
       "lifting": null,
       "modules": [
        "warm_up"
       ],
       "steps": [
        {
-        "key": "warm_up.pulse",
+        "key": "warm_up.rope_bounce",
         "module": "warm_up",
-        "name": "Easy footwork",
-        "how": "Bounce, shuffle and circle in your stance, both ways, building up until you're breathing deeper but can still talk.",
+        "name": "Jump rope: two-foot bounce",
+        "how": "Rope length: stand on the middle and the handles reach your armpits. Both feet together, one small bounce per turn, an inch off the floor, landing softly on the balls of your feet. Elbows by your ribs; the wrists turn the rope, not the arms. If you keep tripping, hold both handles in one hand, swing the rope beside you and bounce in time with it, then try again. A trip ends the set: tap stop.",
         "exercise": null,
-        "sets": 1,
+        "sets": 5,
         "reps": null,
         "seconds": [
-         90,
-         90
+         5,
+         30
         ],
         "sides": [],
         "switch_s": null,
-        "rest_s": null,
+        "rest_s": 20,
         "effort_pct": null,
         "rpe_max": null,
         "prompts": [],
         "tool": null,
         "hr_bpm": null,
         "pace": null,
-        "about_s": 90,
+        "about_s": 230,
         "notes": [],
         "rules": [
+         "SKL-013",
          "MOB-006"
         ]
        },
@@ -4481,7 +4454,8 @@
        }
       ],
       "rules": [
-       "MOB-006"
+       "MOB-006",
+       "SKL-013"
       ]
      },
      {
@@ -4957,6 +4931,7 @@
      "LOAD-004",
      "OCC-003",
      "MOB-006",
+     "SKL-013",
      "SKL-001",
      "MOB-003",
      "HEAD-001",
@@ -5245,11 +5220,11 @@
       "key": "before_class_1030",
       "kind": "mobility",
       "name": "Warm-up before class",
-      "start": "09:50",
+      "start": "09:48",
       "end": "09:55",
       "minutes": [
-       5,
-       5
+       7,
+       7
       ],
       "where": "beta",
       "where_name": "beta",
@@ -5260,6 +5235,7 @@
       "coach": null,
       "caps": [],
       "notes": [
+       "jump rope, stage 1 of 4: 3 of 5 sets to 30 s without a trip, in 2 warm-ups (0 so far)",
        "before BETA power primer, which ends right before class"
       ],
       "lifting": null,
@@ -5268,29 +5244,30 @@
       ],
       "steps": [
        {
-        "key": "warm_up.pulse",
+        "key": "warm_up.rope_bounce",
         "module": "warm_up",
-        "name": "Easy footwork",
-        "how": "Bounce, shuffle and circle in your stance, both ways, building up until you're breathing deeper but can still talk.",
+        "name": "Jump rope: two-foot bounce",
+        "how": "Rope length: stand on the middle and the handles reach your armpits. Both feet together, one small bounce per turn, an inch off the floor, landing softly on the balls of your feet. Elbows by your ribs; the wrists turn the rope, not the arms. If you keep tripping, hold both handles in one hand, swing the rope beside you and bounce in time with it, then try again. A trip ends the set: tap stop.",
         "exercise": null,
-        "sets": 1,
+        "sets": 5,
         "reps": null,
         "seconds": [
-         90,
-         90
+         5,
+         30
         ],
         "sides": [],
         "switch_s": null,
-        "rest_s": null,
+        "rest_s": 20,
         "effort_pct": null,
         "rpe_max": null,
         "prompts": [],
         "tool": null,
         "hr_bpm": null,
         "pace": null,
-        "about_s": 90,
+        "about_s": 230,
         "notes": [],
         "rules": [
+         "SKL-013",
          "MOB-006"
         ]
        },
@@ -5398,7 +5375,8 @@
        }
       ],
       "rules": [
-       "MOB-006"
+       "MOB-006",
+       "SKL-013"
       ]
      },
      {
@@ -6187,6 +6165,7 @@
      "RDY-002",
      "MOB-001",
      "MOB-006",
+     "SKL-013",
      "STR-001",
      "STR-003",
      "SKL-001",
@@ -6883,11 +6862,11 @@
       "key": "before_class_1030",
       "kind": "mobility",
       "name": "Warm-up before class",
-      "start": "10:25",
+      "start": "10:23",
       "end": "10:30",
       "minutes": [
-       5,
-       5
+       7,
+       7
       ],
       "where": "beta",
       "where_name": "beta",
@@ -6897,36 +6876,39 @@
       "sparring": false,
       "coach": null,
       "caps": [],
-      "notes": [],
+      "notes": [
+       "jump rope, stage 1 of 4: 3 of 5 sets to 30 s without a trip, in 2 warm-ups (0 so far)"
+      ],
       "lifting": null,
       "modules": [
        "warm_up"
       ],
       "steps": [
        {
-        "key": "warm_up.pulse",
+        "key": "warm_up.rope_bounce",
         "module": "warm_up",
-        "name": "Easy footwork",
-        "how": "Bounce, shuffle and circle in your stance, both ways, building up until you're breathing deeper but can still talk.",
+        "name": "Jump rope: two-foot bounce",
+        "how": "Rope length: stand on the middle and the handles reach your armpits. Both feet together, one small bounce per turn, an inch off the floor, landing softly on the balls of your feet. Elbows by your ribs; the wrists turn the rope, not the arms. If you keep tripping, hold both handles in one hand, swing the rope beside you and bounce in time with it, then try again. A trip ends the set: tap stop.",
         "exercise": null,
-        "sets": 1,
+        "sets": 5,
         "reps": null,
         "seconds": [
-         90,
-         90
+         5,
+         30
         ],
         "sides": [],
         "switch_s": null,
-        "rest_s": null,
+        "rest_s": 20,
         "effort_pct": null,
         "rpe_max": null,
         "prompts": [],
         "tool": null,
         "hr_bpm": null,
         "pace": null,
-        "about_s": 90,
+        "about_s": 230,
         "notes": [],
         "rules": [
+         "SKL-013",
          "MOB-006"
         ]
        },
@@ -7034,7 +7016,8 @@
        }
       ],
       "rules": [
-       "MOB-006"
+       "MOB-006",
+       "SKL-013"
       ]
      },
      {
@@ -7510,6 +7493,7 @@
      "COND-006",
      "COND-007",
      "MOB-006",
+     "SKL-013",
      "SKL-001",
      "MOB-003",
      "HEAD-002",
@@ -8479,13 +8463,13 @@
         "key": "M10.watch",
         "module": "M10",
         "name": "Today's clips",
-        "how": "Your instructional clips for today. A recall clip starts from memory, then you watch only what you missed. Watch a new one at full speed, then slow down the detail you'd get wrong; watch the hips, base and hands, not just the finish.",
+        "how": "Your instructional clips for today, new and ones to watch again. Just watch them and mark them watched. Watch the hips, base and hands, not just the finish.",
         "exercise": null,
         "sets": 1,
         "reps": null,
         "seconds": [
-         600,
-         600
+         900,
+         900
         ],
         "sides": [],
         "switch_s": null,
@@ -8498,40 +8482,11 @@
         "tool": "video",
         "hr_bpm": null,
         "pace": null,
-        "about_s": 600,
+        "about_s": 900,
         "notes": [],
         "rules": [
          "SKL-009",
          "SKL-012",
-         "OCC-006"
-        ]
-       },
-       {
-        "key": "M10.recall",
-        "module": "M10",
-        "name": "Make it stick",
-        "how": "Close the video and answer the clip's question out loud, then picture the one thing you'll try in the next class. Mark the clip in the app. If you have film of a round, you can use this time for a film note instead.",
-        "exercise": null,
-        "sets": 1,
-        "reps": null,
-        "seconds": [
-         300,
-         300
-        ],
-        "sides": [],
-        "switch_s": null,
-        "rest_s": null,
-        "effort_pct": null,
-        "rpe_max": null,
-        "prompts": [],
-        "tool": "film",
-        "hr_bpm": null,
-        "pace": null,
-        "about_s": 300,
-        "notes": [],
-        "rules": [
-         "SKL-012",
-         "SKL-004",
          "OCC-006"
         ]
        }
@@ -8539,8 +8494,7 @@
       "rules": [
        "SKL-009",
        "SKL-012",
-       "OCC-006",
-       "SKL-004"
+       "OCC-006"
       ]
      },
      {
@@ -9488,7 +9442,7 @@
      "previous": [],
      "suggested": [],
      "watch": {
-      "minutes": 10,
+      "minutes": 15,
       "on_shift": true,
       "items": [
        {
@@ -9599,7 +9553,6 @@
      "COND-010",
      "COND-001",
      "SKL-012",
-     "SKL-004",
      "REC-004",
      "SLP-003",
      "NUT-012",
@@ -9609,7 +9562,8 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006"
+     "NUT-006",
+     "SKL-004"
     ]
    },
    "runs": [
@@ -11016,11 +10970,6 @@
     }
    ],
    "topics_max": 3,
-   "recall_labels": [
-    "Lost it",
-    "Partly",
-    "Got it"
-   ],
    "game": [
     [
      "On top",
@@ -11182,6 +11131,7 @@
   "RDY-005",
   "SLP-004",
   "MOB-006",
+  "SKL-013",
   "SKL-001",
   "HEAD-001",
   "REC-001",

@@ -655,11 +655,21 @@ export function filmNoteOp(form, date, problem, values) {
 
 // ------------------------------------------------------------------ the video curriculum (SKL-012)
 // The day's clips come in the record (record.skill.watch), the lessons and topics in plan.skill.curriculum. `did` is
-// watched, skipped, undone (takes the day's log back) or how a recall went: lost, partly, got.
+// watched, skipped, undone (takes the day's log back) or how a recall went: lost, partly, got. `missed` is a detail to
+// remember, asked for at the clip's next recall.
 export const RECALLS = ["lost", "partly", "got"];
 
-export function videoOp(date, clip, did) {
-  return RECALLS.includes(did) ? { op: "video_log", date, clip, did: "recalled", recall: did } : { op: "video_log", date, clip, did };
+export function videoOp(date, clip, did, missed = "") {
+  const op = RECALLS.includes(did) ? { op: "video_log", date, clip, did: "recalled", recall: did } : { op: "video_log", date, clip, did };
+  const text = String(missed || "").trim();
+  return text ? { ...op, missed: text } : op;
+}
+
+// The detail this phone last sent for a clip on `date`, else the one the coach has read,
+// so changing it starts from your words.
+export function videoNote(date, clip, ops = [], watch = null) {
+  const last = ops.filter((o) => o.op === "video_log" && o.date === date && o.clip === clip).at(-1);
+  return last ? last.missed || "" : Object.fromEntries(watch?.noted || [])[clip] || "";
 }
 
 // What you've logged for each clip on `date`: what the coach has read, then what this phone has sent since.

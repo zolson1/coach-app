@@ -140,6 +140,12 @@ test("SKL-012: today's clips carry what to press play on; a log is the shape coa
   assert.deepEqual(L.videoOp("2027-01-05", "a-1", "watched"), { op: "video_log", date: "2027-01-05", clip: "a-1", did: "watched" });
   assert.deepEqual(L.videoOp("2027-01-05", "a-1", "got"), { op: "video_log", date: "2027-01-05", clip: "a-1", did: "recalled", recall: "got" });
   assert.equal(form.curriculum.recall_labels.length, L.RECALLS.length);
+  const noted = L.videoOp("2027-01-05", "a-1", "partly", "  elbow inside the hip ");
+  assert.deepEqual(noted, { op: "video_log", date: "2027-01-05", clip: "a-1", did: "recalled", recall: "partly", missed: "elbow inside the hip" });
+  assert.equal("missed" in L.videoOp("2027-01-05", "a-1", "watched", " "), false);
+  assert.equal(L.videoNote("2027-01-05", "a-1", [noted]), "elbow inside the hip");
+  assert.equal(L.videoNote("2027-01-06", "a-1", [noted]), "");
+  assert.equal(L.videoNote("2027-01-06", "a-1", [], { noted: [["a-1", "hips low"]] }), "hips low");
 });
 
 test("SKL-012: what's logged today is what the coach read, then what this phone sent; undo takes it back", () => {

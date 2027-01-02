@@ -82,12 +82,11 @@ function promptsHtml(st, seg) {
   return `<ol class="prompts">${p.map((x, k) => `<li class="${per && seg?.set === k + 1 ? "on" : ""}">${esc(x)}</li>`).join("")}</ol>`;
 }
 
-function toolHtml(st, steps, i) {
+function toolHtml(st) {
   if (st.hr_bpm) return `<p class="big-num">${esc(L.rng(st.hr_bpm))} bpm<span class="small muted"> heart rate the whole way</span></p>`;
   if (st.pace) {
     return `<div class="pacer" id="pacer"><i></i><span class="pacer-text">${esc(L.breathPhase(st.pace, 0).text)}</span></div>`;
   }
-  if (st.tool === "film" && steps[i + 1]?.tool !== "film") return `<button class="btn sm" data-a="film-note">I have film: add a film note</button>`;
   return "";
 }
 
@@ -107,7 +106,7 @@ function controls(st, seg) {
   return `<div class="go"><span>${esc(where)}</span><button class="btn primary" data-a="guide-go">Start</button></div>`;
 }
 
-function stepCard(st, i, steps) {
+function stepCard(st, i) {
   const g = S.guide;
   const cur = i === g.idx;
   const n = L.setsDone(st, g.done[st.key]);
@@ -118,7 +117,7 @@ function stepCard(st, i, steps) {
     <div class="lift-head"><h2>${done ? "✓ " : ""}${esc(st.name)}</h2><span class="tm">${esc(L.stepDose(st))}</span></div>
     ${st.how ? `<p class="how">${esc(st.how)}</p>` : ""}
     ${st.notes.map((x) => `<p class="adj">${esc(x)}</p>`).join("")}
-    ${(st.tool === "video" && stepClips(g.date)) || promptsHtml(st, seg)}${toolHtml(st, steps, i)}${progress}
+    ${(st.tool === "video" && stepClips(g.date)) || promptsHtml(st, seg)}${toolHtml(st)}${progress}
     ${cur ? controls(st, seg) : ""}
     <div class="toolrow left">${cur ? `<button class="link" data-a="guide-skip">Skip this one</button>`
       : `<button class="link" data-a="guide-jump" data-i="${i}">${done ? "Do it again" : "Do this one now"}</button>`}
@@ -140,7 +139,7 @@ export function viewGuide() {
     <main class="wrap">
       ${s.caps.map((c) => `<p class="adj">Cap: ${esc(c)}</p>`).join("")}
       ${s.notes.map((n) => `<p class="small muted">${esc(n)}</p>`).join("")}
-      ${s.steps.map((st, i) => stepCard(st, i, s.steps)).join("")}
+      ${s.steps.map((st, i) => stepCard(st, i)).join("")}
       ${g.idx >= s.steps.length ? `<p class="banner ok">That's every step.</p>` : ""}
       <div class="finishbar"><button class="btn big primary" data-a="guide-finish">Finish and save</button>
       <button class="link" data-a="guide-abandon">Discard this session</button></div>

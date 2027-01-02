@@ -32,27 +32,18 @@ function pathCard(f, k) {
 
 // ---- the video curriculum (SKL-012) -----------------------------------------------------------------------------
 
-const KIND = { new: "Watch", recall: "Recall", again: "Watch again" };
-const DONE = { watched: "Watched ✓", skipped: "Skipped", lost: 0, partly: 1, got: 2 };
+// You only watch and mark it watched (Zach, Jan 2, 2027); an older plan's recall is a clip to watch again.
+const KIND = { new: "Watch", again: "Watch again", recall: "Watch again" };
 
 const videoButton = (clip, did, label, cls = "") => `<button class="btn sm ${cls}" data-a="video" data-c="${esc(clip)}" data-v="${did}">${esc(label)}</button>`;
 
-// The details you noted on a clip, hidden until you've tried to say them.
-const notesHtml = (c) => (c.notes?.length ? `<details><summary>And the detail${c.notes.length > 1 ? "s" : ""} you noted before (tap to check)</summary><ul class="plain">${c.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></details>` : "");
-
 function clipLine(c, done, live) {
-  const labels = form()?.curriculum?.recall_labels || [];
   const did = done[c.id];
-  const said = typeof DONE[did] === "number" ? `${labels[DONE[did]]} ✓` : DONE[did];
+  const said = did === "skipped" ? "Skipped" : "Watched ✓";
   const buttons = !live ? "" : did
-    ? `<span class="ok-text">${esc(said)}</span> ${did === "skipped" ? "" : `<button class="btn sm ghost" data-a="video-note" data-c="${esc(c.id)}" data-v="${esc(did)}">Note a detail</button>`}${videoButton(c.id, "undone", "Undo", "ghost")}`
-    : c.kind === "recall"
-      ? L.RECALLS.map((r, i) => videoButton(c.id, r, labels[i])).join("")
-      : `${videoButton(c.id, "watched", "Watched it", "primary")}${videoButton(c.id, "skipped", "Skip for good", "ghost")}`;
-  const body = c.kind === "recall"
-    ? `<p><b>1. From memory, out loud:</b> ${esc(c.recall)}</p>${notesHtml(c)}
-      <p><b>2. Watch the whole clip,</b> a bit faster if you like.</p><p><b>3. Rate it</b> against everything in the clip, not just the question.</p>`
-    : `<p class="small"><b>Answer after:</b> ${esc(c.recall)}</p><p class="small"><b>Try in class:</b> ${esc(c.try_in_class)}</p>`;
+    ? `<span class="ok-text">${esc(said)}</span> ${videoButton(c.id, "undone", "Undo", "ghost")}`
+    : `${videoButton(c.id, "watched", "Watched it", "primary")}${videoButton(c.id, "skipped", "Skip for good", "ghost")}`;
+  const body = `<p class="small"><b>Look for:</b> ${esc(c.recall)}</p><p class="small"><b>Try in class:</b> ${esc(c.try_in_class)}</p>`;
   return `<li class="clip"><b>${esc(KIND[c.kind])}: ${esc(c.name)}</b> <span class="small muted">${c.minutes} min</span>
     <p class="small muted">${esc(c.where)}</p><p class="clip-span">${esc(c.span)}</p>
     ${c.span.startsWith("chapter:") ? "" : `<p class="small muted">${esc(c.chapters.join(" · "))}</p>`}
@@ -88,7 +79,7 @@ function curriculumCard(f, r) {
   const done = videosDoneNow(r), w = r.skill?.watch;
   const clip = (x) => {
     const did = done[x.id], fresh = !did && (x.state === "new" || x.state === "skipped");
-    const note = did ? "logged today" : x.due ? `recall ${L.fmtDate(x.due)}` : x.state;
+    const note = did ? "logged today" : x.due ? `again ${L.fmtDate(x.due)}` : x.state === "learned" ? "finished" : x.state;
     return `<li>${esc(x.span)} <span class="small muted">${esc(note)}</span> ${did ? videoButton(x.id, "undone", "Undo", "ghost") : fresh ? videoButton(x.id, "watched", "Watched") : ""}</li>`;
   };
   const lesson = (x) => `<details><summary>${esc(x.name)} <span class="small muted">${esc(L.lessonText(x, done))}</span></summary>
@@ -98,7 +89,7 @@ function curriculumCard(f, r) {
   return `<section class="card"><h2>Your game${rules(c.rules)}</h2>${pairs(c.game)}
       <p><b>The chain to run</b></p><ol>${c.chain.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>
     <section class="card"><h2>The curriculum</h2>
-      ${w ? `<p class="small muted">${w.learning} clips on recall checks, ${w.learned} learned, ${w.total} in all. Watched something already? Mark it here.</p>` : ""}
+      ${w ? `<p class="small muted">${w.learning} clips coming back, ${w.learned} finished, ${w.total} in all. Watched something already? Mark it here.</p>` : ""}
       ${tracks.map((t) => `<details><summary>${esc(t[0].toUpperCase() + t.slice(1))} lessons</summary>${c.lessons.filter((x) => x.track === t).map(lesson).join("")}</details>`).join("")}
       <details><summary>Leave for now</summary>${pairs(c.leave_for_now)}</details>
       <details><summary>Worth buying when you get there</summary><ul class="plain">${c.buy.map((b) => `<li><b>${esc(b.title)}</b><br><span class="small muted">At "${esc(b.step)}": ${esc(b.why)}</span></li>`).join("")}</ul></details>
@@ -247,17 +238,6 @@ function filmSheet() {
       <button type="button" class="btn primary" data-a="submit-film">Send</button></div></form>`);
 }
 
-// A detail to remember on a clip (SKL-012): asked for at its next recall check.
-function videoNoteSheet(clip, did) {
-  const note = L.videoNote(today(), clip, pending(), L.dayOf(S.plan, today())?.record.skill?.watch);
-  openSheet(`<form class="sheet" id="skill-form" data-c="${esc(clip)}" data-v="${esc(did)}">
-    <h3>A detail to remember${rules(["SKL-012"])}</h3>
-    <p class="small muted">${L.RECALLS.includes(did) ? "Your rating is saved. " : ""}Write what you'd forgotten, and this clip's next recall asks for it. Optional.</p>
-    ${textField("missed", "The detail", note)}
-    <div class="sheet-foot"><button type="button" class="btn ghost" data-a="close">No note</button>
-      <button type="button" class="btn primary" data-a="submit-video-note">Save</button></div></form>`);
-}
-
 function fail(formEl, problems) {
   formEl.querySelector("#form-problems").textContent = problems.join(" · ");
 }
@@ -282,13 +262,6 @@ Object.assign(A, {
   "video"(d) {
     sendOps([L.videoOp(today(), d.c, d.v)]);
     flash(d.v === "undone" ? "Taken back." : "Logged. The coach plans the next ones from it.");
-    if (d.v === "partly" || d.v === "lost") videoNoteSheet(d.c, d.v);
-  },
-  "video-note"(d) { videoNoteSheet(d.c, d.v); },
-  "submit-video-note"(d, el) {
-    const formEl = el.closest("form");
-    const text = new FormData(formEl).get("missed");
-    send(L.videoOp(today(), formEl.dataset.c, formEl.dataset.v, text), "Note");
   },
   "skill-pick"(d, el) {
     const formEl = el.closest("form");

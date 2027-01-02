@@ -707,7 +707,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
@@ -725,7 +724,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -741,7 +739,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -757,12 +754,10 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
       "done": [],
-      "noted": [],
       "learned": 0,
       "learning": 0,
       "total": 240,
@@ -1619,7 +1614,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
@@ -1637,7 +1631,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -1653,7 +1646,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -1669,12 +1661,10 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
       "done": [],
-      "noted": [],
       "learned": 0,
       "learning": 0,
       "total": 240,
@@ -2753,13 +2743,13 @@
         "key": "M10.watch",
         "module": "M10",
         "name": "Today's clips",
-        "how": "Your instructional clips for today. For a recall clip, say what you remember first, then watch it all, a bit faster if you like, and rate how much you'd had. Watch a new one at full speed, then slow down the detail you'd get wrong; watch the hips, base and hands, not just the finish.",
+        "how": "Your instructional clips for today, new and ones to watch again. Just watch them and mark them watched. Watch the hips, base and hands, not just the finish.",
         "exercise": null,
         "sets": 1,
         "reps": null,
         "seconds": [
-         600,
-         600
+         900,
+         900
         ],
         "sides": [],
         "switch_s": null,
@@ -2772,40 +2762,11 @@
         "tool": "video",
         "hr_bpm": null,
         "pace": null,
-        "about_s": 600,
+        "about_s": 900,
         "notes": [],
         "rules": [
          "SKL-009",
          "SKL-012",
-         "OCC-006"
-        ]
-       },
-       {
-        "key": "M10.recall",
-        "module": "M10",
-        "name": "Make it stick",
-        "how": "Close the video and answer the clip's question out loud, then picture the one thing you'll try in the next class. Mark the clip in the app. If you have film of a round, you can use this time for a film note instead.",
-        "exercise": null,
-        "sets": 1,
-        "reps": null,
-        "seconds": [
-         300,
-         300
-        ],
-        "sides": [],
-        "switch_s": null,
-        "rest_s": null,
-        "effort_pct": null,
-        "rpe_max": null,
-        "prompts": [],
-        "tool": "film",
-        "hr_bpm": null,
-        "pace": null,
-        "about_s": 300,
-        "notes": [],
-        "rules": [
-         "SKL-012",
-         "SKL-004",
          "OCC-006"
         ]
        }
@@ -2813,8 +2774,7 @@
       "rules": [
        "SKL-009",
        "SKL-012",
-       "OCC-006",
-       "SKL-004"
+       "OCC-006"
       ]
      },
      {
@@ -3759,7 +3719,7 @@
      "previous": [],
      "suggested": [],
      "watch": {
-      "minutes": 10,
+      "minutes": 15,
       "on_shift": true,
       "items": [
        {
@@ -3775,7 +3735,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
@@ -3793,7 +3752,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -3809,7 +3767,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -3825,12 +3782,10 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
       "done": [],
-      "noted": [],
       "learned": 0,
       "learning": 0,
       "total": 240,
@@ -3875,7 +3830,6 @@
      "COND-010",
      "COND-001",
      "SKL-012",
-     "SKL-004",
      "REC-004",
      "SLP-003",
      "NUT-012",
@@ -3885,7 +3839,8 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006"
+     "NUT-006",
+     "SKL-004"
     ]
    },
    "runs": [
@@ -4892,7 +4847,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
@@ -4910,7 +4864,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -4926,7 +4879,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -4942,12 +4894,10 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
       "done": [],
-      "noted": [],
       "learned": 0,
       "learning": 0,
       "total": 240,
@@ -6131,7 +6081,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
@@ -6149,7 +6098,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -6165,7 +6113,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -6181,12 +6128,10 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
       "done": [],
-      "noted": [],
       "learned": 0,
       "learning": 0,
       "total": 240,
@@ -7461,7 +7406,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
@@ -7479,7 +7423,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -7495,7 +7438,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -7511,12 +7453,10 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
       "done": [],
-      "noted": [],
       "learned": 0,
       "learning": 0,
       "total": 240,
@@ -8523,13 +8463,13 @@
         "key": "M10.watch",
         "module": "M10",
         "name": "Today's clips",
-        "how": "Your instructional clips for today. For a recall clip, say what you remember first, then watch it all, a bit faster if you like, and rate how much you'd had. Watch a new one at full speed, then slow down the detail you'd get wrong; watch the hips, base and hands, not just the finish.",
+        "how": "Your instructional clips for today, new and ones to watch again. Just watch them and mark them watched. Watch the hips, base and hands, not just the finish.",
         "exercise": null,
         "sets": 1,
         "reps": null,
         "seconds": [
-         600,
-         600
+         900,
+         900
         ],
         "sides": [],
         "switch_s": null,
@@ -8542,40 +8482,11 @@
         "tool": "video",
         "hr_bpm": null,
         "pace": null,
-        "about_s": 600,
+        "about_s": 900,
         "notes": [],
         "rules": [
          "SKL-009",
          "SKL-012",
-         "OCC-006"
-        ]
-       },
-       {
-        "key": "M10.recall",
-        "module": "M10",
-        "name": "Make it stick",
-        "how": "Close the video and answer the clip's question out loud, then picture the one thing you'll try in the next class. Mark the clip in the app. If you have film of a round, you can use this time for a film note instead.",
-        "exercise": null,
-        "sets": 1,
-        "reps": null,
-        "seconds": [
-         300,
-         300
-        ],
-        "sides": [],
-        "switch_s": null,
-        "rest_s": null,
-        "effort_pct": null,
-        "rpe_max": null,
-        "prompts": [],
-        "tool": "film",
-        "hr_bpm": null,
-        "pace": null,
-        "about_s": 300,
-        "notes": [],
-        "rules": [
-         "SKL-012",
-         "SKL-004",
          "OCC-006"
         ]
        }
@@ -8583,8 +8494,7 @@
       "rules": [
        "SKL-009",
        "SKL-012",
-       "OCC-006",
-       "SKL-004"
+       "OCC-006"
       ]
      },
      {
@@ -9532,7 +9442,7 @@
      "previous": [],
      "suggested": [],
      "watch": {
-      "minutes": 10,
+      "minutes": 15,
       "on_shift": true,
       "items": [
        {
@@ -9548,7 +9458,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
@@ -9566,7 +9475,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -9582,7 +9490,6 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        },
        {
@@ -9598,12 +9505,10 @@
         "kind": "new",
         "why": "a sample reason",
         "recall": "A sample question?",
-        "notes": [],
         "try_in_class": "A sample thing to try."
        }
       ],
       "done": [],
-      "noted": [],
       "learned": 0,
       "learning": 0,
       "total": 240,
@@ -9648,7 +9553,6 @@
      "COND-010",
      "COND-001",
      "SKL-012",
-     "SKL-004",
      "REC-004",
      "SLP-003",
      "NUT-012",
@@ -9658,7 +9562,8 @@
      "LOAD-004",
      "NUT-004",
      "NUT-005",
-     "NUT-006"
+     "NUT-006",
+     "SKL-004"
     ]
    },
    "runs": [
@@ -11065,11 +10970,6 @@
     }
    ],
    "topics_max": 3,
-   "recall_labels": [
-    "Forgot most",
-    "Forgot a detail",
-    "Had it all"
-   ],
    "game": [
     [
      "On top",
